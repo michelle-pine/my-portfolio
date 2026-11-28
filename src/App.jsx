@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import projectList from './data/projects';
@@ -12,6 +12,7 @@ import Footer from './components/Footer';
 import Loader from './components/Loader';
 import { scrollPastHeader } from './utils/scroll';
 import { showLoader } from './utils/loader';
+import { startScrollReveal } from './utils/scrollReveal';
 
 const SCROLL_TRIGGERS = [
   '.navbar-left .navbar-link',
@@ -20,7 +21,10 @@ const SCROLL_TRIGGERS = [
 ].join(', ');
 
 export default function App() {
+  const contentRef = useRef(null);
+
   useEffect(() => showLoader({ duration: 2000 }), []);
+  useLayoutEffect(() => startScrollReveal(contentRef.current), []);
 
   useEffect(() => {
     const onClick = (event) => {
@@ -46,24 +50,27 @@ export default function App() {
       <a className="skip-link" href="#main-content" onClick={skipToContent}>
         Skip to main content
       </a>
-      <div id="stars" />
-      <div id="stars2" />
-      <div id="stars3" />
-      <div className="logo-bg" aria-hidden="true">
-        {/* Decorative: the visible page heading is the sr-only h1 in Header. */}
-        <div className="header-logo">
-          <span className="header-logo-sun">
-            <span className="header-logo-first">Michelle</span>
-          </span>
-          <span className="header-logo-moon">
-            <span className="header-logo-last">Pine</span>
-          </span>
+      <div className="sky" aria-hidden="true">
+        <div className="sky-gradient" />
+        <div id="stars" />
+        <div id="stars2" />
+        <div id="stars3" />
+        <div className="logo-bg" aria-hidden="true">
+          {/* Decorative: the visible page heading is the sr-only h1 in Header. */}
+          <div className="header-logo">
+            <span className="header-logo-sun">
+              <span className="header-logo-first">Michelle</span>
+            </span>
+            <span className="header-logo-moon">
+              <span className="header-logo-last">Pine</span>
+            </span>
+          </div>
         </div>
       </div>
       <Navbar />
       <Header />
       <main id="main-content" tabIndex={-1} className="page-content">
-        <div className="content-wrapper">
+        <div className="content-wrapper" ref={contentRef}>
           <Routes>
             <Route path="/" element={<Projects />} />
             <Route path="/about" element={<About />} />

@@ -2,24 +2,42 @@
 
 
 
+// The page itself is dark; the sunset lives in .sky. If content paints late
+// during a fast scroll, what shows through is dark rather than a bright flash.
+html {
+  background: $darkest-purple;
+}
+
 body {
   color: $white;
-  background-color: $darkest-purple;
-  background: $darkest-purple;
-  background: -moz-linear-gradient(top,  #e9275b 0%, #ffff66 100%); /* FF3.6-15 */
-  background: -webkit-linear-gradient(top,  #e9275b 0%,#ffff66 100%); /* Chrome10-25,Safari5.1-6 */
-  background: linear-gradient(to bottom,  #e9275b 0%,#ffff66 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
   font-size: 14px;
-  min-width: 100vw;
   min-height: 100vh;
   position: relative;
-  background-size: 100vw 100vh;
-  background-position: top center;
   font-family: $font-stack;
   margin: 0;
   overflow-x: hidden;
   width: 100%;
-  background-attachment: fixed;
+}
+
+// Clips the fixed sunset, stars and logo to the header's area. clip-path also
+// clips fixed descendants, so they keep their parallax without any script.
+.sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+  clip-path: inset(0);
+}
+.sky-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -2;
+  background: linear-gradient(to bottom, $magenta 0%, $yellow 100%);
 }
 
 .sr-only {
@@ -69,8 +87,9 @@ body {
     align-items: center;
     justify-content: center;
     img {
-      max-width: 725px;
+      max-width: 729px;
       width: 100%;
+      box-sizing: border-box;
       border: $border-width solid $purple;
       border-radius: 10px;
       
@@ -136,7 +155,6 @@ body {
   @media screen and (max-width: 800px) {
     padding: 0px;
     padding-top: 50px;
-    width: 100vw;
   }
 }
 
@@ -227,6 +245,8 @@ body {
     @media screen and (max-width: 800px) {
       margin-top: calc(30vh - 20px);
       transform: translateX(calc(var(--nudge) * 0.8)) scale(0.8);
+      // On narrow screens centre the visible sun and moon, not just the name.
+      --nudge: 12px;
     }
   }
 }
@@ -396,5 +416,13 @@ main:focus {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+// Scroll fades (utils/scrollReveal) must not hide anything on paper.
+@media print {
+  .content-wrapper * {
+    opacity: 1 !important;
+    translate: none !important;
   }
 }

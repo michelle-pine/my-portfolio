@@ -30,7 +30,8 @@
       @include body-text;
     }
     @media screen and (max-width: 900px) {
-      width: calc(100% - 30px);
+      width: 100%;
+      box-sizing: border-box;
       border-bottom: $border-width 0px 0px 0px;
       margin-left:0px;
       border-radius: 0px;
@@ -44,6 +45,10 @@
     justify-content: center;
     align-items: center;
     width: 100%;
+    box-sizing: border-box;
+    // Keep open menus above cards while they animate.
+    position: relative;
+    z-index: 10;
     padding: 10px;
     margin: 15px 0px 50px 0px;
     border-radius: 10px;
@@ -62,6 +67,9 @@
         &:focus,
         &:hover {
           @include filter-control-active;
+          &::placeholder {
+            color: $white;
+          }
         }
       }
       .search-icon {
