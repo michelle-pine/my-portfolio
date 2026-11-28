@@ -46,18 +46,21 @@ export default function App() {
       <a className="skip-link" href="#main-content" onClick={skipToContent}>
         Skip to main content
       </a>
-      <div id="stars" />
-      <div id="stars2" />
-      <div id="stars3" />
-      <div className="logo-bg" aria-hidden="true">
-        {/* Decorative: the visible page heading is the sr-only h1 in Header. */}
-        <div className="header-logo">
-          <span className="header-logo-sun">
-            <span className="header-logo-first">Michelle</span>
-          </span>
-          <span className="header-logo-moon">
-            <span className="header-logo-last">Pine</span>
-          </span>
+      <div className="sky" aria-hidden="true">
+        <div className="sky-gradient" />
+        <div id="stars" />
+        <div id="stars2" />
+        <div id="stars3" />
+        <div className="logo-bg" aria-hidden="true">
+          {/* Decorative: the visible page heading is the sr-only h1 in Header. */}
+          <div className="header-logo">
+            <span className="header-logo-sun">
+              <span className="header-logo-first">Michelle</span>
+            </span>
+            <span className="header-logo-moon">
+              <span className="header-logo-last">Pine</span>
+            </span>
+          </div>
         </div>
       </div>
       <Navbar />
