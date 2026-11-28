@@ -64,6 +64,9 @@
         &:focus,
         &:hover {
           @include filter-control-active;
+          &::placeholder {
+            color: $white;
+          }
         }
       }
       .search-icon {
