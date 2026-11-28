@@ -418,3 +418,11 @@ main:focus {
     scroll-behavior: auto !important;
   }
 }
+
+// Scroll fades (utils/scrollReveal) must not hide anything on paper.
+@media print {
+  .content-wrapper * {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}

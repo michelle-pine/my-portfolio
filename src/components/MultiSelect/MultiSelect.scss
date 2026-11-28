@@ -39,7 +39,7 @@
     margin: 0;
     padding: 5px 0;
     background-color: $dark-purple;
-    border: $border-width solid $purple;
+    border: $border-width solid $control-border;
     border-radius: 10px;
     @include shadow;
   }
@@ -73,7 +73,7 @@
       width: 16px;
       height: 16px;
       box-sizing: border-box;
-      border: $border-width solid $light-purple;
+      border: $border-width solid $control-border;
       border-radius: 4px;
       background: $darkest-purple;
     }

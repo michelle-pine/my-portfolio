@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import useReveal from '../../hooks/useReveal';
 import './Project.scss';
 
 const TYPE_ICONS = {
@@ -12,8 +11,7 @@ const TYPE_ICONS = {
 };
 
 export default function Project({ project, single = false }) {
-  const reveal = useReveal();
-  const className = `project ${single ? 'single' : ''} ${reveal.className}`;
+  const className = `project ${single ? 'single' : ''}`;
   const content = (
     <>
       <div
@@ -42,13 +40,13 @@ export default function Project({ project, single = false }) {
 
   if (project.redirect) {
     return (
-      <a {...reveal.props} className={className} href={project.url} target="_blank" rel="noopener noreferrer">
+      <a className={className} href={project.url} target="_blank" rel="noopener noreferrer">
         {content}
       </a>
     );
   }
   return (
-    <Link {...reveal.props} className={className} to={`/projects/${project.url}`}>
+    <Link className={className} to={`/projects/${project.url}`}>
       {content}
     </Link>
   );
