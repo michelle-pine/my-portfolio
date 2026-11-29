@@ -187,8 +187,9 @@ body {
     letter-spacing: 0.06em;
     animation: fadein 2s;
     // The crescent's open side is mostly sky, so centring the box leaves the
-    // sun and name looking left of centre. Shift right so the name is centred.
-    --nudge: 46px;
+    // sun and name looking left of centre. Shift right to balance it by eye:
+    // 47px would centre the name exactly, 0 would centre the box.
+    --nudge: 7px;
     transform: translateX(var(--nudge));
 
     .header-logo-sun,
@@ -244,9 +245,8 @@ body {
 
     @media screen and (max-width: 800px) {
       margin-top: calc(30vh - 20px);
+      --nudge: 32px; // drawn at 80%, so this shifts by 25.6px
       transform: translateX(calc(var(--nudge) * 0.8)) scale(0.8);
-      // On narrow screens centre the visible sun and moon, not just the name.
-      --nudge: 12px;
     }
   }
 }
