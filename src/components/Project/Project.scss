@@ -105,6 +105,7 @@
     border-bottom: $border-width solid $dark-purple;
     border-radius: 0px;
     min-height: 175px;
+    max-height: none;
     .project-image {
       min-width: 115px;
       min-height: 115px;
@@ -116,11 +117,16 @@
     }
     .project-info {
       border: none;
-      padding-right: 15px;
-      height: 100%;
+      // Equal space above and below keeps the text centered on the image, and
+      // the top clears the icons and year (34px tall).
+      padding: 40px 15px;
+      min-width: 0;
+      .project-title {
+        margin: 0 0 8px;
+      }
       .project-description {
         font-size: 13px;
-        margin-top: 0px;
+        margin: 0;
       }
     }
     &:hover, &:focus {

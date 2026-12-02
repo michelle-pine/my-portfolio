@@ -34,14 +34,14 @@
     letter-spacing: 0.04em;
     display: flex;
     align-items: center;
-    padding-left: 15px;
+    padding: 10px 15px;
+    overflow-wrap: anywhere;
   }
   .big-link-arrow {
+    flex: none;
+    align-self: center;
+    margin-right: 15px;
     font-size: 30px;
-    position: absolute;
-    top: 0;
-    right: 15px;
-    top: 30px;
     color: $yellow;
   }
   &.unlocked:hover, &.unlocked:focus {
