@@ -25,7 +25,6 @@ export default function MultiSelect({
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
-  const pointerInside = useRef(false);
   const pendingFocus = useRef(null); // 'first' | 'last' once the panel renders
   const panelId = useId();
 
@@ -91,21 +90,18 @@ export default function MultiSelect({
     }
   };
 
-  // Close when keyboard focus moves out of the component (e.g. Tab past the
-  // last option), so the panel never lingers over the page.
-  // Clicks inside are ignored: Safari doesn't focus buttons/checkboxes on
-  // click, so their blur has no relatedTarget even though we stayed inside.
+  // Close when keyboard focus moves to another element outside the component
+  // (e.g. Tab past the last option), so the panel never lingers over the page.
+  // A click or tap on something unfocusable inside, like an option's text,
+  // also blurs: focus goes to nothing, or to the nearest focusable ancestor
+  // (<main tabIndex={-1}>, the skip-link target). Those are ignored; on touch
+  // screens the blur comes just before the option's click, so closing here
+  // would swallow the tap. Clicks and taps outside are handled by the
+  // pointerdown listener above.
   const onBlur = (e) => {
-    if (pointerInside.current) return;
-    if (open && !rootRef.current?.contains(e.relatedTarget)) setOpen(false);
-  };
-  const onPointerDownInside = () => {
-    pointerInside.current = true;
-    const reset = () => {
-      pointerInside.current = false;
-      window.removeEventListener('pointerup', reset);
-    };
-    window.addEventListener('pointerup', reset);
+    const next = e.relatedTarget;
+    if (!open || !next || next.contains(rootRef.current)) return;
+    if (!rootRef.current?.contains(next)) setOpen(false);
   };
 
   const toggle = (value) =>
@@ -129,7 +125,6 @@ export default function MultiSelect({
       ref={rootRef}
       onKeyDown={onKeyDown}
       onBlur={onBlur}
-      onPointerDown={onPointerDownInside}
     >
       <button
         ref={buttonRef}

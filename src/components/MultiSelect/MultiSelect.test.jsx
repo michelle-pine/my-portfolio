@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import MultiSelect from './MultiSelect';
 
@@ -104,5 +104,23 @@ describe('MultiSelect', () => {
     await user.tab(); // leaves the component
     expect(screen.getByRole('button', { name: 'after' })).toHaveFocus();
     expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  // On a touch screen, tapping an option's text moves focus to the nearest
+  // focusable ancestor (the skip link's <main tabIndex={-1}>) before the
+  // option's click arrives. That must not close the panel.
+  it('stays open when focus moves to an ancestor, as a tap on an option does', async () => {
+    const user = userEvent.setup();
+    render(
+      <main tabIndex={-1} data-testid="main">
+        <Harness />
+      </main>
+    );
+    const button = screen.getByRole('button', { name: /filter by year/i });
+    await user.click(button);
+    act(() => screen.getByTestId('main').focus());
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByText('2023'));
+    expect(screen.getByRole('checkbox', { name: '2023' })).toBeChecked();
   });
 });
