@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import projectList from './data/projects';
@@ -14,10 +14,16 @@ import { scrollPastHeader } from './utils/scroll';
 import { showLoader } from './utils/loader';
 import { startScrollReveal } from './utils/scrollReveal';
 
+// The design system docs are only for curious visitors, so they load on demand.
+const DesignSystem = lazy(() => import('./design-system/docs'));
+
 const SCROLL_TRIGGERS = [
   '.navbar-left .navbar-link',
   '.down-button',
   "a.project:not([target='_blank'])",
+  '.footer-link',
+  // Internal links in prose, e.g. between the design system project and its docs.
+  ".page-description a[href^='#/']",
 ].join(', ');
 
 export default function App() {
@@ -75,6 +81,14 @@ export default function App() {
             <Route path="/" element={<Projects />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route
+              path="/design-system"
+              element={
+                <Suspense fallback={null}>
+                  <DesignSystem />
+                </Suspense>
+              }
+            />
             {projectList
               .filter((project) => !project.redirect)
               .map(({ url, page: Page, caseStudy }) => (

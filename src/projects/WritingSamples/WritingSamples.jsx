@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './WritingSamples.scss';
-import Title from '../../components/Title';
-import BackButton from '../../components/BackButton';
+import { Title, BackButton } from '../../design-system';
 import AdvWriting1 from '../../media/documents/adv-writing-1.pdf';
 import AdvWriting3 from '../../media/documents/adv-writing-3.pdf';
 

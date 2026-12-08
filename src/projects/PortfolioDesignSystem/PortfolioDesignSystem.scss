@@ -1,0 +1,43 @@
+@use '../../design-system/tokens' as *;
+
+.portfolio-design-system {
+  .page-description {
+    h3 {
+      color: $yellow;
+      font-family: $display-font;
+      letter-spacing: 0.02em;
+      font-size: 16px;
+      font-weight: 600;
+      margin: 20px 0 10px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      li {
+        margin-bottom: 8px;
+        line-height: 1.5;
+      }
+    }
+  }
+  .skill-preview {
+    summary {
+      cursor: pointer;
+      font-family: $display-font;
+      color: $yellow;
+      text-transform: lowercase;
+    }
+    pre {
+      max-height: 480px;
+      overflow: auto;
+      margin: 15px 0 0;
+      padding: 12px;
+      background: $darkest-purple;
+      border-radius: $radius-panel;
+      code {
+        font-family: $display-font;
+        font-size: 12px;
+        white-space: pre-wrap;
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import './Contact.scss';
-import Title from '../../components/Title';
+import { Title } from '../../design-system';
 import { RESUME_URL } from '../../data/links';
 import { showLoader } from '../../utils/loader';
 

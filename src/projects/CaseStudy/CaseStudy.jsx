@@ -1,9 +1,7 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import './CaseStudy.scss';
-import Title from '../../components/Title';
-import BigLink from '../../components/BigLink';
-import BackButton from '../../components/BackButton';
+import { Title, BigLink, BackButton } from '../../design-system';
 
 export default function CaseStudy({ caseStudy }) {
   const {

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Design system tokens: colour swatches, a panel, a pill and a checkbox">
+  <rect width="600" height="400" fill="#01082d"/>
+  <!-- Panel -->
+  <rect x="60" y="60" width="300" height="170" rx="10" fill="#392270" stroke="#5736A7" stroke-width="4"/>
+  <text x="85" y="115" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="34" letter-spacing="2" fill="#ffff66">AA</text>
+  <rect x="85" y="140" width="220" height="10" rx="5" fill="#ffffff" opacity="0.85"/>
+  <rect x="85" y="162" width="180" height="10" rx="5" fill="#ffffff" opacity="0.55"/>
+  <rect x="85" y="184" width="200" height="10" rx="5" fill="#ffffff" opacity="0.55"/>
+  <!-- Pill control -->
+  <rect x="60" y="270" width="300" height="56" rx="28" fill="#392270" stroke="#b88cef" stroke-width="4"/>
+  <rect x="90" y="292" width="130" height="12" rx="6" fill="#ffffff" opacity="0.7"/>
+  <path d="M318 290 l12 12 l12 -12" fill="none" stroke="#ffff66" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Swatches -->
+  <g stroke="#5736A7" stroke-width="4">
+    <circle cx="450" cy="95" r="34" fill="#ffff66"/>
+    <circle cx="450" cy="185" r="34" fill="#5736A7"/>
+    <circle cx="450" cy="275" r="34" fill="#392270"/>
+  </g>
+  <!-- Checkbox -->
+  <rect x="510" y="72" width="44" height="44" rx="6" fill="#ffff66"/>
+  <path d="M520 94 l10 10 l17 -20" fill="none" stroke="#01082d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="510" y="163" width="44" height="44" rx="6" fill="#01082d" stroke="#b88cef" stroke-width="4"/>
+</svg>

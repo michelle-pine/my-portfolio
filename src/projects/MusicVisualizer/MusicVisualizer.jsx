@@ -1,9 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './MusicVisualizer.scss';
-import Title from '../../components/Title';
-import BackButton from '../../components/BackButton';
-import BigLink from '../../components/BigLink';
+import { Title, BackButton, BigLink } from '../../design-system';
 
 class MusicVisualizer extends React.Component {
   constructor(props) {

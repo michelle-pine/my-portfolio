@@ -1,0 +1,321 @@
+// The docs page follows its own rules: tokens and mixins only, no new colours.
+@use '../tokens' as *;
+
+.design-system-page {
+  $column: 725px;
+
+  .title {
+    margin-top: 60px;
+  }
+  > .title:first-child {
+    margin-top: revert;
+  }
+
+  code {
+    font-family: $display-font;
+    font-size: 0.95em;
+    color: $yellow;
+  }
+
+  .ds-muted {
+    color: $muted-text;
+    @include body-text;
+  }
+
+  .ds-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: $border-width solid $purple;
+    font-family: $display-font;
+    text-transform: lowercase;
+  }
+
+  // Principles
+  .ds-principles {
+    @include no-bullet;
+    max-width: $column;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 15px;
+    counter-reset: principle;
+    li {
+      counter-increment: principle;
+      border: $border-width solid $purple;
+      border-radius: $radius-panel;
+      padding: 15px;
+      strong {
+        display: block;
+        font-family: $display-font;
+        color: $yellow;
+        letter-spacing: 0.02em;
+        &::before {
+          content: counter(principle, decimal-leading-zero) ' ';
+          color: $muted-text;
+        }
+      }
+      p {
+        @include body-text;
+        margin: 8px 0 0;
+      }
+    }
+  }
+
+  // Tokens
+  .ds-token-group {
+    max-width: $column;
+    margin: 0 auto 30px;
+  }
+  .ds-subheading {
+    font-family: $display-font;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $yellow;
+    margin: 25px 0 10px;
+  }
+  .ds-swatches {
+    @include no-bullet;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .ds-swatch {
+    display: flex;
+    align-items: stretch;
+    border: $border-width solid $purple;
+    border-radius: $radius-panel;
+    overflow: hidden;
+    .ds-swatch-chip {
+      flex: none;
+      width: 56px;
+      border-right: $border-width solid $purple;
+    }
+    .ds-swatch-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+  }
+  .ds-swatch-value {
+    font-family: $display-font;
+    font-size: 12px;
+    color: $muted-text;
+  }
+  .ds-swatch-role {
+    @include body-text;
+    font-size: 12px;
+  }
+
+  .ds-type-sample {
+    border: $border-width solid $purple;
+    border-radius: $radius-panel;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    > span {
+      font-size: 12px;
+      color: $muted-text;
+    }
+    p {
+      margin: 6px 0;
+      font-size: 20px;
+    }
+    &--display p {
+      font-family: $display-font;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: $yellow;
+    }
+    &--body p {
+      @include body-text;
+    }
+    &--interface p {
+      font-family: $font-stack;
+      font-weight: 500;
+    }
+  }
+
+  .ds-shapes {
+    @include no-bullet;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ds-shape {
+      height: 60px;
+      border-style: solid;
+      border-color: $purple;
+      background: $dark-purple;
+      margin-bottom: 6px;
+    }
+  }
+
+  .ds-mixins {
+    margin: 0;
+    > div {
+      padding: 8px 0;
+      border-bottom: $border-width solid $dark-purple;
+    }
+    dd {
+      margin: 4px 0 0;
+      @include body-text;
+    }
+  }
+
+  // Components
+  .ds-component {
+    max-width: $column;
+    margin: 0 auto 70px;
+  }
+  .ds-heading {
+    font-family: $display-font;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: $yellow;
+    margin: 0 0 8px;
+    padding-bottom: 8px;
+    border-bottom: $border-width solid $purple;
+    &:focus {
+      outline: none;
+    }
+  }
+  .ds-summary {
+    @include body-text;
+    font-size: 16px;
+  }
+
+  .ds-example {
+    margin: 20px 0;
+  }
+  .ds-example-caption {
+    margin-bottom: 8px;
+    font-size: 12px;
+    .ds-example-title {
+      font-family: $display-font;
+      text-transform: lowercase;
+      color: $white;
+    }
+  }
+  // The canvas a demo renders on. Positioned, so the BackButton floats inside
+  // it rather than over the page.
+  .ds-stage {
+    position: relative;
+    padding: 25px;
+    border: $border-width dashed $purple;
+    border-radius: $radius-panel $radius-panel 0 0;
+    background: $darkest-purple;
+    > :last-child {
+      margin-bottom: 0;
+    }
+    + .ds-code {
+      border-top: 0;
+      border-radius: 0 0 $radius-panel $radius-panel;
+      margin-top: 0;
+    }
+  }
+  .ds-icon-row {
+    display: flex;
+    gap: 10px;
+    padding-bottom: 30px; // room for the tooltip
+  }
+  // Same circle as the navbar's icon links.
+  .ds-icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $dark-purple;
+    color: $yellow;
+    font-size: 20px;
+    text-decoration: none;
+    @include transition;
+    &:hover,
+    &:focus {
+      background: $purple;
+    }
+  }
+  .ds-control-width {
+    max-width: 200px;
+    min-height: 170px; // room for the open menu
+  }
+
+  .ds-code {
+    margin: 10px 0;
+    padding: 12px 15px;
+    overflow-x: auto;
+    background: $dark-purple;
+    border: $border-width solid $purple;
+    border-radius: $radius-panel;
+    code {
+      color: $white;
+      font-size: 13px;
+      white-space: pre;
+    }
+  }
+
+  .ds-rules {
+    @include body-text;
+    padding-left: 20px;
+    li {
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+  }
+
+  .ds-table-wrapper {
+    overflow-x: auto;
+  }
+  .ds-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 8px 10px 8px 0;
+      border-bottom: $border-width solid $dark-purple;
+    }
+    thead th {
+      font-family: $display-font;
+      text-transform: lowercase;
+      color: $muted-text;
+      font-weight: 500;
+    }
+    tbody th {
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    td:last-child {
+      @include body-text;
+    }
+    .ds-required {
+      color: $muted-text;
+      font-size: 11px;
+    }
+  }
+
+  @media screen and (max-width: $bp-full-bleed) {
+    .ds-principles,
+    .ds-token-group,
+    .ds-component {
+      padding: 0 15px;
+    }
+    .ds-stage {
+      padding: 25px 0;
+    }
+  }
+}

@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom';
 import './NotFound.scss';
-import Title from '../../components/Title';
+import { Title, Panel } from '../../design-system';
 
 export default function NotFound() {
   return (
     <div className="page">
       <Title title="Not Found" />
-      <div className="page-description">
+      <Panel>
         <p>
           This page is not found. <Link to="/">Return to the homepage.</Link>
         </p>
-      </div>
+      </Panel>
     </div>
   );
 }

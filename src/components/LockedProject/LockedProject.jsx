@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom';
 import './LockedProject.scss';
-import BigLink from '../BigLink';
+import { BigLink, Panel } from '../../design-system';
 
 export default function LockedProject() {
   return (
     <div>
       <BigLink locked text="This Project is Locked" icon="fa-lock" />
-      <div className="page-description no-top-border">
+      <Panel attached>
         <p>
           To prevent plagiarism, this project can only be viewed upon{' '}
           <Link to="/contact">request.</Link>
         </p>
-      </div>
+      </Panel>
     </div>
   );
 }

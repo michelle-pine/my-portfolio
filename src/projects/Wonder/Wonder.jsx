@@ -1,9 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './Wonder.scss';
-import Title from '../../components/Title';
-import BackButton from '../../components/BackButton';
-import BigLink from '../../components/BigLink';
+import { Title, BackButton, BigLink } from '../../design-system';
 import Preview from '../../media/project-media/wonder-view.png';
 
 class Wonder extends React.Component {

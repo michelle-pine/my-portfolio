@@ -1,0 +1,48 @@
+@use '../../tokens' as *;
+
+.experience {
+  display: flex;
+  border: $border-width solid $purple;
+  flex-direction: column;
+  border-radius: $radius-panel;
+  padding-bottom: 10px;
+  .experience-organization, .experience-position {
+    h3, h4 {
+      margin: 0px;
+    }
+  }
+  .experience-organization {
+    padding: 10px;
+    border-bottom: $border-width solid $purple;
+    color: $yellow;
+    background: $dark-purple;
+
+    font-size: 16px;
+    h3 {
+      font-family: $display-font;
+      font-size: inherit;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+  }
+  .experience-position {
+    padding: 10px 10px 0px 10px;
+    h4 {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .year {
+      color: $muted-text;
+      font-size: 12px;
+    }
+  }
+  .experience-description {
+    padding: 0px 10px 10px 10px;
+    color: $muted-text;
+    @include body-text;
+    p {
+      margin-bottom: 0px;
+    }
+  }
+}

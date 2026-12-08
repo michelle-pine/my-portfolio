@@ -1,6 +1,9 @@
 @use 'sass:color';
 @use '../../styles/variables' as *;
 
+$nav-collapse: 760px;
+$nav-solid: color.adjust($darkest-purple, $lightness: -5%); // scrolled bar and open menu
+
 
 .navbar {
   width: 100%;
@@ -105,6 +108,11 @@
     .navbar-social-media {
       @include no-bullet;
       display: flex;
+      // Spacing lives on the items, not the links, so each tooltip centres on
+      // its icon.
+      li {
+        margin-right: 10px;
+      }
       .navbar-link {
         color: $dark-purple;
         background: $dark-purple;
@@ -118,7 +126,6 @@
         height: 40px;
         position: relative;
         border-radius: 50%;
-        margin-right: 10px;
         i {
           // Centre the glyph regardless of circle size.
           display: flex;
@@ -136,70 +143,90 @@
       }
     }
   }
+
+  // Shown only once the page links collapse.
+  .navbar-menu-button {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: $radius-pill;
+    font-family: $display-font;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: $yellow;
+    background: $dark-purple;
+    cursor: pointer;
+    @include transition;
+    i {
+      width: 1em; // bars and times differ in width; don't let the label shift
+      text-align: center;
+    }
+    &:hover,
+    &:focus,
+    &[aria-expanded='true'] {
+      background: $purple;
+    }
+  }
+
+  // Page links collapse into a dropdown below this width; four text pills,
+  // the logo and three icons no longer fit on one line.
+  @media screen and (max-width: $nav-collapse) {
+    .navbar-menu-button {
+      display: inline-flex;
+    }
+    .navbar-left .navbar-links {
+      display: none;
+    }
+    &.menu-open {
+      background: $nav-solid;
+      border-bottom: $border-width solid rgba($dark-purple, 0.5);
+      .navbar-left .navbar-links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 10px 15px 15px;
+        background: $nav-solid;
+        border-bottom: $border-width solid rgba($dark-purple, 0.5);
+        @include shadow;
+        .navbar-link {
+          display: block;
+          margin-right: 0;
+          padding: 12px 16px; // comfortable touch targets
+        }
+      }
+    }
+  }
+
   @media screen and (max-width: 520px) {
     .navbar-left {
       padding-left: 0;
       .navbar-logo {
         margin-right: 8px;
       }
-      .navbar-links .navbar-link {
-        padding: 8px;
-        margin-right: 5px;
-        font-size: 13px;
-        letter-spacing: 0;
-      }
     }
     .navbar-right {
       padding-right: 0;
+      .navbar-social-media li {
+        margin-right: 5px;
+      }
       .navbar-social-media .navbar-link {
         width: 34px;
         height: 34px;
-        margin-right: 5px;
         i {
           font-size: 17px;
         }
       }
     }
   }
-  @media screen and (max-width: 375px) {
-    justify-content: center;
-    .navbar-logo {
-      display: none;
-    }
-    .navbar-links {
-      font-size: 13px;
-     
-    }
-    // Smallest phones: compact pills and icons so all seven items fit.
-    .navbar-left {
-      padding-left: 0px;
-      .navbar-links {
-        .navbar-link {
-          margin-right: 3px;
-          padding: 6px 7px;
-          font-size: 12px;
-        }
-      }
-    }
-    .navbar-right {
-      padding-right: 0px;
-      .navbar-social-media {
-        .navbar-link {
-          width: 30px;
-          height: 30px;
-          margin-right: 3px;
-          i {
-            font-size: 15px;
-          }
-        }
-        li:last-child .navbar-link {
-          margin-right: 0;
-        }
-      }
-    }
-  }
   &.scrolled {
-    background: color.adjust($darkest-purple, $lightness: -5%);
+    background: $nav-solid;
     border-bottom: $border-width solid rgba($dark-purple, 0.5);
   }
 }

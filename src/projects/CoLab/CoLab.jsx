@@ -1,10 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './CoLab.scss';
-import Title from '../../components/Title';
-import BigLink from '../../components/BigLink';
+import { Title, BigLink, BackButton } from '../../design-system';
 import Preview from '../../media/project-media/colab-preview.png';
-import BackButton from '../../components/BackButton';
 
 
 class CoLab extends React.Component {

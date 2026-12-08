@@ -1,9 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './FearlessFlight.scss';
-import Title from '../../components/Title';
-import BackButton from '../../components/BackButton';
-import BigLink from '../../components/BigLink';
+import { Title, BackButton, BigLink } from '../../design-system';
 import Preview2 from '../../media/project-media/fearless-flight/2.gif';
 import Preview3 from '../../media/project-media/fearless-flight/3.png';
 import Preview4 from '../../media/project-media/fearless-flight/4.png';

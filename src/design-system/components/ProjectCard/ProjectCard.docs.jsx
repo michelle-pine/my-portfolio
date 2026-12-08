@@ -1,0 +1,33 @@
+import ProjectCard from './ProjectCard';
+import projects from '../../../data/projects';
+
+const sample = projects.find((p) => !p.redirect && !p.caseStudy) ?? projects[0];
+const caseStudy = projects.find((p) => p.caseStudy);
+
+export default {
+  name: 'ProjectCard',
+  summary:
+    'A project in the grid: image left, title, type icons, year and description right. On small screens the image becomes a circle.',
+  rules: [
+    'Cards come two to a row and one to a row below 800px. Pass `single` when only one is showing, so it spans the row.',
+    'It links to `/projects/<url>`. With `redirect: true`, `url` is external and opens in a new tab.',
+    'Type icons are fixed: professional, design, video, writing, coding. Unknown types show the coding icon.',
+    'Generated covers (`caseStudy`) fill the frame. Screenshots are scaled to fit.',
+  ],
+  props: [
+    { name: 'project', type: 'object', required: true, description: '{ title, description, image, url, year, type[], redirect?, caseStudy? }, as in data/projects.js.' },
+    { name: 'single', type: 'bool', default: 'false', description: 'Spans the full row.' },
+  ],
+  examples: [
+    {
+      title: 'Screenshot',
+      Demo: () => <ProjectCard project={sample} single />,
+      code: '<ProjectCard project={project} />',
+    },
+    caseStudy && {
+      title: 'Case study (generated cover)',
+      Demo: () => <ProjectCard project={caseStudy} single />,
+      code: '<ProjectCard project={{ …, caseStudy: {…} }} />',
+    },
+  ].filter(Boolean),
+};

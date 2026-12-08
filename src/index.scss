@@ -40,47 +40,11 @@ body {
   background: linear-gradient(to bottom, $magenta 0%, $yellow 100%);
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0,0,0,0);
-  border: 0;
-}
+// .sr-only, panels (.page-description), focus and reduced motion live in
+// design-system/foundations.scss.
 
 .page {
   position: relative;
-  .page-description {
-    max-width: 700px;
-    margin: 0 auto;
-    background: $dark-purple;
-    border: $border-width solid $purple;
-    @include body-text;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 25px;
-    a {
-      color: $yellow;
-      @include transition();
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      &:hover, &:focus {
-        text-decoration-thickness: 2px;
-      }
-    }
-    @media screen and (max-width: 900px) {
-      margin-bottom: 0px;
-      border-radius: 0px;
-      border-left: 0px;
-      border-right: 0px;
-      &.no-top-border {
-        border-top: 0px;
-      }
-    }
-  }
   .page-image-wrapper {
     width: 100%;
     display: flex;
@@ -376,15 +340,6 @@ $shadows-big:    multiple-box-shadow(100);
   to   { opacity: 1; }
 }
 
-strong {
-  font-weight: 600;
-}
-// One consistent, high-contrast focus indicator for keyboard users.
-:focus-visible {
-  outline: 3px solid $yellow;
-  outline-offset: 3px;
-}
-
 // Skip link: hidden until focused.
 .skip-link {
   position: fixed;
@@ -408,16 +363,6 @@ main:focus {
   outline: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
 
 // Scroll fades (utils/scrollReveal) must not hide anything on paper.
 @media print {

@@ -23,6 +23,18 @@
     min-height: 50vh;
     width: 100%;
     z-index: 100;
+
+    // Phones are tall, so the skyline sits far below the logo. Raise it and
+    // fill the strip beneath with the colour at the bottom of city.svg, so the
+    // buildings still reach the bottom of the screen.
+    @media screen and (max-width: 800px) {
+      $lift: 15vh;
+      background-image: url(../../media/city.svg), linear-gradient(#00072c, #00072c);
+      // The fill runs 2px up under the skyline so no seam shows between them.
+      background-size: auto 33vh, 100% calc(#{$lift} + 2px);
+      background-position: left bottom $lift, left bottom;
+      background-repeat: repeat-x, no-repeat;
+    }
   }
 
   .down-button {
