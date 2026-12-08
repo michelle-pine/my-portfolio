@@ -1,0 +1,66 @@
+// Global foundations: rules every page gets, whether or not it renders a
+// component. Imported once, from main.jsx, just before the site's index.scss.
+@use 'tokens' as *;
+
+strong {
+  font-weight: 600;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+// One consistent, high-contrast focus indicator for keyboard users.
+:focus-visible {
+  outline: 3px solid $yellow;
+  outline-offset: 3px;
+}
+
+// Panel. Rendered by <Panel>; older pages write the class by hand. Scoped to
+// .page on purpose: panels only exist inside a page.
+.page .page-description {
+  max-width: 700px;
+  margin: 0 auto;
+  background: $dark-purple;
+  border: $border-width solid $purple;
+  @include body-text;
+  padding: 15px;
+  border-radius: $radius-panel;
+  margin-bottom: 25px;
+  a {
+    color: $yellow;
+    @include transition();
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    &:hover, &:focus {
+      text-decoration-thickness: 2px;
+    }
+  }
+  @media screen and (max-width: $bp-full-bleed) {
+    margin-bottom: 0px;
+    border-radius: 0px;
+    border-left: 0px;
+    border-right: 0px;
+    &.no-top-border {
+      border-top: 0px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

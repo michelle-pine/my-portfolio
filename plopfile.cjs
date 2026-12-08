@@ -8,8 +8,47 @@ const requireField = fieldName => {
 }
 
 module.exports = plop => {
+  plop.setGenerator('ds-component', {
+    description: 'Create a design system component (with its docs page entry)',
+    prompts: [
+      {
+        type: 'input',
+        name: 'name',
+        message: 'What is your component name?',
+        validate: requireField('name')
+      },
+    ],
+    actions: [
+      ...['jsx:Component.js', 'scss:Component.scss', 'docs.jsx:Component.docs.js'].map((pair) => {
+        const [ext, template] = pair.split(':');
+        return {
+          type: 'add',
+          path: `src/design-system/components/{{pascalCase name}}/{{pascalCase name}}.${ext}`,
+          templateFile: `plop-templates/DesignSystemComponent/${template}.hbs`,
+        };
+      }),
+      {
+        type: 'add',
+        path: 'src/design-system/components/{{pascalCase name}}/index.js',
+        templateFile: 'plop-templates/DesignSystemComponent/index.js.hbs',
+      },
+      {
+        type: 'append',
+        path: 'src/design-system/index.js',
+        pattern: `/* PLOP_INJECT_IMPORT */`,
+        template: `import {{pascalCase name}} from './components/{{pascalCase name}}';`,
+      },
+      {
+        type: 'append',
+        path: 'src/design-system/index.js',
+        pattern: `/* PLOP_INJECT_EXPORT */`,
+        template: `\t{{pascalCase name}},`,
+      },
+    ],
+  })
+
   plop.setGenerator('component', {
-    description: 'Create a reusable component',
+    description: 'Create a site component (chrome or composition; reusable pieces go in ds-component)',
     prompts: [
       {
         type: 'input',

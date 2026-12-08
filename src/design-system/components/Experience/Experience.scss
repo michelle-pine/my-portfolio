@@ -1,10 +1,10 @@
-@use '../../styles/variables' as *;
+@use '../../tokens' as *;
 
 .experience {
   display: flex;
   border: $border-width solid $purple;
   flex-direction: column;
-  border-radius: 10px;
+  border-radius: $radius-panel;
   padding-bottom: 10px;
   .experience-organization, .experience-position {
     h3, h4 {
@@ -33,13 +33,13 @@
     }
 
     .year {
-      color: rgb(189, 189, 189);
+      color: $muted-text;
       font-size: 12px;
     }
   }
   .experience-description {
     padding: 0px 10px 10px 10px;
-    color: rgb(189, 189, 189);
+    color: $muted-text;
     @include body-text;
     p {
       margin-bottom: 0px;

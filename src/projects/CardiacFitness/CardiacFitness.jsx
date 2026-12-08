@@ -1,9 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './CardiacFitness.scss';
-import Title from '../../components/Title';
-import BackButton from '../../components/BackButton';
-import BigLink from '../../components/BigLink';
+import { Title, BackButton, BigLink } from '../../design-system';
 import CF1 from '../../media/project-media/cf-screenshot1.png';
 import CF2 from '../../media/project-media/cf-screenshot2.png';
 

@@ -1,0 +1,3 @@
+// Kept so existing `@use 'styles/variables'` paths keep working.
+// The tokens now live in the design system.
+@forward '../design-system/tokens';

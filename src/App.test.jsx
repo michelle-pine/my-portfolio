@@ -86,6 +86,69 @@ describe('App', () => {
     expect(screen.queryByText(/proprietary work/i)).not.toBeInTheDocument();
   });
 
+  it('hosts the design system docs, linked from the footer', async () => {
+    renderAt('/');
+    const footer = screen.getByRole('contentinfo');
+    expect(within(footer).getByRole('link', { name: 'Design system' })).toHaveAttribute(
+      'href',
+      '/design-system'
+    );
+
+    renderAt('/design-system');
+    expect(await screen.findByRole('heading', { name: 'Design System' })).toBeInTheDocument();
+    for (const name of ['BigLink', 'MultiSelect', 'Panel', 'SearchInput', 'Title']) {
+      expect(screen.getByRole('heading', { name, level: 3 })).toBeInTheDocument();
+    }
+  });
+
+  it('links to the design system from the navbar, with tooltips on every icon', () => {
+    renderAt('/design-system');
+    const nav = screen.getByRole('navigation', { name: '' });
+    const link = within(nav).getByRole('link', { name: 'design system' });
+    expect(link).toHaveAttribute('href', '/design-system');
+    expect(link).toHaveClass('active');
+    // Tooltips repeat the accessible name visually, so they stay out of the a11y tree.
+    for (const name of ['Resume (PDF)', 'GitHub', 'LinkedIn']) {
+      const icon = within(nav).getByRole('link', { name });
+      const bubble = icon.closest('.tooltip').querySelector('.tooltip-bubble');
+      expect(bubble).toHaveAttribute('aria-hidden', 'true');
+      expect(bubble.textContent).toBeTruthy();
+    }
+  });
+
+  it('collapses the page links behind a menu button that Escape closes', () => {
+    renderAt('/');
+    const button = screen.getByRole('button', { name: 'menu' });
+    const nav = button.closest('nav');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(document.getElementById(button.getAttribute('aria-controls'))).toHaveClass('navbar-links');
+
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(nav).toHaveClass('menu-open');
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(button).toHaveFocus();
+
+    fireEvent.click(button);
+    fireEvent.click(within(nav).getByRole('link', { name: 'about' }));
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('serves the design system Claude skill from its project page', () => {
+    renderAt('/projects/portfolio-design-system');
+    expect(screen.getByRole('link', { name: 'Browse the live component library' })).toHaveAttribute(
+      'href',
+      '/design-system'
+    );
+    expect(screen.getByText(/name: design-system/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /open the claude skill/i })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/SKILL\.md$/)
+    );
+  });
+
   it('shows the not-found page for unknown routes', () => {
     renderAt('/nope');
     expect(screen.getByText(/This page is not found/)).toBeInTheDocument();

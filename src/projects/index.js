@@ -1,4 +1,5 @@
 /* PLOP_INJECT_IMPORT */
+import PortfolioDesignSystem from './PortfolioDesignSystem';
 import MusicVisualizer from './MusicVisualizer';
 import CoLab from './CoLab';
 import WizardQuest from './WizardQuest';
@@ -22,6 +23,7 @@ import PjGraphics from './PjGraphics';
 
 export {
   /* PLOP_INJECT_EXPORT */
+	PortfolioDesignSystem,
 	MusicVisualizer,
 	CoLab,
 	WizardQuest,

@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './PjGraphics.scss';
-import Title from '../../components/Title';
-import BackButton from '../../components/BackButton';
+import { Title, BackButton } from '../../design-system';
 
 const images = Object.entries(
   import.meta.glob('../../media/project-media/pj-graphics/*.{png,jpg,jpeg,svg}', {

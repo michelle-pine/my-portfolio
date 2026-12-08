@@ -23,6 +23,7 @@ const BLOCKS = [
   '.emotiquote-accomplishments-wrapper',
   '.contact-form',
   '.page iframe',
+  '.ds-block',
 ].join(', ');
 
 const SHIFT = 24; // px

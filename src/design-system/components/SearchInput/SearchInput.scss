@@ -1,0 +1,22 @@
+@use '../../tokens' as *;
+
+.search-input {
+  position: relative;
+  .search-input-field {
+    @include filter-control;
+    &::placeholder {
+      color: $filter-placeholder;
+      opacity: 1;
+    }
+    &:focus,
+    &:hover {
+      @include filter-control-active;
+      &::placeholder {
+        color: $white;
+      }
+    }
+  }
+  .search-input-icon {
+    @include filter-icon;
+  }
+}

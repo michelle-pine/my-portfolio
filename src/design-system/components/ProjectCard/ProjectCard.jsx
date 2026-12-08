@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import './Project.scss';
+import './ProjectCard.scss';
 
 const TYPE_ICONS = {
   professional: 'fa-briefcase',
@@ -10,7 +10,7 @@ const TYPE_ICONS = {
   coding: 'fa-code',
 };
 
-export default function Project({ project, single = false }) {
+export default function ProjectCard({ project, single = false }) {
   const className = `project ${single ? 'single' : ''}`;
   const content = (
     <>
@@ -52,7 +52,7 @@ export default function Project({ project, single = false }) {
   );
 }
 
-Project.propTypes = {
+ProjectCard.propTypes = {
   project: PropTypes.object.isRequired,
   single: PropTypes.bool,
 };

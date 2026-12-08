@@ -1,9 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './C3Po.scss';
-import Title from '../../components/Title';
-import BackButton from '../../components/BackButton';
-import BigLink from '../../components/BigLink';
+import { Title, BackButton, BigLink } from '../../design-system';
 import C3POImg from '../../media/project-media/c3po-screenshot.png';
 
 class C3Po extends React.Component {

@@ -1,3 +1,3 @@
-import Project from './Project';
+import ProjectCard from './ProjectCard';
 
-export default Project;
+export default ProjectCard;

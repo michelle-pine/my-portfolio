@@ -21,6 +21,7 @@ import WizardQuestImg from '../media/project-media/wizard-quest/title.gif'
 import CoLabImg from '../media/project-media/colab-title.png'
 import AccessibilityImg from '../media/project-media/accessibility.png'
 import MusicVisualizerImg from '../media/project-media/visualizer-title.gif'
+import PortfolioDesignSystemImg from '../media/project-media/portfolio-design-system.svg'
 
 import {
 	WritingSamples,
@@ -42,10 +43,21 @@ import {
   PjGraphics,
   WizardQuest,
   CoLab,
-  MusicVisualizer
+  MusicVisualizer,
+  PortfolioDesignSystem
 } from '../projects'
 
 const projects = [
+  {
+    title: "Portfolio Design System",
+    description: "The small, opinionated design system this site is built from, with living docs and a Claude skill that keeps it that way.",
+    image: PortfolioDesignSystemImg,
+    page: PortfolioDesignSystem,
+    url: "portfolio-design-system",
+    year: 2026,
+    type: ["coding", "design"],
+    tags: ["design system", "design tokens", "component library", "react", "sass", "claude", "claude skills", "accessibility"],
+  },
   ...caseStudies,
   {
     title: "Accessible Front-End Dev",

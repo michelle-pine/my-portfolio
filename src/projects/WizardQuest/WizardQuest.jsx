@@ -1,11 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './WizardQuest.scss';
-import Title from '../../components/Title';
-import BigLink from '../../components/BigLink';
+import { Title, BigLink, BackButton } from '../../design-system';
 import Preview1 from '../../media/project-media/wizard-quest/wizard.gif';
 import Preview2 from '../../media/project-media/wizard-quest/cat.gif';
-import BackButton from '../../components/BackButton';
 
 
 class WizardQuest extends React.Component {

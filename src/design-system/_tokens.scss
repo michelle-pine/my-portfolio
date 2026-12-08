@@ -1,19 +1,26 @@
 @use 'sass:math';
 @use 'sass:string';
 
-$turquoise: #5DE8E5;
-$pink: #F44D9B;
 $magenta: #E9275B;
 $deep-magenta: #960f33; // $magenta, darkened to 4.5:1 on the sun gradient
 $dark-purple: #392270;
 $darkest-purple: #01082d;
-$almost-black: rgb(1, 4, 19);
 $yellow: #ffff66;
 $purple: #5736A7;
-$light-purple: #7A11FF;
 $control-border: #b88cef; // 3:1+ on the page, control, menu and highlighted row
 $white: #FFF;
+$muted-text: rgb(189, 189, 189); // secondary text inside panels (dates, descriptions)
+
+// Shape. Every surface is one of three shapes: a panel, a pill, or a box.
 $border-width: 2px;
+$radius-panel: 10px; // cards, panels, menus, BigLinks
+$radius-pill: 25px;  // controls, chips, buttons
+$radius-box: 4px;    // checkboxes
+
+// Panels and BigLinks go edge to edge below this width; cards stack below the
+// narrower one.
+$bp-full-bleed: 900px;
+$bp-single-column: 800px;
 
 @mixin transition {
   // Focus outlines should appear instantly rather than fade in.

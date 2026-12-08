@@ -1,10 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import "./About.scss";
-import Title from "../../components/Title";
-import Skills from "../../components/Skills";
-import Experience from "../../components/Experience";
-import BigLink from "../../components/BigLink";
+import { Title, Skills, Experience, BigLink } from "../../design-system";
 import { RESUME_URL } from "../../data/links";
 
 import { Link } from "react-router-dom";

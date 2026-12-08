@@ -1,0 +1,27 @@
+// Hands the SCSS token values to the docs page, so the swatches and numbers it
+// shows can never drift from what the components actually use.
+@use '../tokens' as *;
+
+:export {
+  darkest-purple: $darkest-purple;
+  dark-purple: $dark-purple;
+  purple: $purple;
+  control-border: $control-border;
+  yellow: $yellow;
+  white: $white;
+  muted-text: $muted-text;
+  filter-placeholder: $filter-placeholder;
+  magenta: $magenta;
+  deep-magenta: $deep-magenta;
+
+  border-width: $border-width;
+  radius-panel: $radius-panel;
+  radius-pill: $radius-pill;
+  radius-box: $radius-box;
+  filter-height: $filter-height;
+  body-weight: $body-weight;
+  bp-full-bleed: $bp-full-bleed;
+  bp-single-column: $bp-single-column;
+  font-stack: $font-stack;
+  display-font: $display-font;
+}

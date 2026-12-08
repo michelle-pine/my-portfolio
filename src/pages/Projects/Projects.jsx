@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import './Projects.scss';
 
-import Title from '../../components/Title';
-import Project from '../../components/Project';
-import MultiSelect from '../../components/MultiSelect';
+import { Title, ProjectCard, MultiSelect, SearchInput } from '../../design-system';
 import projects from '../../data/projects';
 import michelle from '../../media/michelle1.jpeg';
 
@@ -46,20 +44,9 @@ export default function Projects() {
         </div>
       </div>
       <div className="projects-filter">
-        <form className="searchbox" role="search" onSubmit={(e) => e.preventDefault()}>
-          <label htmlFor="search-box" className="sr-only">
-            Search projects
-          </label>
-          <input
-            id="search-box"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            name="searchbox"
-            type="text"
-            placeholder="Search..."
-          />
-          <i className="fa fa-search search-icon" aria-hidden="true"></i>
-        </form>
+        <div className="search-filter">
+          <SearchInput label="Search projects" value={search} onChange={setSearch} />
+        </div>
         <div className="year-filter">
           <MultiSelect
             label="Filter by year"
@@ -88,7 +75,7 @@ export default function Projects() {
       </p>
       <div className="projects-container">
         {filteredProjects.map((project) => (
-          <Project
+          <ProjectCard
             key={project.url}
             project={project}
             single={filteredProjects.length === 1}

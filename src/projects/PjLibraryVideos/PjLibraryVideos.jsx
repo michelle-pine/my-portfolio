@@ -1,8 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './PjLibraryVideos.scss';
-import Title from '../../components/Title';
-import BackButton from '../../components/BackButton';
+import { Title, BackButton } from '../../design-system';
 
 class PjLibraryVideos extends React.Component {
   constructor(props) {
