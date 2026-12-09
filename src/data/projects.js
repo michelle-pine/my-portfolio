@@ -22,8 +22,8 @@ import CoLabImg from '../media/project-media/colab-title.png'
 import AccessibilityImg from '../media/project-media/accessibility.png'
 import MusicVisualizerImg from '../media/project-media/visualizer-title.gif'
 import PortfolioDesignSystemImg from '../media/project-media/portfolio-design-system.svg'
-import PassWallyImg from '../media/project-media/passwally/welcome.png'
-import BitSoreImg from '../media/project-media/bitsore/homepage.png'
+import PassWallyImg from '../media/project-media/passwally/card.webp'
+import BitSoreImg from '../media/project-media/bitsore/card.webp'
 
 import {
 	WritingSamples,
