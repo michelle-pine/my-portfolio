@@ -12,6 +12,7 @@
     }
   }
   .experience-organization {
+    border-radius: $radius-panel-inner $radius-panel-inner 0 0;
     padding: 10px;
     border-bottom: $border-width solid $purple;
     color: $yellow;

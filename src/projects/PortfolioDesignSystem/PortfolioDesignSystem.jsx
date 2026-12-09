@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
 import './PortfolioDesignSystem.scss';
 import { Title, BackButton, BigLink, Panel } from '../../design-system';
-// The skill ships in the repo for Claude Code and is served here from the same
+// The skill ships in the repo for Claude Code and is inlined here from the same
 // file, so the copy on the site is always the one in use.
 import skill from '../../../.claude/skills/design-system/SKILL.md?raw';
-import skillUrl from '../../../.claude/skills/design-system/SKILL.md?url';
 
-const SOURCE_URL = 'https://github.com/michelle-pine/my-portfolio/tree/main/src/design-system';
+// Link to GitHub rather than a built asset: GitHub Pages runs Jekyll, which turns
+// a Markdown file with front matter into HTML, so a served SKILL.md 404s.
+const REPO_URL = 'https://github.com/michelle-pine/my-portfolio';
+const SKILL_URL = `${REPO_URL}/blob/master/.claude/skills/design-system/SKILL.md`;
+const SOURCE_URL = `${REPO_URL}/tree/master/src/design-system`;
 
 export default function PortfolioDesignSystem() {
   return (
@@ -55,7 +58,7 @@ export default function PortfolioDesignSystem() {
           </pre>
         </details>
       </Panel>
-      <BigLink to={skillUrl} icon="fa-file-text-o" text="Open the Claude Skill" />
+      <BigLink to={SKILL_URL} icon="fa-file-text-o" text="Open the Claude Skill" />
       <BigLink to={SOURCE_URL} icon="fa-github" text="View the Source on Github" />
     </div>
   );

@@ -17,6 +17,8 @@
     font-size: 50px;
     min-width: 25%;
     background: $dark-purple;
+    // The link's rounded border doesn't clip its children, so round the fill too.
+    border-radius: $radius-panel-inner 0 0 $radius-panel-inner;
     border-right: $border-width solid $purple;
     display: flex;
     align-items: center;

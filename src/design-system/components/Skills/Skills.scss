@@ -6,7 +6,7 @@
   .skills-header {
     margin: 0;
     font-size: 16px;
-    border-radius: 8px 8px 0 0;
+    border-radius: $radius-panel-inner $radius-panel-inner 0 0;
     background: $dark-purple;
     padding: 10px;
     color: $yellow;

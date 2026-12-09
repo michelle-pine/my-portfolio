@@ -2,6 +2,7 @@ import { render, screen, within, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import projects from './data/projects';
+import fruitbat from './data/fruitbat';
 import { RESUME_URL } from './data/links';
 
 beforeAll(() => {
@@ -59,7 +60,13 @@ describe('App', () => {
     expect(screen.getByRole("link", { name: /download my resume/i })).toHaveAttribute("href", RESUME_URL);
   });
 
-  it.each(projects.filter((p) => !p.redirect).map((p) => [p.title, p.url]))(
+  it('features Fruitbat on the about page, not in the projects grid', () => {
+    renderAt('/about');
+    expect(screen.getByRole('link', { name: /Fruitbat/ })).toHaveAttribute('href', '/projects/fruitbat');
+    expect(projects.map((p) => p.title)).not.toContain('Fruitbat');
+  });
+
+  it.each([...projects, fruitbat].filter((p) => !p.redirect).map((p) => [p.title, p.url]))(
     'renders the %s project page',
     (_title, url) => {
       renderAt(`/projects/${url}`);
