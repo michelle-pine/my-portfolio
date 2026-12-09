@@ -1,8 +1,9 @@
 import React from "react";
 import PropTypes from "prop-types";
 import "./About.scss";
-import { Title, Skills, Experience, BigLink } from "../../design-system";
+import { Title, Skills, Experience, BigLink, ProjectCard } from "../../design-system";
 import { RESUME_URL } from "../../data/links";
+import fruitbat from "../../data/fruitbat";
 
 import { Link } from "react-router-dom";
 
@@ -43,6 +44,10 @@ class About extends React.Component {
         </div>
         <div className="about-resume">
           <BigLink to={RESUME_URL} icon="fa-file-text-o" text="Download My Resume (PDF)" />
+        </div>
+        <Title title="My Assistant" overrideTitle="About" />
+        <div className="about-assistant">
+          <ProjectCard project={fruitbat} single />
         </div>
         <Title title="Experience" overrideTitle="About" />
         <div className="experience-set">

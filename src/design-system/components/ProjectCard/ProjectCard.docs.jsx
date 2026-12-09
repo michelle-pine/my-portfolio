@@ -11,7 +11,7 @@ export default {
   rules: [
     'Cards come two to a row and one to a row below 800px. Pass `single` when only one is showing, so it spans the row.',
     'It links to `/projects/<url>`. With `redirect: true`, `url` is external and opens in a new tab.',
-    'Type icons are fixed: professional, design, video, writing, coding. Unknown types show the coding icon.',
+    'Type icons are fixed: professional, design, video, writing, coding, dog. Unknown types show the coding icon.',
     'Generated covers (`caseStudy`) fill the frame. Screenshots are scaled to fit.',
   ],
   props: [

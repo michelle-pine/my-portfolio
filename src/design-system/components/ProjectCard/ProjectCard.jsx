@@ -8,6 +8,7 @@ const TYPE_ICONS = {
   video: 'fa-play',
   writing: 'fa-pencil',
   coding: 'fa-code',
+  dog: 'fa-paw',
 };
 
 export default function ProjectCard({ project, single = false }) {

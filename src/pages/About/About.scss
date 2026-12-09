@@ -17,7 +17,10 @@
     justify-content: center;
     align-items: center;
     @include body-text;
-    max-width: 700px;
+    // Same outer width as a BigLink (725px plus its border), so the bio, the
+    // resume link and the assistant card line up.
+    box-sizing: border-box;
+    max-width: 725px + 2 * $border-width;
     margin: 0 auto;
     background: $dark-purple;
     padding: 25px;
@@ -60,6 +63,11 @@
         max-width: 100%
       }
     }
+  }
+  // Same outer width as the bio and the resume link above it.
+  .about-assistant {
+    max-width: 725px + 2 * $border-width;
+    margin: 0 auto;
   }
   .skill-set {
     display: flex;

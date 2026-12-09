@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import projectList from './data/projects';
+import fruitbat from './data/fruitbat';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Projects from './pages/Projects';
@@ -89,7 +90,7 @@ export default function App() {
                 </Suspense>
               }
             />
-            {projectList
+            {[...projectList, fruitbat]
               .filter((project) => !project.redirect)
               .map(({ url, page: Page, caseStudy }) => (
                 <Route
