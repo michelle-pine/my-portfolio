@@ -16,6 +16,9 @@ $border-width: 2px;
 $radius-panel: 10px; // cards, panels, menus, BigLinks
 $radius-pill: 25px;  // controls, chips, buttons
 $radius-box: 4px;    // checkboxes
+// A filled band (a header) inside a bordered panel: the panel's corner less its
+// border, so the fill meets the border's inner curve instead of poking out.
+$radius-panel-inner: $radius-panel - $border-width;
 
 // Panels and BigLinks go edge to edge below this width; cards stack below the
 // narrower one.

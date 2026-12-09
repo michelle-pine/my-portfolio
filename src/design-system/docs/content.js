@@ -62,6 +62,7 @@ export const COLOR_GROUPS = [
 
 export const SHAPES = [
   { token: 'radius-panel', role: 'Panels, cards, menus, BigLinks' },
+  { token: 'radius-panel-inner', role: 'Fills inside a bordered panel: headers, the BigLink icon' },
   { token: 'radius-pill', role: 'Controls, chips, buttons' },
   { token: 'radius-box', role: 'Checkboxes' },
 ];
