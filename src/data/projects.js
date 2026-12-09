@@ -22,6 +22,8 @@ import CoLabImg from '../media/project-media/colab-title.png'
 import AccessibilityImg from '../media/project-media/accessibility.png'
 import MusicVisualizerImg from '../media/project-media/visualizer-title.gif'
 import PortfolioDesignSystemImg from '../media/project-media/portfolio-design-system.svg'
+import PassWallyImg from '../media/project-media/passwally/welcome.png'
+import BitSoreImg from '../media/project-media/bitsore/homepage.png'
 
 import {
 	WritingSamples,
@@ -44,7 +46,9 @@ import {
   WizardQuest,
   CoLab,
   MusicVisualizer,
-  PortfolioDesignSystem
+  PortfolioDesignSystem,
+  PassWally,
+  BitSore
 } from '../projects'
 
 const projects = [
@@ -59,6 +63,26 @@ const projects = [
     tags: ["design system", "design tokens", "component library", "react", "sass", "claude", "claude skills", "accessibility"],
   },
   ...caseStudies,
+  {
+    title: "PassWally",
+    description: "A password manager like 1Password, designed for seniors: a plain-language tutorial on why strong passwords matter, and logins you can type, speak, or scan from a handwritten note.",
+    image: PassWallyImg,
+    page: PassWally,
+    url: "passwally",
+    year: 2021,
+    type: ["design"],
+    tags: ["ux design", "ui design", "figma", "prototyping", "mobile", "security", "accessibility", "seniors"],
+  },
+  {
+    title: "BitSore",
+    description: "A symptom tracker that helps people remember ongoing health issues by their next checkup, with quick body-map logging, daily reminders, and history charts.",
+    image: BitSoreImg,
+    page: BitSore,
+    url: "bitsore",
+    year: 2020,
+    type: ["design"],
+    tags: ["ux design", "ui design", "figma", "prototyping", "health", "responsive"],
+  },
   {
     title: "Accessible Front-End Dev",
     description: "A textbook-style written guide on how to develop accessible front-end HTML and CSS.",

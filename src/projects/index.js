@@ -1,4 +1,6 @@
 /* PLOP_INJECT_IMPORT */
+import BitSore from './BitSore';
+import PassWally from './PassWally';
 import PortfolioDesignSystem from './PortfolioDesignSystem';
 import MusicVisualizer from './MusicVisualizer';
 import CoLab from './CoLab';
@@ -23,6 +25,8 @@ import PjGraphics from './PjGraphics';
 
 export {
   /* PLOP_INJECT_EXPORT */
+	BitSore,
+	PassWally,
 	PortfolioDesignSystem,
 	MusicVisualizer,
 	CoLab,
