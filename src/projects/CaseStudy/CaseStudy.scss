@@ -21,12 +21,13 @@
     > div {
       flex: 1 1 180px;
       padding: 10px 15px;
-      background: $dark-purple;
-      border: $border-width solid $purple;
+      background: $color-panel;
+      box-shadow: $color-card-shadow;
+      border: $panel-border-width solid $color-border;
       border-radius: 10px;
     }
     dt {
-      color: $yellow;
+      color: $color-accent;
       font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
@@ -42,14 +43,14 @@
       margin-bottom: 0;
       > div {
         border-radius: 0;
-        border-width: $border-width 0 0 0;
+        border-width: $panel-border-width 0 0 0;
       }
     }
   }
 
   .page-description {
     h3 {
-      color: $yellow;
+      color: $color-accent;
       font-family: $display-font;
       letter-spacing: 0.02em;
       font-size: 16px;
@@ -75,8 +76,9 @@
         font-family: $font-stack;
         font-size: 12px;
         font-weight: 500;
-        color: $yellow;
-        border: $border-width solid $purple;
+        color: $color-accent;
+        background: $color-chip;
+        border: $panel-border-width solid $color-border;
         border-radius: 25px;
       }
     }
@@ -91,7 +93,7 @@
       @include body-text;
       text-align: center;
       font-size: 13px;
-      color: rgb(189, 189, 189);
+      color: $color-text-muted;
       padding: 0 15px;
     }
   }
@@ -109,7 +111,7 @@
       @include body-text;
       text-align: center;
       font-size: 13px;
-      color: rgb(189, 189, 189);
+      color: $color-text-muted;
       padding: 0 15px;
     }
     @media screen and (max-width: 900px) {
@@ -122,8 +124,8 @@
   .case-study-quote {
     margin: 20px 0 5px;
     padding: 12px 18px;
-    border-left: 4px solid $yellow;
-    background: rgba(1, 8, 45, 0.45);
+    border-left: 4px solid $color-accent;
+    background: $color-inset;
     border-radius: 0 8px 8px 0;
     blockquote {
       margin: 0;
@@ -140,7 +142,7 @@
   }
 
   .case-study-note i {
-    color: $yellow;
+    color: $color-accent;
     margin-right: 4px;
   }
 }

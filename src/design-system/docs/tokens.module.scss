@@ -1,18 +1,48 @@
 // Hands the SCSS token values to the docs page, so the swatches and numbers it
 // shows can never drift from what the components actually use.
+@use 'sass:map';
 @use '../tokens' as *;
 
 :export {
-  darkest-purple: $darkest-purple;
-  dark-purple: $dark-purple;
+  midnight: $midnight;
+  city-purple: $city-purple;
+  deep-purple: $deep-purple;
   purple: $purple;
   control-border: $control-border;
   yellow: $yellow;
   white: $white;
+  black: $black;
+  heather: $heather;
+  marigold: $marigold;
+  abyss: $abyss;
+  lilac: $lilac;
+  butter: $butter;
+  wisteria: $wisteria;
+  thistle: $thistle;
+  black-80: $black-80;
+  white-80: $white-80;
+  white-50: $white-50;
+  deep-purple-50: $deep-purple-50;
+  deep-purple-18: $deep-purple-18;
+  deep-purple-10: $deep-purple-10;
+  midnight-45: $midnight-45;
+  abyss-50: $abyss-50;
+  purple-08: $purple-08;
   muted-text: $muted-text;
   filter-placeholder: $filter-placeholder;
   magenta: $magenta;
   deep-magenta: $deep-magenta;
+  pill-magenta: $pill-magenta;
+  lavender: $lavender;
+  lavender-hover: $lavender-hover;
+  blush: $blush;
+
+  // Theme tokens, one value per theme: theme-dark-page, theme-light-page, …
+  @each $theme, $tokens in $themes {
+    @each $token, $value in $tokens {
+      theme-#{$theme}-#{$token}: $value;
+    }
+  }
 
   border-width: $border-width;
   radius-panel: $radius-panel;

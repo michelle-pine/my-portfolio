@@ -19,7 +19,7 @@
       box-sizing: border-box;
       &:hover, &:focus {
         cursor: zoom-in;
-        border: $border-width solid $purple;
+        border: $border-width solid $color-hover-border;
         background-size: 120%;
       }
       &:after{

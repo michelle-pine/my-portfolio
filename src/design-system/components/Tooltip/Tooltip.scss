@@ -26,9 +26,9 @@
     font-weight: 500;
     letter-spacing: 0.03em;
     text-transform: lowercase;
-    color: $white;
-    background: $darkest-purple;
-    border: $border-width solid $control-border;
+    color: $color-text;
+    background: $color-page;
+    border: $border-width solid $color-control-border;
     border-radius: $radius-pill;
     @include shadow;
   }

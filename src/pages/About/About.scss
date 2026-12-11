@@ -22,12 +22,13 @@
     box-sizing: border-box;
     max-width: 725px + 2 * $border-width;
     margin: 0 auto;
-    background: $dark-purple;
+    background: $color-panel;
+    box-shadow: $color-card-shadow;
     padding: 25px;
     border-radius: 10px;
-    border: $border-width solid $purple;
+    border: $panel-border-width solid $color-border;
     a {
-      color: $yellow;
+      color: $color-accent;
       @include transition;
       text-decoration: underline;
       text-underline-offset: 3px;
@@ -52,7 +53,7 @@
     }
     @media screen and (max-width: 800px) {
       flex-wrap: wrap;
-      border-width: $border-width 0px;
+      border-width: $panel-border-width 0px;
       border-radius: 0px;
       .about-bio-image {
         width: 50%;
@@ -94,9 +95,9 @@
         width: 100%;
         margin-right: 0px;
         border-radius: 0px;
-        border-width: $border-width 0px 0px 0px;
+        border-width: $panel-border-width 0px 0px 0px;
         &:last-child {
-          border-bottom: $border-width solid $purple;
+          border-bottom: $panel-border-width solid $color-border;
         }
       }
     }
@@ -111,9 +112,9 @@
       .experience {
         margin-bottom:0px;
         border-radius: 0px;
-        border-width: $border-width 0px 0px 0px;
+        border-width: $panel-border-width 0px 0px 0px;
         &:last-child {
-          border-bottom: $border-width solid $purple;
+          border-bottom: $panel-border-width solid $color-border;
         }
       }
     }

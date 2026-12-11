@@ -14,11 +14,11 @@
   code {
     font-family: $display-font;
     font-size: 0.95em;
-    color: $yellow;
+    color: $color-accent;
   }
 
   .ds-muted {
-    color: $muted-text;
+    color: $color-text-muted;
     @include body-text;
   }
 
@@ -28,7 +28,7 @@
     gap: 6px 18px;
     margin-top: 15px;
     padding-top: 15px;
-    border-top: $border-width solid $purple;
+    border-top: $border-width solid $color-rule;
     font-family: $display-font;
     text-transform: lowercase;
   }
@@ -44,17 +44,19 @@
     counter-reset: principle;
     li {
       counter-increment: principle;
-      border: $border-width solid $purple;
+      background: $color-panel-body;
+      box-shadow: $color-card-shadow;
+      border: $panel-border-width solid $color-border;
       border-radius: $radius-panel;
       padding: 15px;
       strong {
         display: block;
         font-family: $display-font;
-        color: $yellow;
+        color: $color-accent;
         letter-spacing: 0.02em;
         &::before {
           content: counter(principle, decimal-leading-zero) ' ';
-          color: $muted-text;
+          color: $color-text-muted;
         }
       }
       p {
@@ -75,7 +77,7 @@
     font-size: 14px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: $yellow;
+    color: $color-accent;
     margin: 25px 0 10px;
   }
   .ds-swatches {
@@ -85,15 +87,17 @@
     gap: 10px;
   }
   .ds-swatch {
+    background: $color-panel-body;
+    box-shadow: $color-card-shadow;
     display: flex;
     align-items: stretch;
-    border: $border-width solid $purple;
+    border: $panel-border-width solid $color-border;
     border-radius: $radius-panel;
     overflow: hidden;
     .ds-swatch-chip {
       flex: none;
       width: 56px;
-      border-right: $border-width solid $purple;
+      border-right: $panel-border-width solid $color-border;
     }
     .ds-swatch-text {
       display: flex;
@@ -106,7 +110,7 @@
   .ds-swatch-value {
     font-family: $display-font;
     font-size: 12px;
-    color: $muted-text;
+    color: $color-text-muted;
   }
   .ds-swatch-role {
     @include body-text;
@@ -114,13 +118,15 @@
   }
 
   .ds-type-sample {
-    border: $border-width solid $purple;
+    background: $color-panel-body;
+    box-shadow: $color-card-shadow;
+    border: $panel-border-width solid $color-border;
     border-radius: $radius-panel;
     padding: 12px 15px;
     margin-bottom: 10px;
     > span {
       font-size: 12px;
-      color: $muted-text;
+      color: $color-text-muted;
     }
     p {
       margin: 6px 0;
@@ -130,7 +136,7 @@
       font-family: $display-font;
       font-weight: 600;
       letter-spacing: 0.04em;
-      color: $yellow;
+      color: $color-accent;
     }
     &--body p {
       @include body-text;
@@ -154,8 +160,8 @@
     .ds-shape {
       height: 60px;
       border-style: solid;
-      border-color: $purple;
-      background: $dark-purple;
+      border-color: $color-border;
+      background: $color-shape-sample;
       margin-bottom: 6px;
     }
   }
@@ -164,7 +170,7 @@
     margin: 0;
     > div {
       padding: 8px 0;
-      border-bottom: $border-width solid $dark-purple;
+      border-bottom: $border-width solid $color-divider;
     }
     dd {
       margin: 4px 0 0;
@@ -182,10 +188,10 @@
     font-weight: 600;
     font-size: 22px;
     letter-spacing: 0.04em;
-    color: $yellow;
+    color: $color-accent;
     margin: 0 0 8px;
     padding-bottom: 8px;
-    border-bottom: $border-width solid $purple;
+    border-bottom: $border-width solid $color-rule;
     &:focus {
       outline: none;
     }
@@ -204,7 +210,7 @@
     .ds-example-title {
       font-family: $display-font;
       text-transform: lowercase;
-      color: $white;
+      color: $color-text;
     }
   }
   // The canvas a demo renders on. Positioned, so the BackButton floats inside
@@ -212,9 +218,9 @@
   .ds-stage {
     position: relative;
     padding: 25px;
-    border: $border-width dashed $purple;
+    border: $panel-border-width dashed $color-border;
     border-radius: $radius-panel $radius-panel 0 0;
-    background: $darkest-purple;
+    background: $color-page;
     > :last-child {
       margin-bottom: 0;
     }
@@ -237,14 +243,14 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: $dark-purple;
-    color: $yellow;
+    background: $color-pill;
+    color: $color-pill-text;
     font-size: 20px;
     text-decoration: none;
     @include transition;
     &:hover,
     &:focus {
-      background: $purple;
+      background: $color-pill-hover;
     }
   }
   .ds-control-width {
@@ -256,11 +262,11 @@
     margin: 10px 0;
     padding: 12px 15px;
     overflow-x: auto;
-    background: $dark-purple;
-    border: $border-width solid $purple;
+    background: $color-surface;
+    border: $panel-border-width solid $color-border;
     border-radius: $radius-panel;
     code {
-      color: $white;
+      color: $color-text;
       font-size: 13px;
       white-space: pre;
     }
@@ -287,12 +293,12 @@
       text-align: left;
       vertical-align: top;
       padding: 8px 10px 8px 0;
-      border-bottom: $border-width solid $dark-purple;
+      border-bottom: $border-width solid $color-divider;
     }
     thead th {
       font-family: $display-font;
       text-transform: lowercase;
-      color: $muted-text;
+      color: $color-text-muted;
       font-weight: 500;
     }
     tbody th {
@@ -303,7 +309,7 @@
       @include body-text;
     }
     .ds-required {
-      color: $muted-text;
+      color: $color-text-muted;
       font-size: 11px;
     }
   }

@@ -5,8 +5,8 @@
   margin-top: 50px;
   text-align: center;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.5);
-  background: $darkest-purple;
+  color: $color-text-faint;
+  background: $color-page;
   .footer-divider {
     margin: 0 8px;
   }
@@ -16,7 +16,7 @@
     @include transition;
     &:hover,
     &:focus {
-      color: $yellow;
+      color: $color-accent;
     }
   }
 }

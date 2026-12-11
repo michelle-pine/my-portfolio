@@ -1,4 +1,40 @@
+@use 'sass:list';
+@use 'sass:math';
 @use '../../styles/variables' as *;
+
+$city-box: 50vh;    // .header-city's height
+$city-height: 33vh; // the skyline image's height
+
+// The skyline: raised by $lift, with one gradient running from the rooftops
+// to the bottom of the strip beneath, cut to the buildings' shape by a mask.
+// $color-skyline holds across the upper quarter, then a smoothstep fade (flat
+// at both ends, so no band shows) eases into $color-page. Both are theme
+// tokens, so the stops are mixed in CSS with color-mix rather than in Sass.
+@mixin skyline($lift) {
+  $roof: $city-box - $city-height - $lift;   // top of the tallest tower
+  $hold: $roof + $city-height * 0.25;        // solid rooftop colour down to here
+  $stops: ();
+  @for $i from 0 through 20 {
+    $x: math.div($i, 20);
+    $k: math.round($x * $x * (3 - 2 * $x) * 1000) * 0.1%;
+    $stops: list.append(
+      $stops,
+      color-mix(in srgb, #{$color-page} $k, #{$color-skyline}) ($hold + ($city-box - $hold) * $x),
+      $separator: comma
+    );
+  }
+  background-image: linear-gradient(to bottom, $stops);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  // The strip runs 2px up under the skyline so no seam shows between them.
+  mask-image: url(../../media/city.svg), linear-gradient(#000, #000);
+  mask-size: auto $city-height, 100% calc(#{$lift} + 2px);
+  // Four-value positions: mask-position, unlike background-position, rejects
+  // the three-value form (`left bottom 10vh`) and would drop the whole rule.
+  mask-position: left 0 bottom $lift, left 0 bottom 0;
+  mask-repeat: repeat-x, no-repeat;
+}
 
 .header {
   width: 100%;
@@ -11,29 +47,20 @@
   align-items: flex-start;
 
   .header-city {
-    background-image: url(../../media/city.svg);
     position: absolute;
     bottom: 0;
-    background-size: auto 33vh;
-    background-position: left bottom;
-    background-repeat: repeat-x;
     left: 0;
     margin-bottom: -5px;
-    height: 50vh;
-    min-height: 50vh;
+    height: $city-box;
+    min-height: $city-box;
     width: 100%;
     z-index: 100;
 
-    // Phones are tall, so the skyline sits far below the logo. Raise it and
-    // fill the strip beneath with the colour at the bottom of city.svg, so the
-    // buildings still reach the bottom of the screen.
+    // Phones are tall, so the skyline is raised further there to sit closer
+    // to the logo.
+    @include skyline(10vh);
     @media screen and (max-width: 800px) {
-      $lift: 15vh;
-      background-image: url(../../media/city.svg), linear-gradient(#00072c, #00072c);
-      // The fill runs 2px up under the skyline so no seam shows between them.
-      background-size: auto 33vh, 100% calc(#{$lift} + 2px);
-      background-position: left bottom $lift, left bottom;
-      background-repeat: repeat-x, no-repeat;
+      @include skyline(15vh);
     }
   }
 
@@ -58,7 +85,7 @@
     @include transition;
 
     &:hover, &:active, &:focus{
-      color: $yellow;
+      color: $color-accent;
     }
   }
 }

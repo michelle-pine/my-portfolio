@@ -11,17 +11,19 @@
       display: flex;
       text-decoration: none;
       align-items: stretch;
-      color: $white;
+      color: $color-text;
+      background: $color-panel-body;
+      box-shadow: $color-card-shadow;
       min-height: 150px;
       max-width: 725px;
-      border: $border-width solid $purple;
+      border: $panel-border-width solid $color-border;
       border-radius: 10px;
       margin-bottom: 15px;
       .icon-container {
         font-size: 50px;
         min-width: 33%;
-        background: $dark-purple;
-        border-right: $border-width solid $purple;
+        background: $color-surface;
+        border-right: $panel-border-width solid $color-border;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -35,7 +37,7 @@
           margin: 1.33em 0;
           font-size: 1em;
           padding: 10px 10px 0px 10px;
-          color: $yellow;
+          color: $color-accent;
         }
         .writing-description {
           @include body-text;
@@ -43,7 +45,7 @@
         }
       }
       &:hover, &:focus {
-        background: $dark-purple;
+        background: $color-card-hover;
         .icon-container {
           font-size: 65px;
         }
@@ -65,7 +67,7 @@
           max-height: 75px;
           min-height: 75px;
           border-radius: 50%;
-          border: $border-width solid $purple;
+          border: $panel-border-width solid $color-border;
           display: flex;
           align-items: center;
           justify-content: center;

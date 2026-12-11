@@ -9,8 +9,8 @@
   border: none;
   font-family: $font-stack;
   font-size: 14px;
-  background: $dark-purple;
-  color: $yellow;
+  background: $color-pill;
+  color: $color-pill-text;
   padding: 10px;
   border-radius: $radius-pill;
   @include transition;
@@ -19,7 +19,7 @@
   }
 
   &:hover, &:focus {
-    background: $purple;
+    background: $color-pill-hover;
   }
 
   @media screen and (max-width: 925px){

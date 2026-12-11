@@ -5,10 +5,11 @@
   display: flex;
   text-decoration: none;
   align-items: stretch;
-  color: $white;
+  color: $color-big-link-ink;
+  background: $color-big-link;
   max-width: 725px;
   min-height: 100px;
-  border: $border-width solid $purple;
+  border: $panel-border-width solid $color-big-link-border;
   border-radius: $radius-panel;
   margin: 0 auto;
   margin-bottom: 25px;
@@ -16,10 +17,10 @@
   .big-link-icon {
     font-size: 50px;
     min-width: 25%;
-    background: $dark-purple;
+    background: $color-big-link-icon;
     // The link's rounded border doesn't clip its children, so round the fill too.
     border-radius: $radius-panel-inner 0 0 $radius-panel-inner;
-    border-right: $border-width solid $purple;
+    border-right: $panel-border-width solid $color-big-link-border;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -28,7 +29,7 @@
   .big-link-text {
     min-width: 0px;
     width: 100%;
-    color: $yellow;
+    color: $color-big-link-text;
     font-size: 20px;
     font-weight: 600;
     font-family: $display-font;
@@ -44,10 +45,10 @@
     align-self: center;
     margin-right: 15px;
     font-size: 30px;
-    color: $yellow;
+    color: $color-big-link-text;
   }
   &.unlocked:hover, &.unlocked:focus {
-    background: $dark-purple;
+    background: $color-big-link-hover;
     cursor: pointer;
     .big-link-icon {
       font-size: 65px;
@@ -70,7 +71,7 @@
       max-height: 75px;
       min-height: 75px;
       border-radius: 50%;
-      border: $border-width solid $purple;
+      border: $panel-border-width solid $color-big-link-border;
       display: flex;
       align-items: center;
       justify-content: center;

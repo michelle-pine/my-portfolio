@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import './Navbar.scss';
 import { isPastHeader } from '../../utils/scroll';
 import { Tooltip } from '../../design-system';
+import { useTheme } from '../../theme';
 
 import { RESUME_URL } from '../../data/links';
 
@@ -14,6 +15,8 @@ export default function Navbar() {
   const navRef = useRef(null);
   const menuButtonRef = useRef(null);
   const menuId = useId();
+  const { theme, toggleTheme } = useTheme();
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
 
   useEffect(() => {
     const onScroll = () => setScrolled(isPastHeader());
@@ -99,6 +102,14 @@ export default function Navbar() {
       </div>
       <div className="navbar-right">
         <ul className="navbar-social-media">
+          <li>
+            <Tooltip label={`${nextTheme} mode`}>
+              <button type="button" className="navbar-link theme-toggle" onClick={toggleTheme}>
+                <i className={`fa fa-${nextTheme === 'light' ? 'sun-o' : 'moon-o'}`} aria-hidden="true"></i>
+                <span className="sr-only">Switch to {nextTheme} mode</span>
+              </button>
+            </Tooltip>
+          </li>
           <li>
             <Tooltip label="Resume">
               <a

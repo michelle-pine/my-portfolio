@@ -15,24 +15,26 @@
       display: flex;
       flex-direction: column;
       padding: 0;
-      border: $border-width solid $purple;
+      background: $color-panel-body;
+      box-shadow: $color-card-shadow;
+      border: $panel-border-width solid $color-border;
       .emotiquote-accomplishment {
         padding: 10px;
         &.accomplishment-title {
-          background: $dark-purple;
+          background: $color-surface;
           h3 {
             margin-block-start: 0em;
             margin-block-end: 0em;
           }
         }
         &:not(:last-child) {
-          border-bottom: $border-width solid $purple;
+          border-bottom: $border-width solid $color-rule;
         }
         .fa {
-          color: $yellow;
+          color: $color-accent;
         }
         a {
-          color: $yellow;
+          color: $color-accent;
           text-decoration: none;
           @include transition;
           &:hover, &:focus {

@@ -1,0 +1,48 @@
+@use '../../tokens' as *;
+
+.text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .text-field-label {
+    font-family: $display-font;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: lowercase;
+    color: $color-accent;
+  }
+  // The asterisk is decorative; the field's `required` is what assistive
+  // technology announces.
+  .text-field-required {
+    color: $color-text-muted;
+  }
+
+  // Same colours, border and shadow as the search and filter controls.
+  .text-field-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: $filter-height;
+    padding: 8px 16px;
+    @include body-text;
+    font-size: 15px;
+    color: $color-text;
+    background-color: $color-field;
+    border: $border-width solid $color-field-border;
+    border-radius: $radius-pill;
+    box-shadow: $color-field-shadow;
+    @include transition;
+    &:hover,
+    &:focus {
+      background-color: $color-field-hover;
+    }
+  }
+  // Several lines of text read better in a panel than in a pill.
+  .text-field-input--multiline {
+    border-radius: $radius-panel;
+    padding: 10px 16px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+}

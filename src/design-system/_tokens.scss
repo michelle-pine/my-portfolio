@@ -1,15 +1,214 @@
+@use 'sass:color';
+@use 'sass:map';
 @use 'sass:math';
 @use 'sass:string';
 
 $magenta: #E9275B;
+$pill-magenta: #dd2556; // $magenta, 5% darker so white text on it passes 4.5:1
 $deep-magenta: #960f33; // $magenta, darkened to 4.5:1 on the sun gradient
-$dark-purple: #392270;
-$darkest-purple: #01082d;
+$deep-purple: #392270;
+$midnight: #01082d;
+$city-purple: #1b1464;   // the original skyline's rooftops
 $yellow: #ffff66;
 $purple: #5736A7;
 $control-border: #b88cef; // 3:1+ on the page, control, menu and highlighted row
 $white: #FFF;
+$black: #000;
 $muted-text: rgb(189, 189, 189); // secondary text inside panels (dates, descriptions)
+$filter-placeholder: rgb(176, 176, 176);
+$lavender: #f3eefc;       // light theme surfaces
+$lavender-hover: #e4d9f7; // light theme controls on hover and focus
+$blush: #fbf6f8;         // pale page; the skyline fades into it
+
+// Derived colours, so every theme token points at the palette. Translucent
+// ones are named <colour>-<opacity %>.
+$heather: #6e5a9e;                                // faint text, placeholder (pale theme)
+$marigold: #f7d364;                               // loading spinner
+$abyss: color.adjust($midnight, $lightness: -5%); // scrolled navbar
+$lilac: color.mix($purple, $white, 55%);          // pale sky, top
+$butter: color.mix($yellow, $white, 55%);         // pale sky, bottom
+$wisteria: color.mix($purple, $white, 30%);       // shape samples
+$thistle: color.mix($purple, $white, 25%);        // dividers and rules
+$black-80: rgba($black, 0.8);
+$white-80: rgba($white, 0.8);
+$white-50: rgba($white, 0.5);
+$deep-purple-50: rgba($deep-purple, 0.5);
+$deep-purple-18: rgba($deep-purple, 0.18);
+$deep-purple-10: rgba($deep-purple, 0.1);
+$midnight-45: rgba($midnight, 0.45);
+$abyss-50: rgba($abyss, 0.5);
+$purple-08: rgba($purple, 0.08);
+
+// Themes. The palette above is fixed; components use the $color-* tokens below,
+// which are CSS custom properties, so <ThemeProvider> can swap the whole site by
+// setting data-theme on <html>. The sun, moon, logo and stars are the same in
+// every theme, so they use the palette directly; the sunset behind them is themed.
+// Light contrast: text 19.6:1, accent 7.9:1 and footer text 5.4:1 on $blush;
+// placeholder 5.1:1 on $lavender; white on the deep magenta pill 8.7:1.
+$themes: (
+  dark: (
+    page: $midnight,              // page background, footer, insets
+    surface: $deep-purple,              // panels, card headers, controls at rest
+    surface-hover: $purple,             // controls on hover and focus
+    border: $purple,                    // panel and pill outlines
+    card-shadow: none,                  // cards and panels at rest
+    loader: $black-80,         // loading overlay
+    loader-ink: $marigold,                // loading spinner
+    shape-sample: $deep-purple,         // shape demos on the docs page
+    divider: $deep-purple,              // rules between table and list rows
+    rule: $purple,                      // rules under headings and between list items
+    chip: transparent,                  // fill of small pills (skills, stack, year)
+    big-link: transparent,              // BigLink fill
+    big-link-border: $purple,
+    big-link-hover: $deep-purple,
+    big-link-icon: $deep-purple,        // fill behind the BigLink icon
+    big-link-ink: $white,               // BigLink icon
+    big-link-text: $yellow,             // BigLink label and arrow
+    hover-border: $purple,              // outlines that appear on hover and focus
+    control-border: $control-border,    // form controls (3:1 on every surface)
+    text: $white,                       // body text
+    text-muted: $muted-text,            // dates, descriptions, captions
+    text-faint: $white-50, // footer
+    placeholder: $filter-placeholder,
+    accent: $yellow,                    // titles, links, icons, focus ring
+    on-accent: $midnight,         // text on an accent fill
+    selected: $yellow,                  // the current page's nav pill
+    on-selected: $midnight,
+    nav: $abyss, // scrolled navbar and open menu
+    nav-border: $deep-purple-50,
+    nav-shadow: none,                   // scrolled navbar
+    inset: $midnight-45,        // quote blocks inside a panel
+    shadow: $abyss-50,
+    card: transparent,                  // project cards at rest
+    card-hover: $deep-purple,
+    card-border: $deep-purple,
+    panel: $deep-purple,                // filled panels holding prose
+    panel-body: transparent,            // body of an outlined panel holding prose
+    intro-border: $purple,              // projects page intro
+    field: $deep-purple,                // search and filter fields
+    field-hover: $purple,
+    field-border: $control-border,
+    field-shadow: none,
+    menu-border: $control-border,       // open dropdown menu
+    sky-top: $magenta,                  // sunset gradient behind the parallax
+    skyline: $city-purple,              // skyline rooftops; it fades into page
+    sky-bottom: $yellow,
+    pill: $deep-purple,                 // nav pills, icon buttons, back button
+    pill-hover: $purple,
+    pill-text: $yellow,
+  ),
+  light: (
+    page: $blush,
+    surface: $lavender,
+    surface-hover: $lavender-hover,
+    // No outlines in light: white and lavender fills and a soft shadow do the work.
+    border: transparent,
+    card-shadow: 0 1px 4px $deep-purple-10, // white cards and panels at rest
+    loader: $white-80,
+    loader-ink: $purple,
+    shape-sample: $wisteria, // strong enough to show the corners
+    divider: $thistle,
+    rule: $thistle,
+    chip: $lavender,                    // so chips keep their shape without an outline
+    // BigLinks are one solid block in the skyline's magenta. White label is
+    // 4.3:1 (large text, 3:1 needed) at rest and 8.7:1 on hover.
+    big-link: $magenta,
+    big-link-border: transparent,       // no pale ring around the magenta
+    big-link-hover: $deep-magenta,
+    big-link-icon: transparent,
+    big-link-ink: $white,
+    big-link-text: $white,
+    hover-border: transparent,          // no outline appears on hover in light
+    control-border: $purple,
+    text: $black,
+    text-muted: $black,
+    text-faint: $heather,
+    placeholder: $heather,
+    accent: $purple,                    // 7.9:1 on the page, 6.2:1 on $lavender-hover
+    on-accent: $white,
+    // The skyline's magenta, a touch darker so the white label passes (4.7:1).
+    selected: $pill-magenta,
+    on-selected: $white,
+    nav: $white,
+    nav-border: transparent,            // a shadow instead of a line
+    nav-shadow: 0 2px 10px $deep-purple-10,
+    inset: $purple-08,
+    shadow: $deep-purple-18,
+    // Prose always sits on white; cards keep their fill on hover.
+    card: $white,
+    card-hover: $white,
+    card-border: transparent,
+    panel: $white,
+    panel-body: $white,
+    // The intro and filter fields read like the cards: white, no outline.
+    intro-border: transparent,
+    field: $white,
+    field-hover: $white,
+    field-border: transparent,
+    // No outlines: the fields and their menus lift off the page with a shadow.
+    field-shadow: 0 2px 8px $deep-purple-10,
+    menu-border: transparent,
+    // A paler sunset, so the light page doesn't sit under a saturated sky.
+    sky-top: $lilac,
+    skyline: $magenta,
+    sky-bottom: $butter,
+    pill: $lavender,
+    pill-hover: $lavender-hover,
+    pill-text: $purple,                 // 7.4:1 on $lavender, 6.2:1 on hover
+  ),
+);
+
+// Writes one theme's values as custom properties. Used by foundations.scss.
+
+$color-page: var(--color-page);
+$color-surface: var(--color-surface);
+$color-surface-hover: var(--color-surface-hover);
+$color-border: var(--color-border);
+$color-card-shadow: var(--color-card-shadow);
+$color-loader: var(--color-loader);
+$color-loader-ink: var(--color-loader-ink);
+$color-shape-sample: var(--color-shape-sample);
+$color-divider: var(--color-divider);
+$color-rule: var(--color-rule);
+$color-chip: var(--color-chip);
+$color-big-link: var(--color-big-link);
+$color-big-link-border: var(--color-big-link-border);
+$color-big-link-hover: var(--color-big-link-hover);
+$color-big-link-icon: var(--color-big-link-icon);
+$color-big-link-ink: var(--color-big-link-ink);
+$color-big-link-text: var(--color-big-link-text);
+$color-hover-border: var(--color-hover-border);
+$color-control-border: var(--color-control-border);
+$color-text: var(--color-text);
+$color-text-muted: var(--color-text-muted);
+$color-text-faint: var(--color-text-faint);
+$color-placeholder: var(--color-placeholder);
+$color-accent: var(--color-accent);
+$color-on-accent: var(--color-on-accent);
+$color-selected: var(--color-selected);
+$color-on-selected: var(--color-on-selected);
+$color-nav: var(--color-nav);
+$color-nav-border: var(--color-nav-border);
+$color-nav-shadow: var(--color-nav-shadow);
+$color-inset: var(--color-inset);
+$color-shadow: var(--color-shadow);
+$color-card: var(--color-card);
+$color-card-border: var(--color-card-border);
+$color-card-hover: var(--color-card-hover);
+$color-panel: var(--color-panel);
+$color-panel-body: var(--color-panel-body);
+$color-intro-border: var(--color-intro-border);
+$color-field: var(--color-field);
+$color-field-hover: var(--color-field-hover);
+$color-field-border: var(--color-field-border);
+$color-field-shadow: var(--color-field-shadow);
+$color-menu-border: var(--color-menu-border);
+$color-sky-top: var(--color-sky-top);
+$color-skyline: var(--color-skyline);
+$color-sky-bottom: var(--color-sky-bottom);
+$color-pill: var(--color-pill);
+$color-pill-hover: var(--color-pill-hover);
+$color-pill-text: var(--color-pill-text);
 
 // Shape. Every surface is one of three shapes: a panel, a pill, or a box.
 $border-width: 2px;
@@ -19,6 +218,28 @@ $radius-box: 4px;    // checkboxes
 // A filled band (a header) inside a bordered panel: the panel's corner less its
 // border, so the fill meets the border's inner curve instead of poking out.
 $radius-panel-inner: $radius-panel - $border-width;
+// Width of panel, card and BigLink outlines; themed in $theme-metrics.
+$panel-border-width: var(--panel-border-width);
+
+// Theme values that aren't colours. Every theme sets every key.
+$theme-metrics: (
+  dark: (
+    panel-border-width: $border-width,
+  ),
+  light: (
+    // Zero rather than transparent, so no gap shows around a filled header.
+    panel-border-width: 0px,
+  ),
+);
+
+@mixin theme-properties($name) {
+  @each $token, $value in map.get($themes, $name) {
+    --color-#{$token}: #{$value};
+  }
+  @each $token, $value in map.get($theme-metrics, $name) {
+    --#{$token}: #{$value};
+  }
+}
 
 // Panels and BigLinks go edge to edge below this width; cards stack below the
 // narrower one.
@@ -50,7 +271,7 @@ $body-font: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
 $display-font: 'Datatype', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
 @mixin shadow {
-  box-shadow: 0px 8px 15px rgba(1, 4, 19, 0.5);
+  box-shadow: 0px 8px 15px $color-shadow;
 }
 
 @function multiple-box-shadow ($n) {
@@ -77,7 +298,6 @@ $body-weight: 300;
 // Shared look for the project search box and filter dropdowns, so all three
 // controls match: same height, padding, type, colours, icon, and states.
 $filter-height: 36px;
-$filter-placeholder: rgb(176, 176, 176);
 @mixin filter-control {
   box-sizing: border-box;
   width: 100%;
@@ -89,16 +309,17 @@ $filter-placeholder: rgb(176, 176, 176);
   letter-spacing: 0.03em;
   text-align: left;
   text-transform: lowercase;
-  color: $white;
-  background-color: $dark-purple;
-  border: $border-width solid $control-border;
+  color: $color-text;
+  background-color: $color-field;
+  border: $border-width solid $color-field-border;
   border-radius: 25px;
+  box-shadow: $color-field-shadow;
   @include transition;
 }
 @mixin filter-control-active {
-  background-color: $purple;
-  border-color: $control-border;
-  color: $white;
+  background-color: $color-field-hover;
+  border-color: $color-field-border;
+  color: $color-text;
 }
 // Trailing icon (search magnifier or dropdown chevron).
 @mixin filter-icon {
@@ -108,6 +329,6 @@ $filter-placeholder: rgb(176, 176, 176);
   transform: translateY(-50%);
   font-size: 12px;
   line-height: 1;
-  color: $yellow;
+  color: $color-accent;
   pointer-events: none;
 }
