@@ -2,7 +2,9 @@
 
 .experience {
   display: flex;
-  border: $border-width solid $purple;
+  background: $color-panel-body;
+  box-shadow: $color-card-shadow;
+  border: $panel-border-width solid $color-border;
   flex-direction: column;
   border-radius: $radius-panel;
   padding-bottom: 10px;
@@ -14,9 +16,9 @@
   .experience-organization {
     border-radius: $radius-panel-inner $radius-panel-inner 0 0;
     padding: 10px;
-    border-bottom: $border-width solid $purple;
-    color: $yellow;
-    background: $dark-purple;
+    border-bottom: $panel-border-width solid $color-border;
+    color: $color-accent;
+    background: $color-surface;
 
     font-size: 16px;
     h3 {
@@ -34,13 +36,13 @@
     }
 
     .year {
-      color: $muted-text;
+      color: $color-text-muted;
       font-size: 12px;
     }
   }
   .experience-description {
     padding: 0px 10px 10px 10px;
-    color: $muted-text;
+    color: $color-text-muted;
     @include body-text;
     p {
       margin-bottom: 0px;

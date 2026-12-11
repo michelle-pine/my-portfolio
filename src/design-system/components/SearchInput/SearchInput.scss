@@ -5,14 +5,14 @@
   .search-input-field {
     @include filter-control;
     &::placeholder {
-      color: $filter-placeholder;
+      color: $color-placeholder;
       opacity: 1;
     }
     &:focus,
     &:hover {
       @include filter-control-active;
       &::placeholder {
-        color: $white;
+        color: $color-text;
       }
     }
   }

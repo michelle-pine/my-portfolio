@@ -12,8 +12,9 @@
     justify-content: center;
     margin: 0px 25px 35px 25px;
     width: 45vw;
-    background: $dark-purple;
-    border: $border-width solid $purple;
+    background: $color-panel;
+    border: $panel-border-width solid $color-intro-border;
+    box-shadow: $color-card-shadow;
     padding: 15px;
     border-radius: 10px;
     .info-photo {

@@ -9,11 +9,11 @@
     position: relative;
     display: flex;
     align-items: center;
-    color: $filter-placeholder;
+    color: $color-placeholder;
     cursor: pointer;
 
     &.has-value {
-      color: $white;
+      color: $color-text;
     }
     .multi-select-value {
       overflow: hidden;
@@ -38,8 +38,8 @@
     right: 0;
     margin: 0;
     padding: 5px 0;
-    background-color: $dark-purple;
-    border: $border-width solid $control-border;
+    background-color: $color-field;
+    border: $border-width solid $color-menu-border;
     border-radius: $radius-panel;
     @include shadow;
   }
@@ -53,7 +53,7 @@
     padding: 8px 15px;
     font-family: $display-font;
     letter-spacing: 0.03em;
-    color: $white;
+    color: $color-text;
     text-transform: lowercase;
     cursor: pointer;
 
@@ -73,14 +73,14 @@
       width: 16px;
       height: 16px;
       box-sizing: border-box;
-      border: $border-width solid $control-border;
+      border: $border-width solid $color-control-border;
       border-radius: $radius-box;
-      background: $darkest-purple;
+      background: $color-page;
     }
     // Checkmark: a rotated L drawn with borders.
     .multi-select-input:checked + .multi-select-box {
-      background: $yellow;
-      border-color: $yellow;
+      background: $color-accent;
+      border-color: $color-accent;
       &::after {
         content: '';
         position: absolute;
@@ -88,18 +88,18 @@
         top: 0px;
         width: 4px;
         height: 8px;
-        border: solid $darkest-purple;
+        border: solid $color-on-accent;
         border-width: 0 2px 2px 0;
         transform: rotate(45deg);
       }
     }
     .multi-select-input:focus-visible + .multi-select-box {
-      outline: 3px solid $yellow;
+      outline: 3px solid $color-accent;
       outline-offset: 2px;
     }
     &:hover,
     &:focus-within {
-      background-color: $purple;
+      background-color: $color-surface-hover;
     }
   }
 }

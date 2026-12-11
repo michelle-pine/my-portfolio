@@ -1,6 +1,7 @@
-import { render, screen, within, fireEvent } from '@testing-library/react';
+import { act, render, screen, within, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
+import { ThemeProvider, STORAGE_KEY } from './theme';
 import projects from './data/projects';
 import fruitbat from './data/fruitbat';
 import { RESUME_URL } from './data/links';
@@ -9,11 +10,18 @@ beforeAll(() => {
   window.scrollTo = () => {};
 });
 
+afterEach(() => {
+  localStorage.clear();
+  delete document.documentElement.dataset.theme;
+});
+
 function renderAt(path) {
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>
+    <ThemeProvider>
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    </ThemeProvider>
   );
 }
 
@@ -154,6 +162,63 @@ describe('App', () => {
       'href',
       expect.stringMatching(/SKILL\.md$/)
     );
+  });
+
+  it('switches between dark and light themes from the navbar, and remembers the choice', () => {
+    renderAt('/');
+    const root = document.documentElement;
+    expect(root.dataset.theme).toBe('dark');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+    expect(root.dataset.theme).toBe('light');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('light');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    expect(root.dataset.theme).toBe('dark');
+    expect(localStorage.getItem(STORAGE_KEY)).toBe('dark');
+  });
+
+  it('follows the system theme until the visitor picks one', () => {
+    let listener;
+    const query = {
+      matches: true, // system prefers light
+      addEventListener: (_type, fn) => (listener = fn),
+      removeEventListener: () => {},
+    };
+    window.matchMedia = vi.fn(() => query);
+    try {
+      renderAt('/');
+      const root = document.documentElement;
+      expect(root.dataset.theme).toBe('light');
+
+      act(() => listener({ matches: false }));
+      expect(root.dataset.theme).toBe('dark');
+
+      // Once picked with the toggle, the system no longer wins.
+      fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+      act(() => listener({ matches: false }));
+      expect(root.dataset.theme).toBe('light');
+    } finally {
+      delete window.matchMedia;
+    }
+  });
+
+  it('prefers a saved theme over the system theme', () => {
+    window.matchMedia = vi.fn(() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+    localStorage.setItem(STORAGE_KEY, 'light');
+    try {
+      renderAt('/');
+      expect(document.documentElement.dataset.theme).toBe('light');
+    } finally {
+      delete window.matchMedia;
+    }
+  });
+
+  it('starts in a saved theme', () => {
+    localStorage.setItem(STORAGE_KEY, 'light');
+    renderAt('/');
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
   });
 
   it('shows the not-found page for unknown routes', () => {

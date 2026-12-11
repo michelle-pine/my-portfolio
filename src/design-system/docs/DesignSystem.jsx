@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Title, Panel } from '..';
 import tokens from './tokens.module.scss';
-import { PRINCIPLES, COLOR_GROUPS, SHAPES, SCSS_API } from './content';
+import { useTheme } from '../../theme';
+import { PRINCIPLES, THEME_COLORS, COLOR_GROUPS, SHAPES, SCSS_API } from './content';
 import './DesignSystem.scss';
 
 // Every component documents itself in a sibling *.docs.jsx file, so a new
@@ -14,6 +15,22 @@ const COMPONENTS = Object.values(
 
 const slug = (text) => `ds-${text.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 const token = (name) => tokens?.[name] ?? '';
+
+// A theme token's value written with palette names: `$blush`, or for a
+// shadow `0 1px 4px $deep-purple-10`.
+const PALETTE = [...new Set(COLOR_GROUPS.flatMap((group) => group.colors.map((c) => c.token)))];
+function paletteName(value) {
+  if (!value) return value;
+  // Longest values first, so rgba(…, 0.1) isn't matched inside rgba(…, 0.18).
+  const byLength = [...PALETTE].sort((a, b) => token(b).length - token(a).length);
+  let named = value;
+  for (const name of byLength) {
+    const raw = token(name);
+    if (raw) named = named.split(raw).join(`$${name}`);
+  }
+  return named;
+}
+
 
 // HashRouter owns the URL hash, so in-page links move focus themselves.
 function JumpLink({ to, children }) {
@@ -125,20 +142,42 @@ function ComponentDoc({ doc }) {
 }
 
 function Tokens() {
+  const { theme } = useTheme();
   return (
     <>
+      <div className="ds-block ds-token-group">
+        <h4 className="ds-subheading">Theme</h4>
+        <p className="ds-muted">
+          What components use. Swatches show the active theme; switch it from the navbar.
+        </p>
+        <ul className="ds-swatches">
+          {THEME_COLORS.map(({ token: name, role }) => (
+            <li key={name} className="ds-swatch">
+              <span className="ds-swatch-chip" style={{ background: `var(--color-${name})` }} />
+              <span className="ds-swatch-text">
+                <code>$color-{name}</code>
+                <span className="ds-swatch-value">
+                  {paletteName(token(`theme-${theme}-${name}`))}
+                </span>
+                <span className="ds-swatch-role">{role}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       {COLOR_GROUPS.map((group) => (
         <div key={group.title} className="ds-block ds-token-group">
           <h4 className="ds-subheading">{group.title}</h4>
           {group.note && <p className="ds-muted">{group.note}</p>}
           <ul className="ds-swatches">
-            {group.colors.map(({ token: name, role }) => (
+            {group.colors.map(({ token: name, also }) => (
               <li key={name} className="ds-swatch">
                 <span className="ds-swatch-chip" style={{ background: token(name) }} />
                 <span className="ds-swatch-text">
                   <code>${name}</code>
                   <span className="ds-swatch-value">{token(name)}</span>
-                  {role && <span className="ds-swatch-role">{role}</span>}
+                  {also && <span className="ds-swatch-role">{also}</span>}
                 </span>
               </li>
             ))}

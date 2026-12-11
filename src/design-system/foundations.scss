@@ -2,6 +2,19 @@
 // component. Imported once, from main.jsx, just before the site's index.scss.
 @use 'tokens' as *;
 
+// Theme colours. Dark is the default; <ThemeProvider> (src/theme) sets
+// data-theme on <html> to switch. color-scheme keeps native scrollbars and
+// form widgets in step.
+:root,
+:root[data-theme='dark'] {
+  @include theme-properties(dark);
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  @include theme-properties(light);
+  color-scheme: light;
+}
+
 strong {
   font-weight: 600;
 }
@@ -19,7 +32,7 @@ strong {
 
 // One consistent, high-contrast focus indicator for keyboard users.
 :focus-visible {
-  outline: 3px solid $yellow;
+  outline: 3px solid $color-accent;
   outline-offset: 3px;
 }
 
@@ -28,14 +41,15 @@ strong {
 .page .page-description {
   max-width: 700px;
   margin: 0 auto;
-  background: $dark-purple;
-  border: $border-width solid $purple;
+  background: $color-panel;
+  border: $panel-border-width solid $color-border;
+  box-shadow: $color-card-shadow;
   @include body-text;
   padding: 15px;
   border-radius: $radius-panel;
   margin-bottom: 25px;
   a {
-    color: $yellow;
+    color: $color-accent;
     @include transition();
     text-decoration: underline;
     text-underline-offset: 3px;

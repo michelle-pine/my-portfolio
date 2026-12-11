@@ -1,19 +1,21 @@
 @use '../../tokens' as *;
 
 .skills {
-  border: $border-width solid $purple;
+  background: $color-panel-body;
+  box-shadow: $color-card-shadow;
+  border: $panel-border-width solid $color-border;
   border-radius: $radius-panel;
   .skills-header {
     margin: 0;
     font-size: 16px;
     border-radius: $radius-panel-inner $radius-panel-inner 0 0;
-    background: $dark-purple;
+    background: $color-surface;
     padding: 10px;
-    color: $yellow;
+    color: $color-accent;
     font-family: $display-font;
     font-weight: 600;
     letter-spacing: 0.02em;
-    border-bottom: $border-width solid $purple;
+    border-bottom: $panel-border-width solid $color-border;
     i {
       margin-right: 10px;
     }
@@ -28,8 +30,9 @@
       font-size: 12px;
       font-weight: 500;
       border-radius: $radius-pill;
-      border: 2px solid $purple;
-      color: $yellow;
+      background: $color-chip;
+      border: 2px solid $color-border;
+      color: $color-accent;
       text-align: center;
       margin-right: 5px;
       margin-bottom: 5px

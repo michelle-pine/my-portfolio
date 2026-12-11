@@ -4,6 +4,7 @@
 // The living docs are at #/design-system (see ./docs).
 
 /* PLOP_INJECT_IMPORT */
+import TextField from './components/TextField';
 import Tooltip from './components/Tooltip';
 import SearchInput from './components/SearchInput';
 import Panel from './components/Panel';
@@ -17,6 +18,7 @@ import Title from './components/Title';
 
 export {
   /* PLOP_INJECT_EXPORT */
+	TextField,
 	Tooltip,
 	SearchInput,
 	Panel,

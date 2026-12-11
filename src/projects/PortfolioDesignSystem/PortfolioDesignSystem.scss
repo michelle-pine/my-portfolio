@@ -3,7 +3,7 @@
 .portfolio-design-system {
   .page-description {
     h3 {
-      color: $yellow;
+      color: $color-accent;
       font-family: $display-font;
       letter-spacing: 0.02em;
       font-size: 16px;
@@ -23,7 +23,7 @@
     summary {
       cursor: pointer;
       font-family: $display-font;
-      color: $yellow;
+      color: $color-accent;
       text-transform: lowercase;
     }
     pre {
@@ -31,7 +31,7 @@
       overflow: auto;
       margin: 15px 0 0;
       padding: 12px;
-      background: $darkest-purple;
+      background: $color-page;
       border-radius: $radius-panel;
       code {
         font-family: $display-font;
