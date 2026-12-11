@@ -5,6 +5,20 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#01082d" />
+    <script>
+      // Apply the theme before first paint: a saved choice, else the system's.
+      // Key and values match src/theme.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta
       name="description"
       content="Michelle Pine is a Frontend Technical Lead and designer specializing in design systems, accessible user interfaces, and scalable React and TypeScript applications."
@@ -18,8 +32,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Datatype:wdth,wght@75..100,100..900&display=swap"
     />
     <title>Michelle Pine</title>
-    <script type="module" crossorigin src="/assets/index-9oyFMka5.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Bf1xeJF-.css">
+    <script type="module" crossorigin src="/assets/index-gYRZ17rs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BhwaMikJ.css">
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
