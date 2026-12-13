@@ -25,7 +25,7 @@ const caseStudies = [
     type: ['professional', 'coding', 'design'],
     image: ModernCoverImg,
     description:
-      "A new library of 90+ composable components that shares theme values with HubSpot's legacy UI, so old and new look like one product.",
+      "A new library of 90+ composable components, with HubSpot's legacy components themed to match it, so old and new look like one product.",
     tags: ['design system', 'component library', 'design tokens', 'theming', 'shadcn', 'base ui', 'stylex', 'claude skills', 'codemods', 'composition', 'accessibility', 'react', 'typescript', 'hubspot'],
     caseStudy: {
       organization: 'HubSpot',
@@ -37,7 +37,7 @@ const caseStudies = [
       ],
       highlights: [
         'Introduced 90+ new components, adopted across HubSpot, including the universal record, the unified report builder and global home.',
-        'Kept the redesign visually backwards-compatible: legacy and new components share theme values, even though their APIs are entirely different.',
+        "Brought the new design to screens that haven't migrated yet: legacy components are themed to look like the new library, even though their APIs are entirely different.",
         'Migrated product code to the new APIs with specialized Claude skills, refined against real product code until they worked in most cases.',
         "Designed a composition-first primitive layer that follows shadcn's API and wraps headless Base UI components.",
         'Built custom architecture for complex components such as chips, timelines, trees and custom inline dialogs.',
@@ -51,8 +51,8 @@ const caseStudies = [
             "A design system that thousands of applications depend on can't be replaced all at once. The token migration is what let the two libraries live side by side:",
           items: [
             "First, we tokenized the entirety of HubSpot's existing UI in a backwards-compatible way. Every legacy component got a tokenized replacement with an equivalent prop API, so codemods could swap it in 1:1 across the product.",
-            'That made the shared theme values the contract between the libraries. The new components have completely different, non-backwards-compatible APIs, but they read the same theme values as the legacy ones, so customers see one consistent product.',
-            'Because the look is shared, teams can adopt the new library a page or a component at a time, without visual seams between old and new on the same screen.',
+            "Tokenizing made the legacy components themeable, so we themed them to look like the new library. The new components have completely different, non-backwards-compatible APIs, but customers see the new design everywhere, whether or not a screen has moved to the new library yet.",
+            'Because old and new already look alike, teams can adopt the new library a page or a component at a time, without visual seams between them on the same screen.',
             "Moving to the new components is more complex than the 1:1 codemods, because the APIs don't line up. Highly specialized Claude skills map between the old components and the new ones.",
             'We built those skills incrementally: start with a more general prompt, test it against real product code, refine it where it fails, and test again, repeating until the skills worked in most cases.',
             'The new library is styled with StyleX, replacing the deprecated styled-components library. StyleX compiles styles to atomic CSS at build time instead of injecting them at runtime.',
