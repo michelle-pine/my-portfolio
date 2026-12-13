@@ -1,151 +1,194 @@
 ---
 name: design-system
-description: Build on, extract into, or document this portfolio's design system in src/design-system. Use when adding or changing a reusable component, pulling a repeated UI pattern out of a page into a component, editing SCSS tokens or mixins, or updating the living docs at #/design-system. Not for one-off page layout.
+description: Extract an app's repeated UI values and patterns into design tokens and components, and add theme switching (especially light and dark mode) driven by those tokens. Works in any web app (plain CSS, CSS Modules, Sass, Tailwind, CSS-in-JS) and covers React Native. Use when hard-coding a colour, spacing, radius or font; when adding or changing a token, theme or shared component; when adding dark mode, light mode or a theme toggle; or when auditing an app for design consistency. Not for one-off page layout.
 ---
 
-# Design system
+# Design system: tokens and themes
 
-The portfolio's look comes from a small, opinionated design system that lives
-in the app itself. It has three parts:
+The goal is an app where **switching themes changes one attribute on `<html>`
+and no component code**. Every colour a component uses comes from a token named
+for its job. Each theme supplies a value for every token, and the theme switch
+only chooses which set is live.
 
-| Part | Where |
-| --- | --- |
-| Tokens and mixins (colours, type, shape, motion) | `src/design-system/_tokens.scss` |
-| Global foundations (theme custom properties, focus ring, `.sr-only`, panels, reduced motion) | `src/design-system/foundations.scss`, imported once in `src/main.jsx` |
-| Components | `src/design-system/components/<Name>/`, exported from `src/design-system/index.js` |
-| Living docs, served at `#/design-system` | `src/design-system/docs/` plus one `<Name>.docs.jsx` per component |
+## First, orient
 
-Theming: `$themes` in `_tokens.scss` holds a dark and a light value for every
-`$color-*` token; `foundations.scss` writes them as `--color-*` custom
-properties under `:root` and `:root[data-theme='light']`. `<ThemeProvider>`
-(`src/theme/`, at the top of the tree in `src/main.jsx`) sets `data-theme` on
-`<html>`, following the system's `prefers-color-scheme` until the visitor uses the toggle, then saving that choice; `useTheme()` reads and changes it. An inline
-script in `index.html` applies the same choice before first paint.
+1. **Look for project notes** in `references/` (for example
+   `references/portfolio.md`). If one matches this app, read it first. Its
+   rules override the defaults below, and it records where things live.
+2. If there are none, **identify the stack**: how styles are written (plain
+   CSS, CSS Modules, Sass, Tailwind, CSS-in-JS, React Native), whether pages
+   are server-rendered, and whether tokens or a theme already exist. Then
+   read the matching section of `references/stacks.md`.
+3. **Inventory the raw values**:
 
-`src/styles/_variables.scss` only forwards the tokens, so old
-`@use '../../styles/variables'` paths still work. `src/components/` holds site
-pieces (Navbar, Header, Footer, Loader, LockedProject), not library components.
+   ```sh
+   node .claude/skills/design-system/scripts/inventory.mjs src
+   ```
 
-## The rules
+   It lists every colour literal by frequency and location, flags
+   near-duplicate colours, and counts the values used for radius, font size,
+   shadow, font family, z-index and transition. It also lists any existing
+   theme branches (`[data-theme]`, `.dark`, `dark:`, `prefers-color-scheme`).
+   Read the result as the map of what to tokenize.
 
-These are the system's opinions. A change that breaks one is a bug, not a
-variation. The wording shown on the docs page is in `docs/content.js`
-(`PRINCIPLES`); keep the two in step.
+## The token model
 
-1. **Two themes, one sky.** Dark (default) and light. Component SCSS uses the `$color-*` theme tokens, never palette colours (`$yellow`, `$deep-purple`, …), so it follows the theme. The sun, moon, logo and stars use the palette directly and look the same in both; the sunset (`$color-sky-*`) and skyline (`$color-skyline`, fading into `$color-page` via the `skyline` mixin in `Header.scss`) are themed like everything else. Theme-only values belong in `$themes` / `$theme-metrics` with a `transparent`, `none` or 0 counterpart, never in a `[data-theme]` selector, and no token is named after a theme; `index.test.js` enforces all three.
-2. **The accent means "look here."** `$color-accent` (yellow in dark, purple in light) for titles, links, icons and the focus ring; `$color-selected` (yellow / magenta) for the current page's pill. Body text is white in dark, black in light. Nothing decorative uses it. Pills (`$color-pill`) are dark purple in dark and lavender in light.
-3. **Two typefaces, fixed jobs.** Datatype (`$display-font`) for anything you scan: titles and BigLinks in UPPERCASE, controls in lowercase. Inter Tight at 300 (`@include body-text`) for prose.
-4. **Three shapes, one stroke.** `$radius-panel` (10px), `$radius-pill` (25px), `$radius-box` (4px); every border is `$border-width`. Outlines that light mode drops use `$panel-border-width` (2px in dark, 0 in light) so no gap shows around filled headers, and white cards take `$color-card-shadow`: give anything that holds text a fill (`$color-panel`, `$color-panel-body`, `$color-chip`) so it keeps its shape without an outline.
-5. **Edge to edge on small screens.** Below `$bp-full-bleed` panels and BigLinks lose side borders and corners; below `$bp-single-column` cards stack.
-6. **Motion is slow, focus is instant.** `@include transition`. Never animate the outline. Reduced motion turns everything off.
-7. **Accessible by construction.** Every control works from the keyboard. Icon-only controls get `.sr-only` text and a `Tooltip`. A link that opens a new tab says so. Never remove the focus ring.
+Three layers. Components only ever touch the second.
 
-In component SCSS, use tokens and mixins only. If a value has no token, either
-it belongs to one of the shapes above or it needs a new token (see below).
+| Layer | Named by | Example | Changes with theme? |
+| --- | --- | --- | --- |
+| **Palette** | what it is | `blue-600`, `$midnight`, `ink-10` (10% alpha) | No. Fixed raw values, the only place literals live. |
+| **Role tokens** | the job it does | `color-page`, `color-text-muted`, `color-accent`, `color-border` | Yes. Each theme maps every role to a palette entry. |
+| **Component tokens** | component + job | `color-big-link`, `color-nav-shadow` | Yes. Only when a component must differ from the shared role in some theme. |
 
-## Library or site?
+The naming rules are what make themes work:
 
-A component belongs in the design system if it could appear on two unrelated
-pages and has no site copy or routes baked in. A component that hard-codes text
-("This Project is Locked"), the owner's name, or a route stays in
-`src/components/`, and is built *from* library components.
+- **Name roles by job, never by look or theme.** `color-accent`, not
+  `color-yellow` (it's purple in light), and not `color-dark-bg`. A name that
+  stops being true in the other theme is a bug.
+- **Split by job, even when values match today.** If yellow is both the link
+  colour and a decorative star, make two tokens. In light mode the link must
+  change for contrast and the star may not. Merging two jobs into one token is
+  how light mode ends up broken in places nobody looked.
+- **Don't split without a reason.** A component token exists only because some
+  theme needs it to differ from the shared role. Otherwise use the role.
+- **Pair each fill with an `on-` token.** `color-accent` with
+  `color-on-accent`, `color-selected` with `color-on-selected`. Text on a fill
+  has to be checked against that fill in every theme.
+- **No token belongs to only one theme.** Every theme sets every token. When
+  a theme doesn't use one (light has card shadows, dark has outlines), that
+  theme sets it to a neutral value: `transparent`, `none` or `0px`. Never
+  define a token in one theme and leave it unset in another, and never add a
+  style only under one theme's selector. A one-theme token is brittle: each new
+  theme has to find and copy every exception, and a theme that misses one
+  inherits whatever the cascade leaves behind. With neutral values, a new
+  theme is a complete list of values, and a test can check that the keys match.
+- **Non-colour values can be themed too:** border widths, shadows, outlines.
+  They follow the same rule. Keep them in the theme maps, never in
+  `[data-theme]` selectors in components.
 
-## Workflow: extract a pattern into a component
+Shape, type, spacing, breakpoints and motion are usually theme-independent.
+They're still tokens (or mixins), because the inventory shows they drift just
+as colours do (`4px`, `5px`, `6px` radii doing one job).
 
-This is how the library was first carved out of the site.
+A starting set of roles that most apps need: `page`, `surface`,
+`surface-hover`, `border`, `divider`, `text`, `text-muted`, `text-faint`,
+`placeholder`, `accent`, `on-accent`, `selected`, `on-selected`, `danger`,
+`on-danger`, `success`, `warning`, `focus`, `shadow`, `overlay`. Add roles
+when a real usage needs one. Every token must have at least one use.
 
-1. **Find the pattern.** Grep for the class name or for its copy-pasted markup
-   (`grep -rn "page-description" src`). Note every caller and every stylesheet
-   that overrides it.
-2. **Move, don't copy.** Use `git mv` for an existing component, so its history
-   follows it. Change the SCSS `@use` path to `'../../tokens' as *`.
-3. **Keep the class names.** `utils/scrollReveal.js` and `SCROLL_TRIGGERS` in
-   `App.jsx` select elements by class, and page stylesheets override them by class.
-   Renaming a component (Project → ProjectCard) is fine; renaming its CSS
-   classes is a separate, deliberate change.
-4. **Use tokens only where the value is identical.** Replace `10px` with
-   `$radius-panel` only where it was already 10px. Extraction should not change
-   a single pixel.
-5. **Keep selector specificity.** Global styles keep their exact selectors
-   (`.page .page-description`, not `.page-description`); otherwise overrides in
-   page stylesheets start winning or losing.
-6. **Export it** from `src/design-system/index.js`, and point callers at the
-   barrel: `import { Title, BigLink } from '../../design-system';`.
-7. **Move at least one caller** to the new component in the same change, so
-   the component is used from day one. Leave the rest for later.
-8. **Document it** (next section).
+## Workflow: extract tokens from an app
 
-## Workflow: add a new component
+Do this as a series of small, reviewable changes, in this order.
 
-```sh
-yarn generate ds-component   # scaffolds jsx, scss, index, docs; registers it in the barrel
-```
+1. **Palette.** Collect the distinct values from the inventory into the
+   palette. Don't merge near-duplicates yet. Name each one by what it is; the
+   first pass has to reproduce the current UI exactly.
+2. **Roles.** For each usage, ask what job the value does (page background?
+   muted text? focus ring?) and map it to a role token. A value with three jobs
+   becomes three roles pointing at one palette entry.
+3. **Replace, without changing a single pixel.** Swap literals for role tokens
+   only where the value is identical. Keep selectors and their specificity
+   exactly as they were. Prove it with the CSS diff (Verify, below).
+4. **Enforce.** Add the check to CI so new literals can't come back:
+   `inventory.mjs src --check --allow <token files>`, plus the stack's own tests
+   (see "Enforcing it" in `references/stacks.md`).
+5. **Consolidate, as a visible change.** Now merge the near-duplicates the
+   inventory flagged, and snap stray radii and sizes to the scale. Each merge
+   changes pixels, so do it in its own change and look at it.
+6. **Then add themes** (next workflow).
 
-Then fill in `<Name>.docs.jsx`. The docs page finds it by glob, so it needs no
-other wiring:
+Extracting a repeated **component** follows the same discipline. Grep for its
+markup or class name and note every caller and every override. Move it with
+`git mv` so its history follows. Keep its class names (scripts and page styles
+may select by them). Move at least one caller onto it in the same change.
 
-```jsx
-export default {
-  name: 'Name',            // must match the barrel export
-  summary: 'One sentence: what it is and where it is used.',
-  rules: ['Opinions this component enforces. `code` in backticks renders as code.'],
-  props: [{ name, type, required, default, description }],
-  examples: [{ title, note, Demo: () => <Name />, code: '<Name />' }],
-};
-```
+## Workflow: add a second theme (light ↔ dark)
 
-`src/design-system/index.test.js` fails if a component is exported without
-docs, or if its docs still contain `TODO`.
+Once components use role tokens only, a new theme is a new set of values. No
+component changes. If a component has to change, a role is missing or is doing
+two jobs: fix the token, not the component.
 
-Demos render live inside `.page`, on a positioned canvas. If a demo has state,
-give it a small wrapper component. Pass `overrideTitle="Design System"` to any
-`Title` in a demo, because Title sets the browser tab title.
+1. **Copy the existing theme's map** and give every key a value. Don't invert
+   it mechanically; design it with the guidance below.
+2. **Check contrast for every pair**, in each theme:
 
-## Workflow: add or change a token
+   ```sh
+   node .claude/skills/design-system/scripts/contrast.mjs '<text>' '<surface>'
+   ```
 
-1. Add it to `_tokens.scss`, with a comment saying what it is for. A colour
-   components use goes in **both** themes in `$themes`, plus a
-   `$color-<name>: var(--color-<name>)` alias; check its contrast in each.
-   Theme values name palette colours only (or `transparent` / `none`): a new
-   shade, tint or translucent colour goes in the palette first, translucent
-   ones named `<colour>-<opacity %>` (`$deep-purple-10`).
-2. Add it to `docs/tokens.module.scss` (the `:export` block). The docs read
-   values from there, so the swatches can never drift from the SCSS.
-3. Give it a role in `docs/content.js` (`THEME_COLORS`, `COLOR_GROUPS` or `SHAPES`). Every
-   token has a job; when the last use of one goes, delete the token too.
+   Body text needs 4.5:1. Large text (24px, or 18.66px bold), icons, control
+   borders and the focus ring need 3:1. Check `text`, `text-muted`,
+   `placeholder` and `accent` on `page`, on each surface and on each hover
+   state, plus each `on-*` token on its fill. Record the ratios in a comment
+   next to the theme.
+3. **Wire up switching** with `references/theme-switching.md`: the preference
+   order (explicit choice > system > default), `color-scheme`, the inline
+   script in `<head>` that prevents a flash, `<meta name="theme-color">`, and
+   an accessible toggle.
+   A token the new theme doesn't need still gets a value: `transparent`,
+   `none` or `0px`, never a missing key.
+4. **Add the enforcement tests**: every theme sets the same keys, theme values
+   use palette entries only, no token is named after a theme, and no stylesheet
+   outside the token files branches on the theme.
 
-## Gotchas
+### Designing light from dark (and back)
 
-- **HashRouter owns `#`.** In-page anchor links break routing. Move focus and
-  scroll in an `onClick` instead; see `JumpLink` in `docs/DesignSystem.jsx` and
-  the skip link in `App.jsx`.
-- **Tests do not process CSS** (`css: false`). Token exports are empty under
-  Vitest, so do not assert on token values in tests.
-- **CSS order.** `foundations.scss` is imported just before `index.scss`, after
-  the app's component CSS. Keep that order; the focus ring and panels rely on it.
-- **BigLink `to` always opens a new tab.** For internal navigation use a normal
-  `Link`.
-- **The docs are lazy-loaded** (`React.lazy` in `App.jsx`), so they add nothing
-  to the main bundle. Keep imports of `docs/` out of site code.
+Same roles, different physics. What changes:
+
+- **Elevation flips.** In dark, raised surfaces get *lighter* and shadows
+  barely show. In light, surfaces are white or near-white and *shadows*
+  separate them. Expect themed `card-shadow` and `border` tokens: outlines that
+  define a card in dark often look like noise in light. Drop them
+  (`transparent` / `0px`) and let fill and shadow do the work.
+- **Accents need new values, not new hues.** Bright accents on dark (yellow,
+  cyan, lime) fail on white. Keep the role and pick a darker accent that passes.
+  In light, the accent may move to the brand's deeper colour.
+- **Pure black and pure white are harsh in big areas.** Use an off-black page
+  (`#0b0d12`-ish) in dark and a barely tinted page in light. Keep text
+  high-contrast.
+- **Desaturate large fills.** A saturated hero or gradient that glows on dark
+  shouts on light. Give big decorative areas paler, themed values.
+- **Translucent colours change meaning.** `white 10%` is a highlight on dark
+  and invisible on light. Translucent palette entries are per-theme: name them
+  by base colour and alpha (`ink-10`, `white-10`) and choose per theme.
+- **Some art shouldn't theme.** Logos, illustrations and brand marks may stay
+  fixed. Let those use palette values directly, list them as exceptions in the
+  project notes, and give them a background that works in both themes. SVG
+  icons should use `currentColor`.
+- **Images and embeds.** Check screenshots with white edges, charts, maps and
+  syntax highlighting in both themes; they're the usual leftovers.
+
+## Project notes
+
+When you apply this skill to a new app, write what you decided down in
+`references/<app>.md`, in the style of `references/portfolio.md`: where the
+tokens and theme runtime live, the app's own design rules, known exceptions,
+gotchas, and how to verify. Future sessions read it first.
 
 ## Verify
 
-1. `yarn test --run`. The suite covers every project page, the docs route, and docs completeness.
-2. `yarn build`.
-3. For an extraction, also prove the CSS did not change. Build `HEAD` and your
-   change, then compare the rules regardless of order:
+1. The app's tests and build pass.
+2. `inventory.mjs src --check --allow <token files>` passes, or reports only
+   the known exceptions listed in the project notes.
+3. **For an extraction, prove the CSS didn't change.** Build before and after,
+   then diff the rules regardless of order:
 
    ```sh
    S=$(mktemp -d)
    git worktree add --detach "$S/head" HEAD && ln -s "$PWD/node_modules" "$S/head/node_modules"
-   (cd "$S/head" && npx vite build --outDir "$S/before" --emptyOutDir)
+   (cd "$S/head" && <build command, output to "$S/before">)
    git worktree remove --force "$S/head"
-   npx vite build --outDir "$S/after" --emptyOutDir
-   node .claude/skills/design-system/scripts/css-rules.mjs "$S"/before/assets/index-*.css > "$S/a.txt"
-   node .claude/skills/design-system/scripts/css-rules.mjs "$S"/after/assets/index-*.css > "$S/b.txt"
+   <build command, output to "$S/after">
+   node .claude/skills/design-system/scripts/css-rules.mjs "$S"/before/<css file> > "$S/a.txt"
+   node .claude/skills/design-system/scripts/css-rules.mjs "$S"/after/<css file> > "$S/b.txt"
    diff "$S/a.txt" "$S/b.txt"
    ```
 
-   Expect only your intended changes. The `#stars` box-shadows are random on
-   every build, so ignore them.
-4. Open `#/design-system`, and every page you touched, at desktop width and at 375px, in both themes (toggle in the navbar).
+   Expect only your intended changes. Replacing a literal with `var(--x)` shows
+   up as a changed declaration; check that `--x` resolves to the old value in
+   the default theme.
+4. **Look at it in every theme**: each page you touched, at desktop width and
+   at 375px, with keyboard focus visible. Also check native controls (selects,
+   scrollbars, date inputs), a hard reload with the cache off (no flash), and a
+   change of OS theme while the page is open.
