@@ -4,7 +4,7 @@
   display: flex;
   background: $color-panel-body;
   box-shadow: $color-card-shadow;
-  border: $panel-border-width solid $color-border;
+  border: $border-width solid $color-border;
   flex-direction: column;
   border-radius: $radius-panel;
   padding-bottom: 10px;
@@ -14,9 +14,10 @@
     }
   }
   .experience-organization {
-    border-radius: $radius-panel-inner $radius-panel-inner 0 0;
+    @include bleed-into-border(top, left, right);
+    border-radius: $radius-panel $radius-panel 0 0;
     padding: 10px;
-    border-bottom: $panel-border-width solid $color-border;
+    border-bottom: $border-width solid $color-border;
     color: $color-accent;
     background: $color-surface;
 

@@ -3,19 +3,20 @@
 .skills {
   background: $color-panel-body;
   box-shadow: $color-card-shadow;
-  border: $panel-border-width solid $color-border;
+  border: $border-width solid $color-border;
   border-radius: $radius-panel;
   .skills-header {
     margin: 0;
+    @include bleed-into-border(top, left, right);
     font-size: 16px;
-    border-radius: $radius-panel-inner $radius-panel-inner 0 0;
+    border-radius: $radius-panel $radius-panel 0 0;
     background: $color-surface;
     padding: 10px;
     color: $color-accent;
     font-family: $display-font;
     font-weight: 600;
     letter-spacing: 0.02em;
-    border-bottom: $panel-border-width solid $color-border;
+    border-bottom: $border-width solid $color-border;
     i {
       margin-right: 10px;
     }

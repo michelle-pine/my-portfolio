@@ -23,7 +23,7 @@
       padding: 10px 15px;
       background: $color-panel;
       box-shadow: $color-card-shadow;
-      border: $panel-border-width solid $color-border;
+      border: $border-width solid $color-border;
       border-radius: 10px;
     }
     dt {
@@ -43,7 +43,7 @@
       margin-bottom: 0;
       > div {
         border-radius: 0;
-        border-width: $panel-border-width 0 0 0;
+        border-width: $border-width 0 0 0;
       }
     }
   }
@@ -78,7 +78,7 @@
         font-weight: 500;
         color: $color-accent;
         background: $color-chip;
-        border: $panel-border-width solid $color-border;
+        border: $border-width solid $color-border;
         border-radius: 25px;
       }
     }
