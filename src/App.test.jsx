@@ -173,9 +173,11 @@ describe('App', () => {
     expect(root.dataset.theme).toBe('light');
     expect(localStorage.getItem(STORAGE_KEY)).toBe('light');
 
+    // Dark is what this browser would show anyway, so going back to it
+    // forgets the choice instead of saving it.
     fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
     expect(root.dataset.theme).toBe('dark');
-    expect(localStorage.getItem(STORAGE_KEY)).toBe('dark');
+    expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
   it('follows the system theme until the visitor picks one', () => {
@@ -198,6 +200,12 @@ describe('App', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
       act(() => listener({ matches: false }));
       expect(root.dataset.theme).toBe('light');
+
+      // Picking the system's own theme follows the system again.
+      fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+      expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
+      act(() => listener({ matches: true }));
+      expect(root.dataset.theme).toBe('light');
     } finally {
       delete window.matchMedia;
     }
@@ -210,6 +218,27 @@ describe('App', () => {
       renderAt('/');
       expect(document.documentElement.dataset.theme).toBe('light');
     } finally {
+      delete window.matchMedia;
+    }
+  });
+
+  it('keeps a pick for the visit when storage is blocked', () => {
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    let listener;
+    window.matchMedia = vi.fn(() => ({
+      matches: false, // system prefers dark
+      addEventListener: (_type, fn) => (listener = fn),
+      removeEventListener: () => {},
+    }));
+    try {
+      renderAt('/');
+      fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+      act(() => listener({ matches: false }));
+      expect(document.documentElement.dataset.theme).toBe('light');
+    } finally {
+      setItem.mockRestore();
       delete window.matchMedia;
     }
   });

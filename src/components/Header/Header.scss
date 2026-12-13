@@ -28,7 +28,7 @@ $city-height: 33vh; // the skyline image's height
   background-position: 0 0;
   background-repeat: no-repeat;
   // The strip runs 2px up under the skyline so no seam shows between them.
-  mask-image: url(../../media/city.svg), linear-gradient(#000, #000);
+  mask-image: url(../../media/city.svg), linear-gradient($black, $black);
   mask-size: auto $city-height, 100% calc(#{$lift} + 2px);
   // Four-value positions: mask-position, unlike background-position, rejects
   // the three-value form (`left bottom 10vh`) and would drop the whole rule.

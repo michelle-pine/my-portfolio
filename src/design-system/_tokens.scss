@@ -19,6 +19,9 @@ $filter-placeholder: rgb(176, 176, 176);
 $lavender: #f3eefc;       // light theme surfaces
 $lavender-hover: #e4d9f7; // light theme controls on hover and focus
 $blush: #fbf6f8;         // pale page; the skyline fades into it
+$amber: #ffbf38;         // the logo sun's middle, and its glow
+$pearl: #f6f4ff;         // the moon's highlight
+$haze: #dcd6f5;          // the moon's shaded edge
 
 // Derived colours, so every theme token points at the palette. Translucent
 // ones are named <colour>-<opacity %>.
@@ -38,6 +41,7 @@ $deep-purple-10: rgba($deep-purple, 0.1);
 $midnight-45: rgba($midnight, 0.45);
 $abyss-50: rgba($abyss, 0.5);
 $purple-08: rgba($purple, 0.08);
+$amber-55: rgba($amber, 0.55);
 
 // Themes. The palette above is fixed; components use the $color-* tokens below,
 // which are CSS custom properties, so <ThemeProvider> can swap the whole site by
@@ -284,7 +288,7 @@ $display-font: 'Datatype', ui-monospace, 'SFMono-Regular', Menlo, Consolas, mono
 
 // The sun behind the name, used by the header logo and the navbar logo.
 @mixin sun-gradient {
-  background: linear-gradient(to bottom, #ffac2a 0%, #ffbf38 28%, #fff15c 86%, $yellow 100%);
+  background: linear-gradient(to bottom, #ffac2a 0%, $amber 28%, #fff15c 86%, $yellow 100%);
 }
 
 // Paragraph text. A light weight keeps long passages from looking heavy;
