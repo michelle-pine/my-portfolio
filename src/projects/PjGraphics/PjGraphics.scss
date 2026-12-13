@@ -9,7 +9,7 @@
     .pj-graphic-wrapper {
       display: inline-block;
       margin: 7.5px;
-      border: $border-width solid rgba(255, 255, 255, 0);
+      border: $border-width solid transparent;
       width: calc(50% - 15px);
       min-width: calc(50% - 15px);
       background-size: 110%;

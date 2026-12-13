@@ -138,7 +138,7 @@
       background: $color-card-hover;
       @include transition;
       .project-info {
-        background: rgba(255, 255, 255, 0);
+        background: transparent;
         border-color: 0px;
       }
     }

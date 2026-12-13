@@ -4,7 +4,7 @@
 export const PRINCIPLES = [
   {
     title: 'Two themes, one sky',
-    body: 'The site follows the system’s light or dark setting until the visitor picks one with the navbar toggle. Components use the $color-* theme tokens, never the palette, so they follow the switch. The sun, moon and stars are the same in both. The sky and skyline take their colours from theme tokens, and the skyline fades into the page, so the header always runs seamlessly into the content.',
+    body: 'The site follows the system’s light or dark setting until the visitor picks one with the navbar toggle; picking the system’s own theme goes back to following it. Components use the $color-* theme tokens, never the palette, so they follow the switch. The sun, moon and stars are the same in both. The sky and skyline take their colours from theme tokens, and the skyline fades into the page, so the header always runs seamlessly into the content.',
   },
   {
     title: 'The accent means “look here”',
@@ -102,9 +102,11 @@ export const COLOR_GROUPS = [
       { token: 'control-border' },
       { token: 'wisteria' },
       { token: 'thistle' },
+      { token: 'haze', also: 'The moon’s shaded edge' },
       { token: 'lilac' },
       { token: 'lavender-hover' },
       { token: 'lavender' },
+      { token: 'pearl', also: 'The moon’s highlight' },
     ],
   },
   {
@@ -119,6 +121,7 @@ export const COLOR_GROUPS = [
   {
     title: 'Yellows',
     colors: [
+      { token: 'amber', also: 'The middle of the logo sun' },
       { token: 'marigold' },
       { token: 'yellow', also: 'Stars and the logo sun' },
       { token: 'butter' },
@@ -143,6 +146,7 @@ export const COLOR_GROUPS = [
       { token: 'deep-purple-18' },
       { token: 'deep-purple-10' },
       { token: 'purple-08' },
+      { token: 'amber-55', also: 'The logo sun’s glow' },
       { token: 'white-80' },
       { token: 'white-50' },
     ],

@@ -15,7 +15,7 @@ $nav-collapse: 760px;
   top: 0;
   justify-content: space-between;
   z-index: 999;
-  border-bottom: $border-width solid rgba(0,0,0,0);
+  border-bottom: $border-width solid transparent;
   .navbar-left {
     display: flex;
     align-items: center;
@@ -30,7 +30,7 @@ $nav-collapse: 760px;
         -o-animation: fadein 2s; /* Opera < 12.1 */
            animation: fadein 2s;
       a {
-        border: $border-width solid rgba(0,0,0,0);
+        border: $border-width solid transparent;
         display: block;
         width: 40px;
         height: 40px;

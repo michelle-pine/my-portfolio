@@ -36,6 +36,10 @@
   lavender: $lavender;
   lavender-hover: $lavender-hover;
   blush: $blush;
+  amber: $amber;
+  amber-55: $amber-55;
+  pearl: $pearl;
+  haze: $haze;
 
   // Theme tokens, one value per theme: theme-dark-page, theme-light-page, …
   @each $theme, $tokens in $themes {

@@ -169,7 +169,7 @@ body {
       height: var(--sun);
       border-radius: 50%;
       @include sun-gradient;
-      box-shadow: 0 0 50px rgba(255, 191, 56, 0.55);
+      box-shadow: 0 0 50px $amber-55;
     }
 
     // Crescent: a white gradient disc with a circle masked out of its right
@@ -180,14 +180,14 @@ body {
       left: calc(var(--sun) - var(--overlap));
       width: var(--moon);
       height: var(--moon);
-      filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.5));
+      filter: drop-shadow(0 0 16px $white-50);
       &::before {
         content: '';
         position: absolute;
         inset: 0;
         border-radius: 50%;
-        background: linear-gradient(225deg, #ffffff 0%, #f6f4ff 45%, #dcd6f5 100%);
-        mask: radial-gradient(circle 76px at 86% 42%, transparent 98%, #000 100%);
+        background: linear-gradient(225deg, $white 0%, $pearl 45%, $haze 100%);
+        mask: radial-gradient(circle 76px at 86% 42%, transparent 98%, $black 100%);
       }
     }
 
@@ -225,7 +225,7 @@ $shadows-big:    multiple-box-shadow(100);
   position: fixed;
   left: 0;
   top: 0;
-  background: rgba(255, 255, 255, 0);
+  background: transparent;
   z-index: -1;
   box-shadow: $shadows-small;
   animation: animStar 50s linear infinite;
@@ -237,7 +237,7 @@ $shadows-big:    multiple-box-shadow(100);
     width: 1px;
     height: 1px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0);
+    background: transparent;
     box-shadow: $shadows-small;
   }
 }
@@ -249,7 +249,7 @@ $shadows-big:    multiple-box-shadow(100);
   left: 0;
   top: 0;
   z-index: -1;
-  background: rgba(255, 255, 255, 0);
+  background: transparent;
   box-shadow: $shadows-medium;
   animation: animStar 100s linear infinite;
     
@@ -260,7 +260,7 @@ $shadows-big:    multiple-box-shadow(100);
     border-radius: 50%;
     width: 2px;
     height: 2px;
-    background: rgba(255, 255, 255, 0);
+    background: transparent;
     box-shadow: $shadows-medium;
   }
 }
@@ -268,7 +268,7 @@ $shadows-big:    multiple-box-shadow(100);
 #stars3 {
   width: 4px;
   height: 4px;
-  background: rgba(255, 255, 255, 0);
+  background: transparent;
   box-shadow: $shadows-big;
   position: fixed;
   left: 0;
@@ -283,7 +283,7 @@ $shadows-big:    multiple-box-shadow(100);
     width: 3px;
     height: 3px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0);
+    background: transparent;
     box-shadow: $shadows-big;
   } 
 }

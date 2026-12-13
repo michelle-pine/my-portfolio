@@ -10,9 +10,6 @@ export const DEFAULT_THEME = 'dark';
 // (saved theme, else the system's) before first paint, so nobody sees a flash.
 export const STORAGE_KEY = 'theme';
 
-// The browser chrome colour (mobile address bar) for each theme.
-const THEME_COLORS = { dark: '#01082d', light: '#fbf6f8' }; // $midnight, $blush
-
 const ThemeContext = createContext(null);
 
 function readSavedTheme() {
@@ -37,46 +34,58 @@ function readSystemTheme() {
 }
 
 // A theme picked with the toggle wins; otherwise follow the system.
+// `choice` is 'system' until the visitor picks a theme. It's kept in state as
+// well as storage, so a pick still beats the system when storage is blocked.
 export function ThemeProvider({ children, initialTheme }) {
-  const [theme, setThemeState] = useState(
-    () => initialTheme ?? readSavedTheme() ?? readSystemTheme() ?? DEFAULT_THEME
-  );
+  const [choice, setChoice] = useState(() => initialTheme ?? readSavedTheme() ?? 'system');
+  const [systemTheme, setSystemTheme] = useState(() => readSystemTheme() ?? DEFAULT_THEME);
+  const theme = choice === 'system' ? systemTheme : choice;
 
-  // Until the visitor picks a theme, keep following the system if it changes.
+  // Track the system setting, so a visitor following it sees it change live.
   useEffect(() => {
-    if (initialTheme) return undefined;
     const query = systemQuery();
     if (!query) return undefined;
-    const onChange = (event) => {
-      if (!readSavedTheme()) setThemeState(event.matches ? 'light' : 'dark');
-    };
+    const onChange = (event) => setSystemTheme(event.matches ? 'light' : 'dark');
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
-  }, [initialTheme]);
+  }, []);
 
   useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
+    const root = document.documentElement;
+    root.dataset.theme = theme;
+    // The browser chrome (mobile address bar) takes the page colour, read from
+    // the token so it can't drift. Empty when CSS isn't loaded (tests).
+    const page = getComputedStyle(root).getPropertyValue('--color-page').trim();
+    if (page) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', page);
   }, [theme]);
 
   // Only an explicit choice is saved, so visitors who never touch the toggle
-  // keep following their system.
-  const setTheme = useCallback((next) => {
-    if (!THEMES.includes(next)) return;
-    setThemeState(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Not saved; the choice still lasts for this visit.
-    }
-  }, []);
+  // keep following their system. Picking the theme the system already uses
+  // goes back to following it, so the one toggle can always undo a choice.
+  const setTheme = useCallback(
+    (next) => {
+      if (!THEMES.includes(next)) return;
+      const followSystem = next === systemTheme;
+      setChoice(followSystem ? 'system' : next);
+      try {
+        if (followSystem) localStorage.removeItem(STORAGE_KEY);
+        else localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Not saved; the choice still lasts for this visit.
+      }
+    },
+    [systemTheme]
+  );
 
   const toggleTheme = useCallback(
     () => setTheme(theme === 'dark' ? 'light' : 'dark'),
     [theme, setTheme]
   );
 
-  const value = useMemo(() => ({ theme, setTheme, toggleTheme }), [theme, setTheme, toggleTheme]);
+  const value = useMemo(
+    () => ({ theme, choice, setTheme, toggleTheme }),
+    [theme, choice, setTheme, toggleTheme]
+  );
 
   return <ThemeContext value={value}>{children}</ThemeContext>;
 }

@@ -19,8 +19,9 @@ export default function PortfolioDesignSystem() {
       <Panel>
         <p>
           This site is built from its own small design system, and the system is opinionated on
-          purpose: one dark palette, yellow only for things you can act on, two typefaces with
-          fixed jobs, three shapes, and accessibility rules that every component follows.
+          purpose: two themes drawn from one palette, an accent only for things you can act on,
+          two typefaces with fixed jobs, three shapes, and accessibility rules that every
+          component follows.
         </p>
         <p>
           <Link to="/design-system">Browse the live component library</Link>. It renders every
@@ -45,8 +46,16 @@ export default function PortfolioDesignSystem() {
           </li>
           <li>The docs load on demand, so they add nothing to the main bundle.</li>
           <li>
-            Wrote the workflow down as a Claude skill that lives in the repository, so changes
-            made with Claude Code follow the same rules.
+            Added a light theme without touching a component. Every colour is a token named for
+            its job, each theme sets every token, and switching changes one attribute on the page.
+            The site follows the system setting until you pick a theme, with no flash on load.
+          </li>
+          <li>
+            Wrote the method down as a Claude skill that works in any app, not just this one. It
+            inventories hard-coded values, extracts them into tokens without changing a pixel,
+            and adds light and dark themes, with scripts for contrast checks and a CI check that
+            keeps raw colours out. Here it reads this site's own rules first, so changes made
+            with Claude Code follow them.
           </li>
         </ul>
       </Panel>
