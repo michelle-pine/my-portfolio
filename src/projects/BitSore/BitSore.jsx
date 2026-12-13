@@ -1,4 +1,4 @@
-import { Title, BigLink, BackButton } from '../../design-system';
+import { Title, BigLink, BackButton, Lightbox } from '../../design-system';
 import Homepage from '../../media/project-media/bitsore/homepage.png';
 import Overview from '../../media/project-media/bitsore/overview.png';
 
@@ -15,12 +15,8 @@ export default function BitSore() {
         <p>Users log a symptom by choosing where it hurts on a body map or picking from suggested symptoms, then record the date, time, pain level, and any custom fields they care about, like hours of sleep before a headache. Daily email reminders link straight to the log screen, so logging becomes a habit.</p>
         <p>Before an appointment, the history table and charts show what has been happening and how often, so users can spot patterns and bring a complete picture to their doctor. The prototype includes desktop and mobile layouts, plus getting-started help pages.</p>
       </div>
-      <a href={Homepage} target="_blank" rel="noopener noreferrer" className="page-image-wrapper">
-        <img src={Homepage} alt="BitSore landing page with the headline &quot;keep track of your symptoms&quot;, sign up and login buttons, feature summaries for logging, history, and charts, and user testimonials." />
-      </a>
-      <a href={Overview} target="_blank" rel="noopener noreferrer" className="page-image-wrapper">
-        <img src={Overview} alt="The full BitSore prototype in Figma: dozens of desktop screens for signup, logging, history, charts, and getting-started help pages." loading="lazy" />
-      </a>
+      <Lightbox src={Homepage} alt="BitSore landing page with the headline &quot;keep track of your symptoms&quot;, sign up and login buttons, feature summaries for logging, history, and charts, and user testimonials." />
+      <Lightbox src={Overview} alt="The full BitSore prototype in Figma: dozens of desktop screens for signup, logging, history, charts, and getting-started help pages." loading="lazy" />
       <BigLink to={PROTOTYPE_URL} icon="fa-laptop" text="View Figma Prototype" />
     </div>
   );

@@ -1,4 +1,4 @@
-import { Title, BigLink, BackButton } from '../../design-system';
+import { Title, BigLink, BackButton, Lightbox } from '../../design-system';
 import Vault from '../../media/project-media/passwally/vault.png';
 import Overview from '../../media/project-media/passwally/overview.png';
 
@@ -14,12 +14,8 @@ export default function PassWally() {
         <p>New users start with a short tutorial in plain language: why password security matters, how hackers guess passwords by brute force, and the simple math behind why longer passwords with uppercase letters, numbers, and special characters are much harder to crack.</p>
         <p>Saving a login works the way people already do it. Users can type it, speak it into the microphone, or write it on a paper note and scan the note with the camera. Large buttons and text, fingerprint login, folders for organizing accounts, and a plain-language warning when a saved password is easy to guess complete the experience.</p>
       </div>
-      <a href={Vault} target="_blank" rel="noopener noreferrer" className="page-image-wrapper">
-        <img src={Vault} alt="PassWally home screen showing saved login cards and folders, with a button for adding a new card." style={{ maxWidth: 350 }} />
-      </a>
-      <a href={Overview} target="_blank" rel="noopener noreferrer" className="page-image-wrapper">
-        <img src={Overview} alt="The full PassWally prototype in Figma: about 80 connected phone screens covering onboarding, account setup, the tutorial, and login card flows." loading="lazy" />
-      </a>
+      <Lightbox src={Vault} alt="PassWally home screen showing saved login cards and folders, with a button for adding a new card." thumbnailWidth={350} />
+      <Lightbox src={Overview} alt="The full PassWally prototype in Figma: about 80 connected phone screens covering onboarding, account setup, the tutorial, and login card flows." loading="lazy" />
       <BigLink to={PROTOTYPE_URL} icon="fa-mobile" text="View Figma Prototype" />
     </div>
   );

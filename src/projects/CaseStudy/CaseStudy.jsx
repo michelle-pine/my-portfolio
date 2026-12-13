@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import './CaseStudy.scss';
-import { Title, BigLink, BackButton } from '../../design-system';
+import { Title, BigLink, BackButton, Lightbox } from '../../design-system';
 
 // Case study text can link with [text](https://…). Links open in a new tab and
 // say so to screen readers, as BigLink does.
@@ -43,15 +43,13 @@ export default function CaseStudy({ caseStudy }) {
       <Title title={`${title} (${year})`} overrideTitle={title} />
       {hero ? (
         <figure className="case-study-hero-figure">
-        <a
-          href={hero.src}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="page-image-wrapper case-study-hero"
-        >
-          <img src={hero.src} alt={hero.alt} />
-        </a>
-        {hero.caption && <figcaption>{hero.caption}</figcaption>}
+          <Lightbox
+            src={hero.src}
+            alt={hero.alt}
+            caption={hero.caption}
+            className="case-study-hero"
+          />
+          {hero.caption && <figcaption>{hero.caption}</figcaption>}
         </figure>
       ) : (
         <div className="page-image-wrapper no-zoom">
@@ -124,14 +122,7 @@ export default function CaseStudy({ caseStudy }) {
         <section className="case-study-gallery" aria-label={`${title} screenshots`}>
           {gallery.map(({ src, alt, caption }) => (
             <figure key={src}>
-              <a
-                href={src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="page-image-wrapper"
-              >
-                <img src={src} alt={alt} loading="lazy" />
-              </a>
+              <Lightbox src={src} alt={alt} caption={caption} loading="lazy" />
               {caption && <figcaption>{caption}</figcaption>}
             </figure>
           ))}

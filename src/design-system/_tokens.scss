@@ -58,6 +58,7 @@ $themes: (
     card-shadow: none,                  // cards and panels at rest
     loader: $black-80,         // loading overlay
     loader-ink: $marigold,                // loading spinner
+    overlay: $black-80,                 // scrim behind the lightbox
     shape-sample: $deep-purple,         // shape demos on the docs page
     divider: $deep-purple,              // rules between table and list rows
     rule: $purple,                      // rules under headings and between list items
@@ -110,6 +111,7 @@ $themes: (
     card-shadow: 0 1px 4px $deep-purple-10, // white cards and panels at rest
     loader: $white-80,
     loader-ink: $purple,
+    overlay: $deep-purple-50,           // a purple scrim, so white images stand out
     shape-sample: $wisteria, // strong enough to show the corners
     divider: $thistle,
     rule: $thistle,
@@ -171,6 +173,7 @@ $color-border: var(--color-border);
 $color-card-shadow: var(--color-card-shadow);
 $color-loader: var(--color-loader);
 $color-loader-ink: var(--color-loader-ink);
+$color-overlay: var(--color-overlay);
 $color-shape-sample: var(--color-shape-sample);
 $color-divider: var(--color-divider);
 $color-rule: var(--color-rule);
