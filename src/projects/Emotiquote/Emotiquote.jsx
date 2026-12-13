@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './Emotiquote.scss';
-import { Title, BackButton, BigLink } from '../../design-system';
+import { Title, BackButton, BigLink, Lightbox } from '../../design-system';
 
 import EmotiquoteImg from '../../media/project-media/hackbeanpot.jpg';
 
@@ -18,7 +18,7 @@ class Emotiquote extends React.Component {
       <div className="page-description">
         <p>A ReactJS application for analyzing the emotions of famous (and not-so-famous) people, books, movies, and TV shows. Utilizes the extensive data contained in the Mediawiki API and takes advantage of the Indico API's emotional machine learning. Made in collaboration with Abigail Hodge, Samantha Price, and Sharon He.</p>
       </div>
-      <a href={EmotiquoteImg} target="_blank" rel="noopener noreferrer" className="page-image-wrapper"><img alt="Screenshot of Emotiquote" src={EmotiquoteImg}/></a>
+      <Lightbox src={EmotiquoteImg} alt="Screenshot of Emotiquote" />
       <p className="page-description no-top-border">Sam Price, Abigail Hodge, myself, and Sharon He accepting their awards for <i>Emotiquote</i> at HackBeanpot 2018.</p>
 
       <div className="emotiquote-accomplishments-wrapper">

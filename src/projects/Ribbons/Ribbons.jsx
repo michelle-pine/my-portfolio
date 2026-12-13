@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './Ribbons.scss';
-import { Title, BackButton, BigLink } from '../../design-system';
+import { Title, BackButton, BigLink, Lightbox } from '../../design-system';
 import Preview from '../../media/project-media/ribbons-view.png';
 
 class Ribbons extends React.Component {
@@ -17,7 +17,7 @@ class Ribbons extends React.Component {
       <div className="page-description">
         <p>A striking Tumblr theme that practically glows. Use colors and dynamic hover effects to beautify your blog. Developed in HTML and CSS.</p>
       </div>
-      <a href={Preview} target="_blank" rel="noopener noreferrer" className="page-image-wrapper"><img src={Preview} alt="Screenshot of the Ribbons Tumblr theme"/></a>
+      <Lightbox src={Preview} alt="Screenshot of the Ribbons Tumblr theme" />
       <BigLink to="https://pineribbonstheme.tumblr.com/" text="View Tumblr Preview" icon="fa-tumblr"/>
       <BigLink to="https://github.com/michelle-pine/RibbonsThemeForTumblr" text="View Github Code" icon="fa-github"/>
     </div>

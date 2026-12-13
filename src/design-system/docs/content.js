@@ -44,6 +44,7 @@ export const THEME_COLORS = [
   { token: 'shape-sample', role: 'Shape demos on this page' },
   { token: 'loader', role: 'Loading overlay' },
   { token: 'loader-ink', role: 'Loading spinner' },
+  { token: 'overlay', role: 'Scrim behind the lightbox' },
   { token: 'card-shadow', role: 'Soft resting shadow on white cards and panels' },
   { token: 'big-link-border', role: 'BigLink outline' },
   { token: 'big-link', role: 'BigLink fill' },

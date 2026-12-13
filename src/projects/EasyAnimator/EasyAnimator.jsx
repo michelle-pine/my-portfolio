@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import './EasyAnimator.scss';
-import { Title, BackButton, BigLink } from '../../design-system';
+import { Title, BackButton, BigLink, Lightbox } from '../../design-system';
 import Preview from '../../media/project-media/easy-animator.svg';
 import LockedProject from '../../components/LockedProject';
 
@@ -18,7 +18,7 @@ class EasyAnimator extends React.Component {
       <div className="page-description">
         <p>A complex animator software which takes textual instructions as an input and outputs a working visual animation. Coded in Java with the Swing Library, this software can produce a textual description of the animation, an interactive animation, or an svg animation per the user's preference. This project was completed in collaboration with Abigail Hodge.</p>
       </div>
-      <a href={Preview} target="_blank" rel="noopener noreferrer" className="page-image-wrapper"><img src={Preview} alt="Easy Animator rendering an animation"/></a>
+      <Lightbox src={Preview} alt="Easy Animator rendering an animation" />
       <div className="page-description no-top-border">
         <p>An svg animation produced using the Easy Animator</p>
       </div>
