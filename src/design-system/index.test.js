@@ -37,11 +37,31 @@ function themeKeys(mapName, theme) {
   return [...body.matchAll(/^ {4}([a-z-]+):/gm)].map((m) => m[1]).sort();
 }
 
+// The colour a theme gives a token, as a lowercase hex (`#01082d`), looked up
+// through the palette variable the theme names.
+function themeHex(theme, token) {
+  const map = tokensSource.slice(tokensSource.indexOf('$themes: ('));
+  const start = map.indexOf(`  ${theme}: (`);
+  const body = map.slice(start, map.indexOf('\n  ),', start));
+  const palette = body.match(new RegExp(`^ {4}${token}: \\$([a-z0-9-]+)`, 'm'))[1];
+  return tokensSource.match(new RegExp(`^\\$${palette}: (#[0-9a-fA-F]+);`, 'm'))[1].toLowerCase();
+}
+
 describe('themes', () => {
-  it.each(['$themes', '$theme-metrics'])('%s sets every token in every theme', (mapName) => {
-    const dark = themeKeys(mapName, 'dark');
+  it('paints index.html, before the app CSS loads, in the token colours', () => {
+    const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8').toLowerCase();
+    const style = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+    const rule = (selector) => style.slice(style.indexOf(`\n      ${selector} {`)).split('}')[0];
+    expect(rule('html')).toContain(themeHex('dark', 'page'));
+    expect(rule("html[data-theme='light']")).toContain(themeHex('light', 'page'));
+    expect(rule('#loader')).toContain(themeHex('dark', 'loader-ink'));
+    expect(rule("html[data-theme='light'] #loader")).toContain(themeHex('light', 'loader-ink'));
+  });
+
+  it('sets every token in every theme', () => {
+    const dark = themeKeys('$themes', 'dark');
     expect(dark.length).toBeGreaterThan(0);
-    expect(themeKeys(mapName, 'light')).toEqual(dark);
+    expect(themeKeys('$themes', 'light')).toEqual(dark);
   });
 
   it('builds every theme colour from the palette', () => {

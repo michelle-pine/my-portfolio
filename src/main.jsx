@@ -7,6 +7,7 @@ import { ThemeProvider } from './theme';
 import 'font-awesome/css/font-awesome.min.css';
 import './design-system/foundations.scss';
 import './index.scss';
+import './components/Loader/Loader.scss';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

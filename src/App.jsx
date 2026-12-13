@@ -10,13 +10,23 @@ import NotFound from './pages/NotFound';
 import Navbar from './components/Navbar';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import Loader from './components/Loader';
 import { scrollPastHeader } from './utils/scroll';
-import { showLoader } from './utils/loader';
+import { holdLoader, showLoader } from './utils/loader';
 import { startScrollReveal } from './utils/scrollReveal';
 
 // The design system docs are only for curious visitors, so they load on demand.
 const DesignSystem = lazy(() => import('./design-system/docs'));
+
+// Suspense fallback for lazy pages: keeps the loader overlay up until the
+// page's code arrives, and tells screen readers why the page is empty.
+function PageLoading() {
+  useEffect(() => holdLoader(), []);
+  return (
+    <p className="sr-only" role="status">
+      Loading…
+    </p>
+  );
+}
 
 const SCROLL_TRIGGERS = [
   '.navbar-left .navbar-link',
@@ -85,7 +95,7 @@ export default function App() {
             <Route
               path="/design-system"
               element={
-                <Suspense fallback={null}>
+                <Suspense fallback={<PageLoading />}>
                   <DesignSystem />
                 </Suspense>
               }
@@ -104,7 +114,6 @@ export default function App() {
           <Footer />
         </div>
       </main>
-      <Loader />
     </>
   );
 }
