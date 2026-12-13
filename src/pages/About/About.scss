@@ -26,7 +26,7 @@
     box-shadow: $color-card-shadow;
     padding: 25px;
     border-radius: 10px;
-    border: $panel-border-width solid $color-border;
+    border: $border-width solid $color-border;
     a {
       color: $color-accent;
       @include transition;
@@ -53,7 +53,7 @@
     }
     @media screen and (max-width: 800px) {
       flex-wrap: wrap;
-      border-width: $panel-border-width 0px;
+      border-width: $border-width 0px;
       border-radius: 0px;
       .about-bio-image {
         width: 50%;
@@ -95,9 +95,17 @@
         width: 100%;
         margin-right: 0px;
         border-radius: 0px;
-        border-width: $panel-border-width 0px 0px 0px;
+        border-width: $border-width 0px 0px 0px;
         &:last-child {
-          border-bottom: $panel-border-width solid $color-border;
+          border-bottom: $border-width solid $color-border;
+        }
+        // No side borders here, so the header has none to bleed into.
+        .skills-header {
+          margin-left: 0;
+          margin-right: 0;
+          border-left: 0;
+          border-right: 0;
+          border-radius: 0;
         }
       }
     }
@@ -112,9 +120,16 @@
       .experience {
         margin-bottom:0px;
         border-radius: 0px;
-        border-width: $panel-border-width 0px 0px 0px;
+        border-width: $border-width 0px 0px 0px;
         &:last-child {
-          border-bottom: $panel-border-width solid $color-border;
+          border-bottom: $border-width solid $color-border;
+        }
+        .experience-organization {
+          margin-left: 0;
+          margin-right: 0;
+          border-left: 0;
+          border-right: 0;
+          border-radius: 0;
         }
       }
     }

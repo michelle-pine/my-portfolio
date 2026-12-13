@@ -222,26 +222,25 @@ $radius-box: 4px;    // checkboxes
 // A filled band (a header) inside a bordered panel: the panel's corner less its
 // border, so the fill meets the border's inner curve instead of poking out.
 $radius-panel-inner: $radius-panel - $border-width;
-// Width of panel, card and BigLink outlines; themed in $theme-metrics.
-$panel-border-width: var(--panel-border-width);
-
-// Theme values that aren't colours. Every theme sets every key.
-$theme-metrics: (
-  dark: (
-    panel-border-width: $border-width,
-  ),
-  light: (
-    // Zero rather than transparent, so no gap shows around a filled header.
-    panel-border-width: 0px,
-  ),
-);
+// Themes change colours, never sizes: an outline a theme doesn't want keeps its
+// $border-width and turns transparent, so switching themes moves nothing. A
+// fill that must reach a panel's edge (a header) bleeds into the border with
+// the `bleed-into-border` mixin.
 
 @mixin theme-properties($name) {
   @each $token, $value in map.get($themes, $name) {
     --color-#{$token}: #{$value};
   }
-  @each $token, $value in map.get($theme-metrics, $name) {
-    --#{$token}: #{$value};
+}
+
+// For a filled band along a panel's edges (a header): pulls it over the
+// panel's border and draws the same border itself, so in a theme with a
+// visible outline nothing changes, and with a transparent one the fill runs
+// to the panel's edge. $sides: the edges it touches.
+@mixin bleed-into-border($sides...) {
+  @each $side in $sides {
+    margin-#{$side}: -$border-width;
+    border-#{$side}: $border-width solid $color-border;
   }
 }
 

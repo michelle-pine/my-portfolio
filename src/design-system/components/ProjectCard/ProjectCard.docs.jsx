@@ -15,7 +15,7 @@ export default {
     'Generated covers (`caseStudy`) fill the frame. Screenshots are scaled to fit.',
   ],
   props: [
-    { name: 'project', type: 'object', required: true, description: '{ title, description, image, url, year, type[], redirect?, caseStudy? }, as in data/projects.js.' },
+    { name: 'project', type: 'object', required: true, description: '{ title, description, image, url, year, type[], redirect?, caseStudy?, fillImage? }, as in data/projects.js. Case studies and `fillImage` projects crop their image to cover the slot.' },
     { name: 'single', type: 'bool', default: 'false', description: 'Spans the full row.' },
   ],
   examples: [

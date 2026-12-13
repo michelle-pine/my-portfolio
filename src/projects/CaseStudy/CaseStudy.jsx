@@ -3,6 +3,21 @@ import { Link } from 'react-router-dom';
 import './CaseStudy.scss';
 import { Title, BigLink, BackButton } from '../../design-system';
 
+// Case study text can link with [text](https://…). Links open in a new tab and
+// say so to screen readers, as BigLink does.
+function RichText({ text }) {
+  return text.split(/(\[[^\]]+\]\([^)\s]+\))/).map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (!link) return part;
+    return (
+      <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">
+        {link[1]}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  });
+}
+
 export default function CaseStudy({ caseStudy }) {
   const {
     title,
@@ -59,7 +74,9 @@ export default function CaseStudy({ caseStudy }) {
       </dl>
       <div className="page-description">
         {summary.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+          <p key={paragraph}>
+            <RichText text={paragraph} />
+          </p>
         ))}
         {quote && (
           <figure className="case-study-quote">
@@ -74,16 +91,24 @@ export default function CaseStudy({ caseStudy }) {
         <h3>Highlights</h3>
         <ul>
           {highlights.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>
+              <RichText text={item} />
+            </li>
           ))}
         </ul>
         {sections.map(({ heading, intro, items }) => (
           <section key={heading} aria-label={heading}>
             <h3>{heading}</h3>
-            {intro && <p>{intro}</p>}
+            {intro && (
+              <p>
+                <RichText text={intro} />
+              </p>
+            )}
             <ul>
               {items.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <RichText text={item} />
+                </li>
               ))}
             </ul>
           </section>
@@ -130,6 +155,10 @@ export default function CaseStudy({ caseStudy }) {
 const DEFAULT_NOTE = {
   icon: 'fa-lock',
   text: "This is proprietary work, so source code and internal screenshots aren't public. I'm happy to walk through it in more detail.",
+};
+
+RichText.propTypes = {
+  text: PropTypes.string.isRequired,
 };
 
 CaseStudy.propTypes = {

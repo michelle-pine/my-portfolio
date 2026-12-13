@@ -57,15 +57,22 @@ The naming rules are what make themes work:
   has to be checked against that fill in every theme.
 - **No token belongs to only one theme.** Every theme sets every token. When
   a theme doesn't use one (light has card shadows, dark has outlines), that
-  theme sets it to a neutral value: `transparent`, `none` or `0px`. Never
-  define a token in one theme and leave it unset in another, and never add a
-  style only under one theme's selector. A one-theme token is brittle: each new
-  theme has to find and copy every exception, and a theme that misses one
-  inherits whatever the cascade leaves behind. With neutral values, a new
-  theme is a complete list of values, and a test can check that the keys match.
-- **Non-colour values can be themed too:** border widths, shadows, outlines.
-  They follow the same rule. Keep them in the theme maps, never in
-  `[data-theme]` selectors in components.
+  theme sets it to a neutral value: `transparent` for a colour, `none` for a
+  shadow. Never define a token in one theme and leave it unset in another, and
+  never add a style only under one theme's selector. A one-theme token is
+  brittle: each new theme has to find and copy every exception, and a theme
+  that misses one inherits whatever the cascade leaves behind. With neutral
+  values, a new theme is a complete list of values, and a test can check that
+  the keys match.
+- **Themes never change layout.** Theme colours, shadows and opacity, never
+  sizes: no themed border width, padding, radius or font size. A border that
+  is 2px in one theme and `0px` in another moves everything inside it when the
+  theme switches. Keep the width and make the colour `transparent`. When a fill
+  has to reach the edge of a panel whose outline is transparent (a header
+  inside a card), let it bleed into the border: a negative margin of the border
+  width on the edges it touches, plus its own border of the same width and
+  colour. A visible outline then looks the same, and a transparent one lets
+  the fill run to the edge.
 
 Shape, type, spacing, breakpoints and motion are usually theme-independent.
 They're still tokens (or mixins), because the inventory shows they drift just
@@ -127,7 +134,7 @@ two jobs: fix the token, not the component.
    script in `<head>` that prevents a flash, `<meta name="theme-color">`, and
    an accessible toggle.
    A token the new theme doesn't need still gets a value: `transparent`,
-   `none` or `0px`, never a missing key.
+   `none`, never a missing key and never a size that differs.
 4. **Add the enforcement tests**: every theme sets the same keys, theme values
    use palette entries only, no token is named after a theme, and no stylesheet
    outside the token files branches on the theme.
@@ -140,7 +147,8 @@ Same roles, different physics. What changes:
   barely show. In light, surfaces are white or near-white and *shadows*
   separate them. Expect themed `card-shadow` and `border` tokens: outlines that
   define a card in dark often look like noise in light. Drop them
-  (`transparent` / `0px`) and let fill and shadow do the work.
+  (make them `transparent`, keeping their width) and let fill and shadow do
+  the work.
 - **Accents need new values, not new hues.** Bright accents on dark (yellow,
   cyan, lime) fail on white. Keep the role and pick a darker accent that passes.
   In light, the accent may move to the brand's deeper colour.

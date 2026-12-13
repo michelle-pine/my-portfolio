@@ -19,6 +19,17 @@
         document.documentElement.dataset.theme = theme;
       })();
     </script>
+    <style>
+      /* Paints before the app's CSS arrives: the page colour and the loader, in
+         the theme the script above chose. Mirrors $color-page and
+         $color-loader-ink in src/design-system/_tokens.scss
+         (src/design-system/index.test.js checks they match). */
+      html { background: #01082d; }
+      html[data-theme='light'] { background: #fbf6f8; }
+      #loader { position: fixed; inset: 0; z-index: 998; display: flex; align-items: center; justify-content: center; color: #f7d364; }
+      html[data-theme='light'] #loader { color: #5736a7; }
+    </style>
+    <noscript><style>#loader { display: none; }</style></noscript>
     <meta
       name="description"
       content="Michelle Pine is a Frontend Technical Lead and designer specializing in design systems, accessible user interfaces, and scalable React and TypeScript applications."
@@ -36,6 +47,21 @@
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
+    <!-- Up from the first paint until the app is ready; see src/utils/loader.js. -->
+    <div id="loader" class="loader-wrapper" aria-hidden="true">
+      <svg class="loader-spinner" width="217" height="217" viewBox="0 0 100 100">
+        <path d="M10 50A40 40 0 0 0 90 50A40 45.2 0 0 1 10 50" fill="currentColor">
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            dur="1s"
+            repeatCount="indefinite"
+            keyTimes="0;1"
+            values="0 50 52.6;360 50 52.6"
+          />
+        </path>
+      </svg>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -250,6 +250,14 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
   });
 
+  it('links to outside sources from case study text, in a new tab', () => {
+    renderAt('/projects/modernized-design-system');
+    const link = screen.getByRole('link', { name: /^Base UI\s*\(opens in a new tab\)$/ });
+    expect(link).toHaveAttribute('href', 'https://base-ui.com');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: /^shadcn\/ui/ })).toHaveAttribute('href', 'https://ui.shadcn.com');
+  });
+
   it('shows the not-found page for unknown routes', () => {
     renderAt('/nope');
     expect(screen.getByText(/This page is not found/)).toBeInTheDocument();

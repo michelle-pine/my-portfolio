@@ -40,7 +40,7 @@ token file global, not a module.
 the theme blocks twice. `--color-text: light-dark(#0b0d12, #fff)` follows
 `color-scheme`, so `:root { color-scheme: light dark }` follows the system and
 `:root[data-theme='dark'] { color-scheme: dark }` forces dark. It only works for
-colours, so a themed border width or shadow still needs the attribute blocks.
+colours, so a themed shadow still needs the attribute blocks.
 Prefer the attribute approach once there are non-colour theme values or a third
 theme.
 
@@ -54,14 +54,10 @@ $themes: (
   light: (page: $white, text: $ink, accent: $blue-600, card-shadow: 0 1px 4px $ink-10),
   dark:  (page: $ink,  text: $white, accent: $blue-300, card-shadow: none),
 );
-$theme-metrics: (                          // non-colour theme values
-  light: (panel-border-width: 0px),
-  dark:  (panel-border-width: 1px),
-);
+// Shadows can live here too; sizes can't (themes never change layout).
 
 @mixin theme-properties($name) {
   @each $token, $value in map.get($themes, $name) { --color-#{$token}: #{$value}; }
-  @each $token, $value in map.get($theme-metrics, $name) { --#{$token}: #{$value}; }
 }
 
 // Aliases, so components keep writing Sass variables.
@@ -157,7 +153,7 @@ Add stack-specific checks as tests where you can:
 
 - every theme sets the same keys (compare map keys, or let a TS type do it).
   No token belongs to only one theme; a theme that doesn't use one sets
-  `transparent`, `none` or `0px`;
+  `transparent` or `none`, never a different size;
 - theme values reference palette entries only, so no raw literals in the theme map;
 - no token is named after a theme (`color-dark-bg`) or a hue (`color-purple`).
   Role names only.

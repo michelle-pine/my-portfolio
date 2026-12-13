@@ -18,7 +18,7 @@
   .project-image {
     overflow: hidden;
     min-width: 50%;
-    border: $panel-border-width solid $color-card-border;
+    border: $border-width solid $color-card-border;
     min-height: 50%;
     border-top-left-radius: $radius-panel;
     border-bottom-left-radius: $radius-panel;
@@ -30,7 +30,7 @@
   }
   .project-info {
     background: $color-card;
-    border: $panel-border-width solid $color-card-border;
+    border: $border-width solid $color-card-border;
     border-top-right-radius: $radius-panel;
     border-bottom-right-radius: $radius-panel;
     @include transition;
@@ -107,7 +107,7 @@
     padding: 0px;
     width: 100%;
     background: $color-card;
-    border-bottom: $panel-border-width solid $color-card-border;
+    border-bottom: $border-width solid $color-card-border;
     border-radius: 0px;
     min-height: 175px;
     max-height: none;
@@ -118,7 +118,7 @@
       height: 115px;
       width: 115px;
       border-radius: 100%;
-      border: $panel-border-width solid $color-card-border;
+      border: $border-width solid $color-card-border;
     }
     .project-info {
       border: none;

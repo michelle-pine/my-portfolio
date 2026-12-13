@@ -6,7 +6,7 @@ site's own opinions. Read it before changing anything under `src/design-system`,
 
 | Part | Where |
 | --- | --- |
-| Palette, role tokens (`$themes`, `$theme-metrics`) and mixins (type, shape, motion) | `src/design-system/_tokens.scss` |
+| Palette, role tokens (`$themes`) and mixins (type, shape, motion) | `src/design-system/_tokens.scss` |
 | Global foundations (theme custom properties, `color-scheme`, focus ring, `.sr-only`, panels, reduced motion) | `src/design-system/foundations.scss`, imported once in `src/main.jsx` |
 | Components | `src/design-system/components/<Name>/`, exported from `src/design-system/index.js` |
 | Living docs, served at `#/design-system` | `src/design-system/docs/` plus one `<Name>.docs.jsx` per component |
@@ -33,10 +33,10 @@ These are the system's opinions. A change that breaks one is a bug, not a
 variation. The wording on the docs page is in `docs/content.js` (`PRINCIPLES`);
 keep the two in step.
 
-1. **Two themes, one sky.** Dark (default) and light. Component SCSS uses the `$color-*` theme tokens, never palette colours (`$yellow`, `$deep-purple`, …), so it follows the theme. The sun, moon, logo and stars use the palette directly and look the same in both; the sunset (`$color-sky-*`) and skyline (`$color-skyline`, fading into `$color-page` via the `skyline` mixin in `Header.scss`) are themed like everything else. Theme-only values belong in `$themes` / `$theme-metrics` with a `transparent`, `none` or 0 counterpart, never in a `[data-theme]` selector, and no token is named after a theme; `index.test.js` enforces all three.
+1. **Two themes, one sky.** Dark (default) and light. Component SCSS uses the `$color-*` theme tokens, never palette colours (`$yellow`, `$deep-purple`, …), so it follows the theme. The sun, moon, logo and stars use the palette directly and look the same in both; the sunset (`$color-sky-*`) and skyline (`$color-skyline`, fading into `$color-page` via the `skyline` mixin in `Header.scss`) are themed like everything else. Theme-only values belong in `$themes` with a `transparent` or `none` counterpart, never in a `[data-theme]` selector, and no token is named after a theme; `index.test.js` enforces all three. Themes never change a size, so switching moves nothing.
 2. **The accent means "look here."** `$color-accent` (yellow in dark, purple in light) for titles, links, icons and the focus ring; `$color-selected` (yellow / magenta) for the current page's pill. Body text is white in dark, black in light. Nothing decorative uses it. Pills (`$color-pill`) are dark purple in dark and lavender in light.
 3. **Two typefaces, fixed jobs.** Datatype (`$display-font`) for anything you scan: titles and BigLinks in UPPERCASE, controls in lowercase. Inter Tight at 300 (`@include body-text`) for prose.
-4. **Three shapes, one stroke.** `$radius-panel` (10px), `$radius-pill` (25px), `$radius-box` (4px); every border is `$border-width`. Outlines that light mode drops use `$panel-border-width` (2px in dark, 0 in light) so no gap shows around filled headers, and white cards take `$color-card-shadow`: give anything that holds text a fill (`$color-panel`, `$color-panel-body`, `$color-chip`) so it keeps its shape without an outline.
+4. **Three shapes, one stroke.** `$radius-panel` (10px), `$radius-pill` (25px), `$radius-box` (4px); every border is `$border-width`, in both themes. Outlines that light mode drops keep their width and turn `transparent`; a filled header inside one uses `@include bleed-into-border(top, left, right)` (with `$radius-panel` corners) so its fill reaches the panel's edge, and a layout that drops the panel's side borders (About on mobile) resets those sides. White cards take `$color-card-shadow`: give anything that holds text a fill (`$color-panel`, `$color-panel-body`, `$color-chip`) so it keeps its shape without an outline.
 5. **Edge to edge on small screens.** Below `$bp-full-bleed` panels and BigLinks lose side borders and corners; below `$bp-single-column` cards stack.
 6. **Motion is slow, focus is instant.** `@include transition`. Never animate the outline. Reduced motion turns everything off.
 7. **Accessible by construction.** Every control works from the keyboard. Icon-only controls get `.sr-only` text and a `Tooltip`. A link that opens a new tab says so. Never remove the focus ring.

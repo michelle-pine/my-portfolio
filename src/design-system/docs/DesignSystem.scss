@@ -46,7 +46,7 @@
       counter-increment: principle;
       background: $color-panel-body;
       box-shadow: $color-card-shadow;
-      border: $panel-border-width solid $color-border;
+      border: $border-width solid $color-border;
       border-radius: $radius-panel;
       padding: 15px;
       strong {
@@ -91,13 +91,16 @@
     box-shadow: $color-card-shadow;
     display: flex;
     align-items: stretch;
-    border: $panel-border-width solid $color-border;
+    border: $border-width solid $color-border;
     border-radius: $radius-panel;
     overflow: hidden;
+    // The chip is clipped to the padding box, so the fill stops there too:
+    // with a transparent outline the chip still meets the swatch's edge.
+    background-clip: padding-box;
     .ds-swatch-chip {
       flex: none;
       width: 56px;
-      border-right: $panel-border-width solid $color-border;
+      border-right: $border-width solid $color-border;
     }
     .ds-swatch-text {
       display: flex;
@@ -120,7 +123,7 @@
   .ds-type-sample {
     background: $color-panel-body;
     box-shadow: $color-card-shadow;
-    border: $panel-border-width solid $color-border;
+    border: $border-width solid $color-border;
     border-radius: $radius-panel;
     padding: 12px 15px;
     margin-bottom: 10px;
@@ -218,7 +221,7 @@
   .ds-stage {
     position: relative;
     padding: 25px;
-    border: $panel-border-width dashed $color-border;
+    border: $border-width dashed $color-border;
     border-radius: $radius-panel $radius-panel 0 0;
     background: $color-page;
     > :last-child {
@@ -263,7 +266,7 @@
     padding: 12px 15px;
     overflow-x: auto;
     background: $color-surface;
-    border: $panel-border-width solid $color-border;
+    border: $border-width solid $color-border;
     border-radius: $radius-panel;
     code {
       color: $color-text;

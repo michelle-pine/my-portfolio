@@ -1,3 +1,6 @@
+// The loader's markup is in index.html, so it shows before the app's
+// JavaScript and CSS arrive; utils/loader.js shows and hides it. These styles
+// are imported from main.jsx.
 @use '../../styles/variables' as *;
 
 .loader-wrapper {

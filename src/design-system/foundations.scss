@@ -42,7 +42,7 @@ strong {
   max-width: 700px;
   margin: 0 auto;
   background: $color-panel;
-  border: $panel-border-width solid $color-border;
+  border: $border-width solid $color-border;
   box-shadow: $color-card-shadow;
   @include body-text;
   padding: 15px;

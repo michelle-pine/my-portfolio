@@ -9,7 +9,7 @@
   background: $color-big-link;
   max-width: 725px;
   min-height: 100px;
-  border: $panel-border-width solid $color-big-link-border;
+  border: $border-width solid $color-big-link-border;
   border-radius: $radius-panel;
   margin: 0 auto;
   margin-bottom: 25px;
@@ -20,7 +20,7 @@
     background: $color-big-link-icon;
     // The link's rounded border doesn't clip its children, so round the fill too.
     border-radius: $radius-panel-inner 0 0 $radius-panel-inner;
-    border-right: $panel-border-width solid $color-big-link-border;
+    border-right: $border-width solid $color-big-link-border;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -71,7 +71,7 @@
       max-height: 75px;
       min-height: 75px;
       border-radius: 50%;
-      border: $panel-border-width solid $color-big-link-border;
+      border: $border-width solid $color-big-link-border;
       display: flex;
       align-items: center;
       justify-content: center;
