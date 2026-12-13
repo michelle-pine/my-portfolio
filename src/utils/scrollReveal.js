@@ -50,25 +50,44 @@ export function startScrollReveal(root) {
   const move = (el, item, side, instant = false) => {
     if (item.side === side) return;
     const wasHidden = item.side !== 'in';
+    // Start from how the block looks right now, read before the running
+    // animation is cancelled. A block that reverses halfway through a fade
+    // turns around from where it is instead of jumping.
     const from = getComputedStyle(el);
     const start = { opacity: from.opacity, translate: from.translate };
     item.side = side;
     item.animation?.cancel();
 
+    // Reveal: fade in and slide back to the block's natural position.
     if (side === 'in') {
+      // In the two-column projects grid (wider than 800px), even cards are the
+      // right column. Delaying them a little reveals a row left, then right.
       const rightColumn = window.innerWidth > 800 && el.matches('.project:nth-child(even)');
+      // `translate` rather than `transform`, so a component's own transform
+      // isn't overwritten.
       item.animation = el.animate([start, { opacity: 1, translate: '0 0' }], {
-        duration: 700,
+        duration: 700, // slow and settling, like the rest of the site's motion
         delay: rightColumn ? 100 : 0,
         easing: EASE,
+        // 'backwards' holds the start frame during the delay, so a delayed
+        // card stays hidden instead of flashing visible for 100ms. Not
+        // 'forwards': the end frame is the block's natural look, so once the
+        // animation finishes it can let go, and it never fights the block's
+        // own transitions or hover styles.
         fill: 'backwards',
       });
       return;
     }
+
+    // Hide: fade out and drift away from the screen edge the block left by.
+    // Quicker than the reveal, and instant if the block was already hidden or
+    // is only being registered.
     const offset = `0 ${side === 'above' ? -item.shift : item.shift}px`;
     item.animation = el.animate([start, { opacity: 0, translate: offset }], {
       duration: instant || wasHidden ? 0 : 400,
       easing: 'ease-out',
+      // 'forwards': hidden isn't the block's natural look, so the end frame
+      // has to stay applied after the animation finishes.
       fill: 'forwards',
     });
   };
