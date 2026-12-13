@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Design system tokens: colour swatches, a panel, a pill and a checkbox">
-  <rect width="600" height="400" fill="#01082d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 -97 580 580" role="img" aria-label="Design system tokens: colour swatches, a panel, a pill and a checkbox">
+  <rect x="17" y="-97" width="580" height="580" fill="#01082d"/>
   <!-- Panel -->
   <rect x="60" y="60" width="300" height="170" rx="10" fill="#392270" stroke="#5736A7" stroke-width="4"/>
   <text x="85" y="115" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="34" letter-spacing="2" fill="#ffff66">AA</text>

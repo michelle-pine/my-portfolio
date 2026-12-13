@@ -1,5 +1,10 @@
 import CaseStudy from '../projects/CaseStudy';
 import DesignSystemImg from '../media/project-media/case-studies/design-system.svg';
+import ModernCoverImg from '../media/project-media/modern-design-system/cover.webp';
+import GlobalHomeImg from '../media/project-media/modern-design-system/global-home.webp';
+import RecordBeforeImg from '../media/project-media/modern-design-system/record-before.webp';
+import RecordAfterImg from '../media/project-media/modern-design-system/record-after.webp';
+import ReportBuilderImg from '../media/project-media/modern-design-system/report-builder.webp';
 import HubSpotBeforeAfterImg from '../media/project-media/hubspot/redesign-before-after.jpg';
 import DataModelCoverImg from '../media/project-media/data-model/cover.webp';
 import DataModelOverviewImg from '../media/project-media/data-model/overview.webp';
@@ -13,6 +18,106 @@ import BookBubCoverImg from '../media/project-media/bookbub/cover.webp';
 // Professional work, shown as case studies. Each entry renders with the shared
 // CaseStudy page, so adding one only requires data and a cover image.
 const caseStudies = [
+  {
+    title: 'Modernized Design System',
+    url: 'modernized-design-system',
+    year: 2026,
+    type: ['professional', 'coding', 'design'],
+    image: ModernCoverImg,
+    description:
+      "A new library of 90+ composable components that shares theme values with HubSpot's legacy UI, so old and new look like one product.",
+    tags: ['design system', 'component library', 'design tokens', 'theming', 'shadcn', 'base ui', 'stylex', 'claude skills', 'codemods', 'composition', 'accessibility', 'react', 'typescript', 'hubspot'],
+    caseStudy: {
+      organization: 'HubSpot',
+      role: 'Frontend Technical Lead II – Design System',
+      timeline: '2026 – Present',
+      summary: [
+        "With HubSpot's existing UI fully tokenized, we had the opportunity to introduce a brand-new library of 90+ components. It's already being adopted across the company, notably on the universal record page, in the unified report builder and on the new global home.",
+        "The library has two layers. The base is a flexible, composition-focused primitive layer. Its API follows [shadcn/ui](https://ui.shadcn.com)'s battle-tested patterns and wraps headless [Base UI](https://base-ui.com) components, with custom architecture for complex components such as chips, timelines, trees and custom inline dialogs. On top of it sits a more opinionated, out-of-the-box layer with minimal props and configuration.",
+      ],
+      highlights: [
+        'Introduced 90+ new components, adopted across HubSpot, including the universal record, the unified report builder and global home.',
+        'Kept the redesign visually backwards-compatible: legacy and new components share theme values, even though their APIs are entirely different.',
+        'Migrated product code to the new APIs with specialized Claude skills, refined against real product code until they worked in most cases.',
+        "Designed a composition-first primitive layer that follows shadcn's API and wraps headless Base UI components.",
+        'Built custom architecture for complex components such as chips, timelines, trees and custom inline dialogs.',
+        'Layered an opinionated, out-of-the-box API with minimal props over the primitives.',
+        'Moved styling from the deprecated styled-components library to StyleX.',
+      ],
+      sections: [
+        {
+          heading: 'Bridging the old library and the new',
+          intro:
+            "A design system that thousands of applications depend on can't be replaced all at once. The token migration is what let the two libraries live side by side:",
+          items: [
+            "First, we tokenized the entirety of HubSpot's existing UI in a backwards-compatible way. Every legacy component got a tokenized replacement with an equivalent prop API, so codemods could swap it in 1:1 across the product.",
+            'That made the shared theme values the contract between the libraries. The new components have completely different, non-backwards-compatible APIs, but they read the same theme values as the legacy ones, so customers see one consistent product.',
+            'Because the look is shared, teams can adopt the new library a page or a component at a time, without visual seams between old and new on the same screen.',
+            "Moving to the new components is more complex than the 1:1 codemods, because the APIs don't line up. Highly specialized Claude skills map between the old components and the new ones.",
+            'We built those skills incrementally: start with a more general prompt, test it against real product code, refine it where it fails, and test again, repeating until the skills worked in most cases.',
+            'The new library is styled with StyleX, replacing the deprecated styled-components library. StyleX compiles styles to atomic CSS at build time instead of injecting them at runtime.',
+          ],
+        },
+        {
+          heading: 'Where it ships',
+          items: [
+            'Universal record: the redesigned record page for contacts, companies, deals and tickets, with a two-column layout, a customizable header and sidebar, and tabs for the overview and activity. It is in beta alongside the classic view.',
+            "Unified report builder: one builder that combines HubSpot's single-object and custom report builders, with manual, AI and template starting points. It entered public beta in December 2026.",
+            "Global home: a new home page that gathers the day's priorities into one place: follow-ups, agent suggestions, and pipeline, meeting and task summaries.",
+          ],
+        },
+      ],
+      stack: ['React', 'TypeScript', 'StyleX', 'shadcn/ui patterns', 'Base UI', 'Design Tokens', 'Codemods', 'Claude skills', 'Figma'],
+      hero: {
+        src: GlobalHomeImg,
+        alt: "HubSpot's new global home. A \"Here's where to start today\" greeting sits above cards for following up with six active contacts and reviewing four high-fit companies found by the Prospecting Agent, beside a sidebar of open pipeline, closed revenue, meetings, tasks and activities.",
+        caption: 'Global home, a new app built on the component library.',
+      },
+      gallery: [
+        {
+          src: RecordBeforeImg,
+          alt: "HubSpot's classic contact record: contact details and property cards on the left, an activity timeline in the middle, and cards for associated companies, deals and leads on the right.",
+          caption: 'Before: the classic record page. Image: HubSpot Knowledge Base.',
+        },
+        {
+          src: RecordAfterImg,
+          alt: 'The universal record page for a contact: a header with name, email, phone, and Call and Email buttons; activity tabs; an Overview with AI contact insights and recent interactions; and a right sidebar of key information and associated companies, deals, tickets and attachments.',
+          caption: 'After: the universal record page, built on the new library. Image: Garo Aroian on LinkedIn.',
+        },
+        {
+          src: ReportBuilderImg,
+          alt: "HubSpot's unified report builder: a left panel for the data source, visualization and axes, an Add data fields search listing contact, company and deal properties, and a vertical bar chart of contacts by create date.",
+          caption: 'The unified report builder. Cropped still from a public YouTube tutorial.',
+        },
+      ],
+      links: [
+        {
+          to: 'https://knowledge.hubspot.com/records/understand-the-default-record-layout',
+          text: 'HubSpot Knowledge Base: the updated record layout',
+          icon: 'fa-book',
+        },
+        {
+          to: 'https://anotherorangemorning.com/hubspot-updates/new-report-builder-unified',
+          text: 'Another Orange Morning: the unified report builder',
+          icon: 'fa-newspaper-o',
+        },
+        {
+          to: 'https://www.linkedin.com/posts/garoaroian_hubspot-just-gave-the-record-page-the-glow-up-share-7469755271179878400-3Ef_/',
+          text: "Garo Aroian on the record page's glow-up",
+          icon: 'fa-linkedin',
+        },
+        {
+          to: 'https://www.youtube.com/watch?v=9sMAMys8Otw',
+          text: 'Video: a tour of the new report builder',
+          icon: 'fa-youtube-play',
+        },
+      ],
+      note: {
+        icon: 'fa-lock',
+        text: "The source code is proprietary; the screenshots are from HubSpot's public documentation and coverage. I'm happy to walk through the component architecture in more detail.",
+      },
+    },
+  },
   {
     title: 'Design System Token Migration',
     url: 'design-system-migration',

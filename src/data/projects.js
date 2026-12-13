@@ -59,6 +59,7 @@ const projects = [
     page: PortfolioDesignSystem,
     url: "portfolio-design-system",
     year: 2026,
+    fillImage: true,
     type: ["coding", "design"],
     tags: ["design system", "design tokens", "component library", "react", "sass", "claude", "claude skills", "accessibility"],
   },

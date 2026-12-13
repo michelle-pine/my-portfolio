@@ -16,7 +16,7 @@ export default function ProjectCard({ project, single = false }) {
   const content = (
     <>
       <div
-        className={`project-image${project.caseStudy ? ' project-image--fill' : ''}`}
+        className={`project-image${project.caseStudy || project.fillImage ? ' project-image--fill' : ''}`}
         style={{ backgroundImage: `url("${project.image}")` }}
       ></div>
       <div className="project-info">
