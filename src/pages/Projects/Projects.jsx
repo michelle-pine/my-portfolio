@@ -43,9 +43,9 @@ export default function Projects() {
           aria-hidden="true"
         />
         <p className="info-description">
-          Michelle Pine is a Frontend Technical Lead and designer specializing in
-          design systems, accessible user interfaces, and scalable React and
-          TypeScript applications.
+          Michelle Pine is a Frontend Technical Lead, Senior Software Engineer, and
+          designer specializing in design systems, accessible user interfaces, and
+          scalable React and TypeScript applications.
         </p>
       </div>
       <div className="projects-filter" role="group" aria-label="Filter projects">
