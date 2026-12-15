@@ -160,7 +160,7 @@ const caseStudies = [
     type: ['professional', 'coding', 'design'],
     image: DesignSystemImg,
     description:
-      "Led the migration of 200+ UI components to a token-based design system across roughly 2,000 frontend applications and libraries—the foundation for HubSpot's refreshed theme and, later, the Trellis Design System.",
+      'Tokenized 200+ UI components across roughly 2,000 apps, paving the way for Trellis.',
     tags: ['design tokens', 'codemods', 'accessibility', 'react', 'typescript', 'hubspot', 'redesign', 'wcag'],
     caseStudy: {
       organization: 'HubSpot',
@@ -233,7 +233,7 @@ const caseStudies = [
     type: ['professional', 'coding', 'design'],
     image: DataModelCoverImg,
     description:
-      "Interactive web applications for visualizing, monitoring, and configuring customer data models, which grew into HubSpot's data model manager.",
+      "Interactive apps for visualizing and configuring customer data models, which grew into HubSpot's data model manager.",
     tags: ['reactflow', 'graphql', 'apollo', 'react', 'typescript', 'hubspot'],
     caseStudy: {
       organization: 'HubSpot',

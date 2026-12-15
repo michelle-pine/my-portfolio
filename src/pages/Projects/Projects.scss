@@ -87,28 +87,28 @@
     text-align: center;
     @include body-text;
   }
+  // Two columns, and every row as tall as the tallest card in the grid, so
+  // all cards match without cutting any text off.
   .projects-container {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 15px;
     width: 100%;
+    box-sizing: border-box;
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 7.5px;
     .projects-item {
       display: flex;
-      width: calc(50% - 15px);
-      margin: 7.5px;
       &.single {
-        width: 100%;
+        grid-column: 1 / -1;
       }
     }
 
     @media screen and (max-width: 800px) {
       display: block;
-      .projects-item {
-        width: 100%;
-        margin: 0px;
-      }
+      padding: 0;
     }
   }
 }
