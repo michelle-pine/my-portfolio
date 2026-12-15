@@ -127,6 +127,13 @@ describe('App', () => {
     );
   });
 
+  it('links the token migration to the Trellis case study, in the same tab', () => {
+    renderAt('/projects/design-system-migration');
+    const link = screen.getByRole('link', { name: 'the Trellis Design System' });
+    expect(link).toHaveAttribute('href', '/projects/modernized-design-system');
+    expect(link).not.toHaveAttribute('target');
+  });
+
   it('renders the BookBub screenshot gallery and site link', () => {
     renderAt('/projects/bookbub-component-library');
     const gallery = screen.getByRole('region', { name: /screenshots/i });

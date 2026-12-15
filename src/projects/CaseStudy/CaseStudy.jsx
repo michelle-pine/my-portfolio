@@ -3,12 +3,20 @@ import { Link } from 'react-router-dom';
 import './CaseStudy.scss';
 import { Title, BigLink, BackButton, Lightbox } from '../../design-system';
 
-// Case study text can link with [text](https://…). Links open in a new tab and
-// say so to screen readers, as BigLink does.
+// Case study text can link with [text](https://…) or, to another page on this
+// site, [text](/projects/…). External links open in a new tab and say so to
+// screen readers, as BigLink does; site links stay in the tab.
 function RichText({ text }) {
   return text.split(/(\[[^\]]+\]\([^)\s]+\))/).map((part, i) => {
     const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
     if (!link) return part;
+    if (link[2].startsWith('/')) {
+      return (
+        <Link key={i} to={link[2]}>
+          {link[1]}
+        </Link>
+      );
+    }
     return (
       <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">
         {link[1]}

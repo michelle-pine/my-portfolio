@@ -141,6 +141,7 @@ const caseStudies = [
         "As a technical lead on HubSpot's Design System team, I help maintain the company's most widely adopted evergreen UI library: a mission-critical dependency that powers thousands of downstream applications and shared libraries.",
         'I led and enabled a company-wide migration of 200+ UI components to a token-based design system, shaping component APIs so the migration could be automated with codemods across roughly 2,000 frontend applications and libraries.',
         "That migration is the foundation for HubSpot's new product design, which entered public beta on June 30, 2026 and reached every customer on August 31, 2026. The refresh updated colors, typography, border radii, icons, spacing, elevation, and motion across the CRM. It also retired orange primary buttons because orange on white doesn't meet WCAG 2.1 AA contrast.",
+        'The tokens also made the next step possible: [the Trellis Design System](/projects/modernized-design-system), a new library of 90+ components. Because every legacy component is tokenized, it can be themed to match Trellis, so teams adopt the new library a page at a time without visual seams.',
       ],
       quote: {
         text: 'When you have hundreds of components each behaving in its own way, there\'s no realistic path to making them accessible one by one.',
