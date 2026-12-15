@@ -6,6 +6,11 @@ import RecordBeforeImg from '../media/project-media/modern-design-system/record-
 import RecordAfterImg from '../media/project-media/modern-design-system/record-after.webp';
 import ReportBuilderImg from '../media/project-media/modern-design-system/report-builder.webp';
 import HubSpotBeforeAfterImg from '../media/project-media/hubspot/redesign-before-after.jpg';
+import ClassicContactRecordImg from '../media/project-media/hubspot/classic-contact-record.png';
+import RefreshSegmentsImg from '../media/project-media/hubspot/refresh-segments.png';
+import RefreshCompanyRecordImg from '../media/project-media/hubspot/refresh-company-record.png';
+import RefreshBoardViewImg from '../media/project-media/hubspot/refresh-board-view.png';
+import RefreshContactsIndexImg from '../media/project-media/hubspot/refresh-contacts-index.png';
 import DataModelCoverImg from '../media/project-media/data-model/cover.webp';
 import DataModelOverviewImg from '../media/project-media/data-model/overview.webp';
 import EmailEditorImg from '../media/project-media/case-studies/email-editor.svg';
@@ -40,6 +45,7 @@ const caseStudies = [
       summary: [
         "With HubSpot's existing UI fully tokenized, we had the opportunity to introduce a brand-new library of 90+ components. It's already being adopted across the company, notably on the universal record page, in the unified report builder and on the new global home.",
         "The library has two layers. The base is a flexible, composition-focused primitive layer. Its API follows [shadcn/ui](https://ui.shadcn.com)'s battle-tested patterns and wraps headless [Base UI](https://base-ui.com) components, with custom architecture for complex components such as chips, timelines, trees and custom inline dialogs. On top of it sits a more opinionated, out-of-the-box layer with minimal props and configuration.",
+        "The Trellis theme entered public beta on June 30, 2026 and reached every customer on August 31, 2026. It updated colors, typography, border radii, icons, spacing, elevation, and motion across the CRM, and retired orange primary buttons because orange on white doesn't meet WCAG 2.1 AA contrast.",
       ],
       highlights: [
         'Introduced 90+ new components, adopted across HubSpot, including the universal record, the unified report builder and global home.',
@@ -52,13 +58,21 @@ const caseStudies = [
       ],
       sections: [
         {
-          heading: 'Bridging the old library and the new',
+          heading: 'How it rolled out',
           intro:
-            "A design system that thousands of applications depend on can't be replaced all at once. The token migration is what let the two libraries live side by side:",
+            "A design system that thousands of applications depend on can't be replaced all at once, so the move happened in five steps:",
+          ordered: true,
           items: [
-            "First, we tokenized the entirety of HubSpot's existing UI in a backwards-compatible way. Every legacy component got a tokenized replacement with an equivalent prop API, so codemods could swap it in 1:1 across the product.",
-            "Tokenizing made the legacy components themeable, so we themed them to look like the new library. The new components have completely different, non-backwards-compatible APIs, but customers see the new design everywhere, whether or not a screen has moved to the new library yet.",
-            'Because old and new already look alike, teams can adopt the new library a page or a component at a time, without visual seams between them on the same screen.',
+            "Transitional migration: we tokenized the entirety of HubSpot's existing UI in a backwards-compatible way. Every legacy component got a tokenized replacement with an equivalent prop API, so codemods could swap it in 1:1 across roughly 2,000 frontend applications and libraries. See [the token migration](/projects/design-system-migration).",
+            'Tentative retheme: with every component tokenized, a new theme could ship on the existing components. It was shown at INBOUND 2025, and customers could choose whether to switch to it.',
+            'Refined Trellis theme and modernized components: we refined that theme into the Trellis theme and built the new library of 90+ components with it. The new components have completely different, non-backwards-compatible APIs.',
+            'Forward-compatible theme: we themed the transitional components to match Trellis, so customers see the new design everywhere, whether or not a screen has moved to the new library yet.',
+            'Rollout of modernized components: because old and new already look alike, teams adopt the new library a page or a component at a time, without visual seams between them on the same screen.',
+          ],
+        },
+        {
+          heading: 'Moving product code to the new APIs',
+          items: [
             "Moving to the new components is more complex than the 1:1 codemods, because the APIs don't line up. Highly specialized Claude skills map between the old components and the new ones.",
             'We built those skills incrementally: start with a more general prompt, test it against real product code, refine it where it fails, and test again, repeating until the skills worked in most cases.',
             'The new library is styled with StyleX, replacing the deprecated styled-components library. StyleX compiles styles to atomic CSS at build time instead of injecting them at runtime.',
@@ -95,8 +109,23 @@ const caseStudies = [
           alt: "HubSpot's unified report builder: a left panel for the data source, visualization and axes, an Add data fields search listing contact, company and deal properties, and a vertical bar chart of contacts by create date.",
           caption: 'The unified report builder. Cropped still from a public YouTube tutorial.',
         },
+        {
+          src: HubSpotBeforeAfterImg,
+          alt: "Side-by-side comparison of HubSpot's CRM: the classic theme with a contacts table and orange 'Add contacts' button, and the Trellis theme with a lighter deals table and dark 'Add deals' button.",
+          caption: 'Before and after: the classic theme and the Trellis theme. Image: Eye-Able.',
+        },
       ],
       links: [
+        {
+          to: 'https://community.hubspot.com/t/hubspots-new-design-brings-your-work-into-focus/151517',
+          text: "HubSpot's redesign announcement",
+          icon: 'fa-bullhorn',
+        },
+        {
+          to: 'https://eye-able.com/blog/hubspot-drops-orange-how-accessibility-reshaped-the-crm-s-design',
+          text: 'Eye-Able: how accessibility reshaped HubSpot',
+          icon: 'fa-newspaper-o',
+        },
         {
           to: 'https://knowledge.hubspot.com/records/understand-the-default-record-layout',
           text: 'HubSpot Knowledge Base: the updated record layout',
@@ -131,16 +160,17 @@ const caseStudies = [
     type: ['professional', 'coding', 'design'],
     image: DesignSystemImg,
     description:
-      "Led the migration of 200+ UI components to a token-based design system across roughly 2,000 frontend applications and libraries—the foundation for HubSpot's 2026 product redesign.",
+      'Tokenized 200+ UI components across roughly 2,000 apps, paving the way for Trellis.',
     tags: ['design tokens', 'codemods', 'accessibility', 'react', 'typescript', 'hubspot', 'redesign', 'wcag'],
     caseStudy: {
       organization: 'HubSpot',
       role: 'Frontend Technical Lead II – Design System',
-      timeline: 'Jan 2025 – Present',
+      timeline: '2025',
       summary: [
         "As a technical lead on HubSpot's Design System team, I help maintain the company's most widely adopted evergreen UI library: a mission-critical dependency that powers thousands of downstream applications and shared libraries.",
         'I led and enabled a company-wide migration of 200+ UI components to a token-based design system, shaping component APIs so the migration could be automated with codemods across roughly 2,000 frontend applications and libraries.',
-        "That migration is the foundation for HubSpot's new product design, which entered public beta on June 30, 2026 and reached every customer on August 31, 2026. The refresh updated colors, typography, border radii, icons, spacing, elevation, and motion across the CRM. It also retired orange primary buttons because orange on white doesn't meet WCAG 2.1 AA contrast.",
+        "That migration made HubSpot's first visual refresh possible: a new theme on the existing components, shown at INBOUND 2025, that customers could choose to switch to. Because the components read their styles from tokens, the new look could ship across the product without changing their APIs.",
+        'The tokens also made the next step possible: [the Trellis Design System](/projects/modernized-design-system), a new library of 90+ components. Because every legacy component is tokenized, it can be themed to match Trellis, so teams adopt the new library a page at a time without visual seams.',
       ],
       quote: {
         text: 'When you have hundreds of components each behaving in its own way, there\'s no realistic path to making them accessible one by one.',
@@ -154,28 +184,45 @@ const caseStudies = [
         'Partnered with principal designers and cross-functional engineering teams to architect and roll out modernized, accessible component libraries.',
       ],
       stack: ['React', 'TypeScript', 'Design Tokens', 'Codemods', 'WCAG', 'Figma'],
+      // The refreshed theme from step 2 of the rollout, shown ahead of INBOUND
+      // 2025, compared with the classic record page.
       gallery: [
         {
-          src: HubSpotBeforeAfterImg,
-          alt: "Side-by-side comparison of HubSpot's CRM: the classic theme with a contacts table and orange 'Add contacts' button, and the new theme with a lighter deals table and dark 'Add deals' button.",
-          caption: 'Before and after: the classic theme and the new theme built on the token-based design system. Image: Eye-Able.',
+          src: ClassicContactRecordImg,
+          alt: "A contact record in HubSpot's classic theme: a dark slate top navigation bar, the contact's profile, action icons and properties on the left, an activity timeline of tickets, tasks and notes in the middle, and cards for the associated company, deals and tickets on the right.",
+          caption: 'Before: a contact record in the classic theme. Image: HubSpot Blog.',
+        },
+        {
+          src: RefreshCompanyRecordImg,
+          alt: "A company record in the refreshed theme: a profile card with action buttons and a snapshot on the left, company details, a website visits chart and tag chips in the middle, and collapsible cards for contacts, deals, companies, tickets and attachments on the right.",
+          caption: 'After: a company record in the refreshed theme, built on the tokenized components. Image: HubSpot Product Blog.',
+        },
+        {
+          src: RefreshContactsIndexImg,
+          alt: "A contacts table in the refreshed theme with colored status badges such as Drafted, Needs review, New, Prospect, Customer and Hot prospect, and an open View type menu offering table, board, calendar, map, Gantt and report views.",
+          caption: 'A contacts table, with higher-contrast status badges. Image: HubSpot Product Blog.',
+        },
+        {
+          src: RefreshBoardViewImg,
+          alt: "Companies in a board view in the refreshed theme, grouped into pipeline stage columns with tags such as Important, Big deal and Urgent, beside an open Copilot chat panel summarizing the pipeline.",
+          caption: 'A board view, with the AI assistant set apart by its own visual treatment. Image: HubSpot Product Blog.',
+        },
+        {
+          src: RefreshSegmentsImg,
+          alt: "HubSpot's Segments page in the refreshed theme: a dark plum navigation bar and sidebar, a white intro panel with a black 'Create segment' button, and four segment suggestion cards with pink 'Generate suggestions' buttons.",
+          caption: 'The segments page. Image: HubSpot Product Blog.',
         },
       ],
       links: [
         {
-          to: 'https://community.hubspot.com/t/hubspots-new-design-brings-your-work-into-focus/151517',
-          text: "HubSpot's redesign announcement",
-          icon: 'fa-bullhorn',
-        },
-        {
-          to: 'https://eye-able.com/blog/hubspot-drops-orange-how-accessibility-reshaped-the-crm-s-design',
-          text: 'Eye-Able: how accessibility reshaped HubSpot',
+          to: 'https://product.hubspot.com/blog/designing-for-your-next-decade-growth',
+          text: 'HubSpot Product Blog: Designing for your next decade of growth',
           icon: 'fa-newspaper-o',
         },
       ],
       note: {
         icon: 'fa-lock',
-        text: "The source code is proprietary; the screenshot above is from public coverage of the redesign. I'm happy to walk through the work in more detail.",
+        text: "The source code is proprietary; the screenshots above are from HubSpot's public documentation and announcement of the refreshed theme. I'm happy to walk through the work in more detail.",
       },
     },
   },
@@ -186,7 +233,7 @@ const caseStudies = [
     type: ['professional', 'coding', 'design'],
     image: DataModelCoverImg,
     description:
-      "Interactive web applications for visualizing, monitoring, and configuring customer data models, which grew into HubSpot's data model manager.",
+      "Interactive apps for visualizing and configuring customer data models, which grew into HubSpot's data model manager.",
     tags: ['reactflow', 'graphql', 'apollo', 'react', 'typescript', 'hubspot'],
     caseStudy: {
       organization: 'HubSpot',
