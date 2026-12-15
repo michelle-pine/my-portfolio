@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HubSpot Trellis Design System — Portfolio Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&amp;family=Datatype:wdth,wght@75..100,100..900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #0f172a;
+      --bg-slide: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-teal: #0f766e;
+      --accent-teal-bg: #f0fdfa;
+      --accent-teal-border: #99f6e4;
+      --accent-indigo: #4338ca;
+      --accent-indigo-bg: #eef2ff;
+      --accent-amber: #b45309;
+      --accent-amber-bg: #fffbeb;
+      --accent-rose: #be123c;
+      --accent-rose-bg: #fff1f2;
+      --accent-emerald: #047857;
+      --accent-emerald-bg: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Viewport & Scaling Container */
+    #deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #deck-stage {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-slide);
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: var(--bg-slide);
+      padding: 52px 64px 64px 64px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      position: absolute;
+      inset: 0;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    /* Typography & Header Elements */
+    .eyebrow {
+      font-family: 'Datatype', ui-monospace, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow-pill {
+      background: var(--accent-teal-bg);
+      border: 1px solid var(--accent-teal-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-width: 900px;
+    }
+
+    /* Footer */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-light);
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'Datatype', ui-monospace, monospace;
+    }
+
+    /* Grid & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-white {
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      font-size: 14.5px;
+      line-height: 1.52;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Datatype', ui-monospace, monospace;
+    }
+
+    .badge-teal { background: var(--accent-teal-bg); color: var(--accent-teal); border: 1px solid var(--accent-teal-border); }
+    .badge-indigo { background: var(--accent-indigo-bg); color: var(--accent-indigo); }
+    .badge-amber { background: var(--accent-amber-bg); color: var(--accent-amber); }
+    .badge-rose { background: var(--accent-rose-bg); color: var(--accent-rose); }
+    .badge-emerald { background: var(--accent-emerald-bg); color: var(--accent-emerald); }
+
+    /* Stat Highlights */
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .stat-num {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent-teal);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Code / Token pill */
+    code {
+      font-family: 'Datatype', ui-monospace, monospace;
+      font-size: 12.5px;
+      background: var(--bg-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--accent-indigo);
+    }
+
+    /* Interactive Controls Overlay */
+    #controls-bar {
+      position: fixed;
+      bottom: 18px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #f8fafc;
+      font-family: 'Datatype', ui-monospace, monospace;
+      font-size: 12.5px;
+      z-index: 100;
+      transition: opacity 0.2s ease;
+    }
+
+    #controls-bar button {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+      transition: background 0.15s ease;
+    }
+
+    #controls-bar button:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    #controls-bar button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    #controls-bar button:focus-visible {
+      outline: 2px solid #5eead4;
+      outline-offset: 2px;
+    }
+
+    /* Embedded in a page (an iframe): the slide fills the frame's width exactly,
+       with the controls in a strip below it instead of on top of it. The page
+       sizes the frame to match: 16:9 plus --controls-strip. */
+    .embedded body {
+      background: transparent;
+    }
+    .embedded body {
+      display: block;
+      min-height: 0;
+    }
+    .embedded #deck-viewport {
+      display: block;
+      width: 100%;
+      height: calc(100vh - 44px);
+    }
+    .embedded #deck-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .embedded #controls-bar {
+      bottom: 6px;
+      left: 0;
+      right: 0;
+      width: max-content;
+      margin: 0 auto;
+      white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+      .embedded #controls-bar {
+        padding: 4px 8px;
+        gap: 6px;
+        font-size: 11px;
+      }
+      .embedded #controls-bar button {
+        padding: 3px 8px;
+        font-size: 11px;
+      }
+    }
+    #fullscreen-btn[hidden] {
+      display: none;
+    }
+
+    @media print {
+      body { background: white; overflow: visible; display: block; }
+      #deck-viewport { display: block; width: auto; height: auto; }
+      #deck-stage { transform: none !important; width: auto; height: auto; box-shadow: none; }
+      .slide { display: flex !important; position: relative; page-break-after: always; border: none; }
+      #controls-bar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="deck-viewport">
+  <div id="deck-stage">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-pill">Design Engineering Case Study</span>
+          <span>HubSpot Core Design System</span>
+        </div>
+        <h1 style="margin-top: 22px; max-width: 980px;">
+          Modernizing HubSpot at Scale:<br />
+          <span style="color: var(--accent-teal);">The Trellis Design System</span>
+        </h1>
+        <p class="subtitle" style="margin-top: 20px; font-size: 19px; max-width: 860px;">
+          How we migrated 2,000 frontend applications and libraries without breaking production, cut brand retheming from months to days, and engineered a 90+ component library built for accessibility, performance, and AI workflows.
+        </p>
+      </div>
+
+      <div class="grid-4" style="margin-top: 16px;">
+        <div class="stat-box">
+          <div class="stat-num">2,000</div>
+          <div class="stat-label">Apps &amp; Libraries Migrated</div>
+          <div class="stat-sub">Zero-downtime transition across an evergreen deployment fleet</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">90+</div>
+          <div class="stat-label">Modern Components</div>
+          <div class="stat-sub">Built on React 19, StyleX, and swappable Base UI primitives</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">Months → Days</div>
+          <div class="stat-label">Theme Turnaround</div>
+          <div class="stat-sub">Strict 2-tier design tokens replacing hardcoded runtime CSS</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">WCAG AA</div>
+          <div class="stat-label">Accessibility Standard</div>
+          <div class="stat-sub">Enforced via semantic HTML, ARIA contracts, and contrast tokens</div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Role: Technical Lead — Components &amp; Patterns Squad</span>
+        <span>01 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: LEGACY PAIN POINTS -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">01 · Context &amp; Legacy State</div>
+        <h2>Why "Canvas" Had Reached Its Breaking Point</h2>
+        <p class="subtitle">After 10+ years of organic growth, HubSpot's legacy design system created severe UX, accessibility, and engineering bottlenecks.</p>
+      </div>
+
+      <div class="grid-2" style="margin-top: 8px;">
+        <div class="card">
+          <div class="card-title"><span class="badge badge-rose">Accessibility</span> Critical WCAG Compliance Gaps</div>
+          <div class="card-body">
+            Near-completely inaccessible out of the box—including signature orange primary buttons that failed AA contrast—creating major blockers for healthcare and government enterprise customers.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-amber">Sprawl</span> Redundant Components (200+)</div>
+          <div class="card-body">
+            Over 200+ overlapping UI blocks with unclear purposes, bespoke custom renderers, and unrestricted <code>style</code> / <code>className</code> overrides that eroded visual consistency.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-indigo">Architecture</span> Missing Patterns &amp; Untokenized CSS</div>
+          <div class="card-body">
+            No strong opinionation on how components should be composed or in what page context. Untokenized styles meant even a simple typography change required months of cross-org coordination.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-rose">Performance</span> Runtime CSS-in-JS Overhead</div>
+          <div class="card-body">
+            Built on <code>styled-components</code> (now in maintenance mode), injecting styles at runtime and degrading rendering performance across data-dense CRM screens.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Legacy System Audit · Canvas (2013–2025)</span>
+        <span>02 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: THE EVERGREEN CONSTRAINT (NATIVE ARCHITECTURE DIAGRAM) -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">02 · The Architectural Constraint</div>
+        <h2>The "Evergreen" Deployment Dilemma</h2>
+        <p class="subtitle">HubSpot deploys continuously: updating a shared library pushes changes immediately to 2,000 frontend applications and libraries in production.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;">
+        <!-- Native SVG Architecture Diagram -->
+        <div class="card-white" style="padding: 24px; background: var(--bg-subtle);">
+          <svg viewBox="0 0 600 320" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="evergreen-diagram-title">
+            <title id="evergreen-diagram-title">A shared UI package's evergreen release reaches the CRM universal record, reporting and dashboards, and 2,000 other applications and libraries instantly.</title>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+              </marker>
+            </defs>
+
+            <!-- Source Node -->
+            <rect x="20" y="110" width="185" height="100" rx="12" fill="#0f766e" />
+            <text x="112" y="152" fill="#ffffff" font-family="Inter Tight, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Shared UI Package</text>
+            <text x="112" y="174" fill="#ccfbf1" font-family="Datatype, ui-monospace, monospace" font-size="11.5" text-anchor="middle">Evergreen Release</text>
+
+            <!-- Connecting Paths -->
+            <path d="M 205 140 C 265 140, 275 55, 340 55" stroke="#0f766e" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+            <path d="M 205 160 L 340 160" stroke="#0f766e" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+            <path d="M 205 180 C 265 180, 275 265, 340 265" stroke="#0f766e" stroke-width="2.5" fill="none" marker-end="url(#arrow)" />
+
+            <!-- Instant Badge -->
+            <rect x="232" y="145" width="76" height="28" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" />
+            <text x="270" y="163" fill="#0f766e" font-family="Datatype, ui-monospace, monospace" font-size="11" font-weight="600" text-anchor="middle">Instant</text>
+
+            <!-- Target App 1 -->
+            <rect x="350" y="20" width="230" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="370" y="50" fill="#0f172a" font-family="Inter Tight, sans-serif" font-size="14" font-weight="700">CRM Universal Record</text>
+            <text x="370" y="70" fill="#64748b" font-family="Inter Tight, sans-serif" font-size="12">High-density customer workflows</text>
+
+            <!-- Target App 2 -->
+            <rect x="350" y="125" width="230" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="370" y="155" fill="#0f172a" font-family="Inter Tight, sans-serif" font-size="14" font-weight="700">Reporting &amp; Dashboards</text>
+            <text x="370" y="175" fill="#64748b" font-family="Inter Tight, sans-serif" font-size="12">Complex data visualizations</text>
+
+            <!-- Target App 3 -->
+            <rect x="350" y="230" width="230" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+            <text x="370" y="260" fill="#0f172a" font-family="Inter Tight, sans-serif" font-size="14" font-weight="700">2,000 Apps &amp; Libraries</text>
+            <text x="370" y="280" fill="#64748b" font-family="Inter Tight, sans-serif" font-size="12">Marketing, Sales, Service &amp; Ops</text>
+          </svg>
+        </div>
+
+        <!-- Tradeoffs Column -->
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card" style="border-left: 4px solid var(--accent-rose);">
+            <div class="card-title">Why Not Ship a Big-Bang Redesign?</div>
+            <div class="card-body">Too risky—breaking API changes or layout shifts across 2,000 applications and libraries simultaneously would halt product teams and break customer workflows.</div>
+          </div>
+
+          <div class="card" style="border-left: 4px solid var(--accent-amber);">
+            <div class="card-title">Why Not Restyle Piecemeal?</div>
+            <div class="card-body">Updating components one by one creates a jarring Frankenstein UI where legacy 2013 controls sit beside modern components on the same screen.</div>
+          </div>
+
+          <div class="card" style="border-left: 4px solid var(--accent-teal); background: var(--accent-teal-bg);">
+            <div class="card-title" style="color: var(--accent-teal);">Our Two-Phase Strategy</div>
+            <div class="card-body">Decouple <strong>infrastructure migration</strong> from <strong>visual redesign</strong> using 1:1 tokenized transitional wrappers first, followed by a clean 90+ component library.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Deployment Architecture · Decoupling Migration from Redesign</span>
+        <span>03 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PHASE 1 — TRANSITIONAL WRAPPERS -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">03 · Phase 1 Strategy (Jan – Jun 2025)</div>
+        <h2>Backwards-Compatible "Transitional" Wrappers</h2>
+        <p class="subtitle">We built a 1:1 API-compatible bridge library that locked down ad-hoc overrides and introduced design tokens under the hood—while initially preserving Canvas visuals.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="badge badge-teal" style="width: fit-content;">1. Tokenized Foundation</div>
+          <div class="card-title" style="margin-top: 4px;">Functional Tokenized Wrappers</div>
+          <div class="card-body">
+            Unlike their untokenized predecessors, every functional wrapper was wired to our new design token system—enabling instant global theme flips once migration finished.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="badge badge-indigo" style="width: fit-content;">2. Guardrails &amp; Codemods</div>
+          <div class="card-title" style="margin-top: 4px;">Stripping <code>style</code> &amp; <code>className</code></div>
+          <div class="card-body">
+            Removed arbitrary CSS overrides and replaced common spacing needs with constrained utility token props. Automated 90%+ of code changes via Recast codemods (pre-AI era).
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="badge badge-emerald" style="width: fit-content;">3. Canary Theme Rollout</div>
+          <div class="card-title" style="margin-top: 4px;">Safe Visual Cutover</div>
+          <div class="card-body">
+            Validated theme updates in internal QA canary environments before flipping the global switch—turning a multi-month rebrand into a controlled, reversible deployment.
+          </div>
+        </div>
+      </div>
+
+      <div class="card-white" style="background: var(--bg-subtle); display: flex; justify-content: space-between; align-items: center; padding: 18px 28px;">
+        <div>
+          <span style="font-weight: 700; font-size: 15px;">Modernized React Internals:</span>
+          <span style="font-size: 14.5px; color: var(--text-secondary); margin-left: 8px;">Migrated class components to strict TypeScript functional components with memoization and improved ARIA semantics.</span>
+        </div>
+        <span class="badge badge-teal">Zero Breaking Visual Drift</span>
+      </div>
+
+      <div class="slide-footer">
+        <span>Phase 1 Architecture · Transitional Component Bridge</span>
+        <span>04 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PHASE 1 EXECUTION & MY LEADERSHIP -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">04 · Phase 1 Execution &amp; Impact</div>
+        <h2>Delivered On Schedule in 6 Months Across 2,000 Apps &amp; Libraries</h2>
+        <p class="subtitle">As Technical Lead, I coordinated engineers, product teams, and design to finish the entire fleet migration on schedule by June 2025.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">My Specific Technical Lead Contributions</div>
+          <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.48; margin-top: 4px;">
+            <li><strong>Codemod &amp; Triage Lead:</strong> Directed engineering triage in our support Slack channel, ensuring Recast codemod reliability and resolving edge-case overrides across 2,000 applications and libraries.</li>
+            <li><strong>Figma-to-Code Token Parity:</strong> Audited token adoption across all 200+ transitional components to guarantee 1:1 visual parity with Figma specs before theme cutover.</li>
+            <li><strong>Rapid V1 Retheme Overhaul:</strong> When our initial V1 theme received mixed user feedback, I led a multi-round retheme adjustment in days—tuning contrast and responsive type scales.</li>
+            <li><strong>Executive Recognition:</strong> Recognized by senior leadership, including a HubSpot VP, for keeping the migration on its 6-month schedule through hands-on coordination.</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="stat-box" style="background: var(--accent-teal-bg); border-color: var(--accent-teal-border);">
+            <div class="stat-num">6 Months</div>
+            <div class="stat-label">On-Schedule Fleet Completion (Jan – Jun 2025)</div>
+            <div class="stat-sub">All 2,000 frontend applications and libraries on tokenized components, ready for the theme switch.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Accessibility-Driven Brand Evolution</div>
+            <div class="card-body">
+              Retiring legacy orange buttons for WCAG AA-compliant high-contrast tokens reduced visual clutter across dense CRM views and unlocked public-sector and healthcare deals.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Phase 1 Outcomes · On-Schedule Fleet Migration</span>
+        <span>05 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PHASE 2 VISION -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">05 · Phase 2: True Modernization (2026)</div>
+        <h2>Building the 90+ Component Trellis Library</h2>
+        <p class="subtitle">With global theming solved, we shifted from backwards-compatibility to building a clean-slate, opinionated component library.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="badge badge-teal" style="width: fit-content;">Consolidation</div>
+          <div class="card-title">200+ → 90+</div>
+          <div class="card-body">Eliminated redundant abstractions and overlapping widgets—fewer primitives with clearer, predictable APIs.</div>
+        </div>
+
+        <div class="card">
+          <div class="badge badge-indigo" style="width: fit-content;">A11y by Default</div>
+          <div class="card-title">Enforced Contracts</div>
+          <div class="card-body">Semantic HTML elements, keyboard navigation, and TypeScript-enforced ARIA props so misuse is caught at compile time.</div>
+        </div>
+
+        <div class="card">
+          <div class="badge badge-emerald" style="width: fit-content;">Opinionated UX</div>
+          <div class="card-title">Layout Patterns</div>
+          <div class="card-body">Introduced standardized page layouts, visual hierarchy, and generous spacing—capabilities completely absent in Canvas.</div>
+        </div>
+
+        <div class="card">
+          <div class="badge badge-amber" style="width: fit-content;">Consumer DX</div>
+          <div class="card-title">Custom Docs</div>
+          <div class="card-body">Replaced Storybook with a custom-built interactive guidebook, designed directly around consumer feedback.</div>
+        </div>
+      </div>
+
+      <div class="card-white" style="background: var(--bg-subtle); padding: 20px 26px;">
+        <div style="font-size: 15px; font-weight: 700; margin-bottom: 6px;">Governance: Custom Architecture Review (AR) Process</div>
+        <div style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.5;">
+          I authored a standardized AR template classifying every addition as a <strong>Primitive</strong>, <strong>Pattern</strong>, or <strong>Extension</strong>—requiring a Figma wireframe, code POC, TypeScript API contract, underlying HTML/ARIA spec, and joint UX + Engineering sign-off before merge.
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Phase 2 Vision · Clean-Slate Component Architecture</span>
+        <span>06 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: MODERN TECHNICAL STACK -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">06 · Technical Architecture &amp; Stack</div>
+        <h2>Engineered for Speed, Portability &amp; Zero Runtime CSS</h2>
+        <p class="subtitle">Every architectural choice prioritized runtime performance on data-dense screens and long-term library independence.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title"><span class="badge badge-indigo">Primitives</span> Headless Base UI + Shadcn APIs</div>
+          <div class="card-body">
+            <strong>Shadcn</strong> conventions drove our ergonomic props API design, while <strong>Base UI</strong> headless primitives were wrapped inside Trellis APIs—allowing the underlying engine to be swapped out at any time without breaking consumers.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-teal">Styling</span> StyleX Atomic CSS</div>
+          <div class="card-body">
+            Replaced <code>styled-components</code> with <strong>StyleX</strong>, compiling deterministic atomic CSS at build time to eliminate style injection overhead and specificity wars.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-emerald">Runtime</span> React 19 + React Compiler</div>
+          <div class="card-body">
+            Leveraged <strong>React 19</strong> and the <strong>React Compiler</strong> for automatic memoization—preventing cascading re-renders across complex tables and CRM record pages.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-amber">Tokens</span> 2-Tier Figma MCP Pipeline</div>
+          <div class="card-body">
+            Compiled tokens directly from Figma API &amp; <strong>Figma MCP</strong> using a strict 2-tier system with scoped access to protect theme stability.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-rose">Quality</span> RTL + Visual Regression</div>
+          <div class="card-body">
+            Automated React Testing Library suites, render-count performance benchmarks, and visual regression snapshots on every pull request.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-indigo">Docs</span> Custom Storybook Replacement</div>
+          <div class="card-body">
+            Custom documentation platform surfacing live interactive patterns, dos/don'ts, and token guidance tailored to product engineers and designers.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Technical Stack · React 19, StyleX, Base UI &amp; Figma MCP</span>
+        <span>07 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: TWO-LAYER COMPONENT ARCHITECTURE -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">07 · Component API Design</div>
+        <h2>Two-Layer Architecture: Flexibility Without Fragility</h2>
+        <p class="subtitle">Nearly every Trellis component exposes two complementary abstraction layers to balance rapid adoption with compositional control.</p>
+      </div>
+
+      <div class="grid-2" style="align-items: stretch;">
+        <div class="card" style="border-top: 4px solid var(--accent-indigo);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="card-title">Layer 1: Compositional Layer</div>
+            <span class="badge badge-indigo">Subcomponents</span>
+          </div>
+          <div class="card-body" style="margin-top: 6px;">
+            Modeled after headless primitive patterns: parents compose explicit subcomponents (e.g., <code>Card.Header</code>, <code>Card.Body</code>, <code>Card.Footer</code>), each accepting scoped props and approved style tokens.
+          </div>
+          <div style="background: #1e293b; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; font-family: 'Datatype', ui-monospace, monospace; font-size: 12.5px; line-height: 1.5; margin-top: auto;">
+            &lt;Dialog.Root&gt;<br/>
+            &nbsp;&nbsp;&lt;Dialog.Header title="Edit Deal" /&gt;<br/>
+            &nbsp;&nbsp;&lt;Dialog.Body&gt;{customForm}&lt;/Dialog.Body&gt;<br/>
+            &nbsp;&nbsp;&lt;Dialog.Footer actions={...} /&gt;<br/>
+            &lt;/Dialog.Root&gt;
+          </div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--accent-teal);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="card-title">Layer 2: Pre-Built Layer</div>
+            <span class="badge badge-teal">Opinionated API</span>
+          </div>
+          <div class="card-body" style="margin-top: 6px;">
+            Abstracts subcomponents behind a single top-level API with curated layout variants—<strong>enforcing spatial hierarchy and allowing global design updates without brittle consumer customizations</strong>.
+          </div>
+          <div style="background: #1e293b; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; font-family: 'Datatype', ui-monospace, monospace; font-size: 12.5px; line-height: 1.5; margin-top: auto;">
+            &lt;ConfirmDialog<br/>
+            &nbsp;&nbsp;variant="destructive"<br/>
+            &nbsp;&nbsp;title="Delete Pipeline?"<br/>
+            &nbsp;&nbsp;onConfirm={handleDelete}<br/>
+            /&gt;
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>API Ergonomics · Balancing Opinionation &amp; Composability</span>
+        <span>08 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: AI-ACCELERATED WORKFLOWS & HANDS-ON ENGINEERING -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">08 · Velocity &amp; Hands-On Engineering</div>
+        <h2>Shipping Ahead of UX Backfills with AI Workflows</h2>
+        <p class="subtitle">Leading a 5–6 engineer squad, I combined AI skills with hands-on systems engineering to ship 90+ components on an aggressive timeline.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span class="badge badge-teal">AI Tooling</span> Team &amp; Company-Wide AI Skills</div>
+          <div class="card-body">
+            Because our stack had strict token names and Architecture Review specs, we built headless components <strong>ahead of UX Figma backfills</strong>—using semantic token names to infer visual decisions.
+          </div>
+          <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--text-secondary); margin-top: 6px;">
+            <li>Authored widely adopted team and company-wide AI skills for component scaffolding, token validation, and legacy migration.</li>
+            <li>Fed AR specs + Figma MCP into AI to generate initial POCs, then audited and refined edge cases until zero gaps remained.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-indigo">Craft</span> Custom Components I Personally Engineered</div>
+          <div class="card-body">
+            Alongside authoring 25% of our Base UI-wrapped primitives, I personally architected and built complex custom components from scratch:
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+            <span class="badge badge-teal">Tree (File &amp; Hierarchy)</span>
+            <span class="badge badge-teal">Timeline</span>
+            <span class="badge badge-teal">Inline Dialog</span>
+            <span class="badge badge-teal">Chip</span>
+            <span class="badge badge-teal">Label Value Pairs</span>
+          </div>
+          <div class="card-body" style="margin-top: 8px;">
+            Each required custom keyboard navigation, screen-reader announcements, and RTL/i18n layout resilience.
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Squad Leadership &amp; Craft · AI-Assisted Design Engineering</span>
+        <span>09 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: INCREMENTAL ADOPTION & FORWARD-COMPATIBLE THEME -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">09 · Incremental Rollout Strategy</div>
+        <h2>Solving Coexistence with a Forward-Compatible Theme</h2>
+        <p class="subtitle">Modernized Trellis components had completely new APIs—so we needed a strategy for teams to adopt them incrementally page-by-page.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="border-left: 4px solid var(--accent-indigo);">
+          <div class="card-title">My Ideation &amp; Architectural Research</div>
+          <div class="card-body">
+            I was instrumental in shaping our coexistence strategy—authoring multiple research docs evaluating three paths for introducing the new library across microfrontends:
+          </div>
+          <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--text-secondary); margin-top: 6px;">
+            <li><strong>Option A — Backwards-Compatible:</strong> Make new components mimic old Canvas styles (rejected; delayed visual modernization).</li>
+            <li><strong>Option B — Hybrid Dual-Theme:</strong> Maintain both visual modes simultaneously (rejected; high token &amp; QA overhead).</li>
+            <li><strong>Option C — Forward-Compatible Only (Chosen):</strong> Style transitional wrappers to visually harmonize with Trellis in the interest of speed.</li>
+          </ul>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card">
+            <div class="card-title">Zero-Friction Mixed-Page Coexistence</div>
+            <div class="card-body">
+              Teams could ship modernized Trellis components alongside transitional wrappers on the same screen with zero customer-reported visual friction.
+            </div>
+          </div>
+
+          <div class="card" style="background: var(--accent-emerald-bg); border-color: #a7f3d0;">
+            <div class="card-title" style="color: var(--accent-emerald);">Flagship Proof: CRM Universal Record &amp; Reporting</div>
+            <div class="card-body">
+              As DRI for Universal Record adoption and embedded with Reporting, I helped teams adopt modernized Trellis components—delivering <strong>significant customer-reported load-time improvements</strong> in redesigned apps.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Adoption Architecture · Forward-Compatible Coexistence</span>
+        <span>10 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: MEASURED IMPACT & USER RESEARCH -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">10 · Outcomes &amp; Validation</div>
+        <h2>Validated by Customers, Accessibility Audits &amp; Speed</h2>
+        <p class="subtitle">Trellis transformed both user perception and engineering velocity across HubSpot's core product suite.</p>
+      </div>
+
+      <!-- User research: the finding only, no study data -->
+      <div class="card" style="border-left: 4px solid var(--accent-teal); background: var(--accent-teal-bg); padding: 24px 28px;">
+        <div class="card-title" style="color: var(--accent-teal);"><span class="badge badge-teal">User Research</span> Preferred by Users</div>
+        <div class="card-body" style="font-size: 17px;">
+          User data suggests the <strong>Trellis accessible theme</strong> is preferred over both the legacy Canvas design and the other directions we explored.
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">Faster App Load Times</div>
+          <div class="card-body">Customers reported noticeable loading speed gains in apps rebuilt with the modernized 90+ Trellis components (such as the Universal Record).</div>
+        </div>
+        <div class="card">
+          <div class="card-title">WCAG AA Verified</div>
+          <div class="card-body">Audited and verified AA compliant with HubSpot's accessibility specialist—unblocking healthcare and government enterprise adoption.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Days vs. Months</div>
+          <div class="card-body">Global color and typography iterations went from multi-month migrations to rapid, canary-tested token deployments.</div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Impact Metrics · User Research, Performance &amp; Accessibility</span>
+        <span>11 / 12</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: REFLECTIONS -->
+    <section class="slide">
+      <div>
+        <div class="eyebrow">11 · Takeaways</div>
+        <h2>Design Engineering Lessons</h2>
+        <p class="subtitle">What leading Trellis taught me about migrating and modernizing a design system at scale.</p>
+      </div>
+
+      <div>
+        <div class="card" style="background: var(--bg-subtle);">
+          <div class="card-title"><span class="badge badge-indigo">Reflections</span> Core Takeaways</div>
+          <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 16px; font-size: 17px; color: var(--text-secondary); line-height: 1.5; margin-top: 8px;">
+            <li><strong>Constraints Unlock Velocity:</strong> Locking down arbitrary overrides and token tiers felt restrictive at first, but made global redesigns and AI code generation possible.</li>
+            <li><strong>Separate Migration from Redesign:</strong> At evergreen scale, solving API parity first makes visual evolution safe and reversible.</li>
+            <li><strong>Design Engineers Bridge the Gap:</strong> Translating token semantics into headless components ahead of UX specs kept engineering unblocked and elevated design quality, allowing designers to design around concrete component structures.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>HubSpot Trellis Design System · Thank You</span>
+        <span>12 / 12</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Floating Navigation Bar -->
+<div id="controls-bar" role="group" aria-label="Slide controls">
+  <button type="button" id="prev-btn" title="Previous Slide (Left Arrow)" aria-label="Previous slide"><span aria-hidden="true">← Prev</span></button>
+  <span id="slide-counter" aria-live="polite" aria-atomic="true">1 / 12</span>
+  <button type="button" id="next-btn" title="Next Slide (Right Arrow / Space)" aria-label="Next slide"><span aria-hidden="true">Next →</span></button>
+  <button type="button" id="fullscreen-btn" hidden>Full screen</button>
+</div>
+
+<script>
+  (function () {
+    const embedded = window.self !== window.top;
+    document.documentElement.classList.toggle('embedded', embedded);
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const stage = document.getElementById('deck-stage');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const counter = document.getElementById('slide-counter');
+    let current = 0;
+
+    // Must match the 44px strip in the .embedded CSS.
+    const CONTROLS_STRIP = 44;
+
+    function scaleStage() {
+      const padding = embedded ? 0 : 24;
+      const availW = window.innerWidth - padding;
+      const availH = window.innerHeight - padding - (embedded ? CONTROLS_STRIP : 0);
+      if (embedded) {
+        // Fill the frame edge to edge; center only if the frame is too short.
+        // The page sizes the frame for a full-width slide; the 1px tolerance
+        // absorbs rounding so the slide never pulls away from the edges.
+        const fitWidth = availW / 1280;
+        const scale = 720 * fitWidth <= availH + 1 ? fitWidth : availH / 720;
+        const left = (availW - 1280 * scale) / 2;
+        stage.style.transform = `translateX(${left}px) scale(${scale})`;
+        return;
+      }
+      const scale = Math.min(availW / 1280, availH / 720, 1.25);
+      stage.style.transform = `scale(${scale})`;
+    }
+
+    // Embedded only: a frame can go full screen if the page allows it.
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+    if (embedded && document.fullscreenEnabled) {
+      fullscreenBtn.hidden = false;
+      fullscreenBtn.addEventListener('click', () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen();
+      });
+      document.addEventListener('fullscreenchange', () => {
+        fullscreenBtn.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+      });
+    }
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counter.innerHTML = `<span class="sr-only">Slide </span>${current + 1}<span aria-hidden="true"> / </span><span class="sr-only"> of </span>${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      history.replaceState(null, '', `#slide-${current + 1}`);
+    }
+
+    prevBtn.addEventListener('click', () => showSlide(current - 1));
+    nextBtn.addEventListener('click', () => showSlide(current + 1));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target.closest && e.target.closest('button, a, input, textarea, select')) return;
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        showSlide(current - 1);
+      } else if (e.key === 'Home') {
+        showSlide(0);
+      } else if (e.key === 'End') {
+        showSlide(slides.length - 1);
+      }
+    });
+
+    window.addEventListener('resize', scaleStage);
+
+    // Initialize from URL hash if present
+    const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+    if (hashMatch) {
+      const target = parseInt(hashMatch[1], 10) - 1;
+      if (target >= 0 && target < slides.length) current = target;
+    }
+
+    scaleStage();
+    showSlide(current);
+  })();
+</script>
+</body>
+</html>
