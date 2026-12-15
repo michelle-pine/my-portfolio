@@ -32,7 +32,7 @@ class About extends React.Component {
               I've done along the way.
             </p>
             <p>
-              Right now, I'm a Frontend Technical Lead on HubSpot's Design
+              Right now, I'm a Senior Software Engineer on HubSpot's Design
               System team, where I help maintain the company's most widely
               adopted UI library and led the migration of 200+ components to a
               token-based design system across roughly 2,000 frontend
@@ -56,8 +56,14 @@ class About extends React.Component {
           <div className="experience-set">
             <Experience
               organization="HubSpot"
+              position="Senior Software Engineer II – Design System"
+              year="Dec 2026 – Present"
+              description="Same team and scope under an individual contributor title, after HubSpot retired its technical lead roles in favor of IC roles. Without the managerial responsibilities, I continue to lead technically on the design system: its component architecture, the Trellis library, and the migrations onto it."
+            ></Experience>
+            <Experience
+              organization="HubSpot"
               position="Frontend Technical Lead II – Design System"
-              year="Jan 2025 – Present"
+              year="Jan 2025 – Dec 2026"
               description="Maintain the company's most widely adopted evergreen UI library, a mission-critical dependency powering thousands of downstream applications. Led a company-wide migration of 200+ UI components to a token-based design system across roughly 2,000 frontend applications and libraries, the largest migration in HubSpot's history. Authored custom Claude Skills and used Claude and Conductor to automate large-scale component migrations and prototype design system architectures. Partner with principal designers to roll out modernized, accessible component libraries at enterprise scale."
             ></Experience>
             <Experience
