@@ -40,7 +40,7 @@ const caseStudies = [
         caption: 'The full process, as a presentation.',
       },
       organization: 'HubSpot',
-      role: 'Frontend Technical Lead II – Design System',
+      role: 'Frontend Technical Lead II, now Senior Software Engineer II – Design System',
       timeline: '2026 – Present',
       summary: [
         "With HubSpot's existing UI fully tokenized, we had the opportunity to introduce a brand-new library of 90+ components. It's already being adopted across the company, notably on the universal record page, in the unified report builder and on the new global home.",

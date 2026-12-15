@@ -4,7 +4,7 @@
 @use 'sass:string';
 
 $magenta: #E9275B;
-$pill-magenta: #dd2556; // $magenta, 5% darker so white text on it passes 4.5:1
+$pill-magenta: #dd2556; // $magenta, 5% darker so white text on it passes 4.5:1 (4.7:1)
 $deep-magenta: #960f33; // $magenta, darkened to 4.5:1 on the sun gradient
 $deep-purple: #392270;
 $midnight: #01082d;
@@ -116,9 +116,10 @@ $themes: (
     divider: $thistle,
     rule: $thistle,
     chip: $lavender,                    // so chips keep their shape without an outline
-    // BigLinks are one solid block in the skyline's magenta. White label is
-    // 4.3:1 (large text, 3:1 needed) at rest and 8.7:1 on hover.
-    big-link: $magenta,
+    // BigLinks are one solid block of pink: the skyline's magenta, a touch
+    // darker so the white label passes (4.7:1; at 20px/600 it's not large
+    // text, so it needs 4.5:1). 8.7:1 on hover.
+    big-link: $pill-magenta,
     big-link-border: transparent,       // no pale ring around the magenta
     big-link-hover: $deep-magenta,
     big-link-icon: transparent,
