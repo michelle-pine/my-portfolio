@@ -31,7 +31,7 @@ function PageLoading() {
 const SCROLL_TRIGGERS = [
   '.navbar-left .navbar-link',
   '.down-button',
-  "a.project:not([target='_blank'])",
+  ".project-link:not([target='_blank'])",
   '.footer-link',
   // Internal links in prose, e.g. between the design system project and its docs.
   ".page-description a[href^='#/']",
@@ -73,7 +73,7 @@ export default function App() {
         <div id="stars2" />
         <div id="stars3" />
         <div className="logo-bg" aria-hidden="true">
-          {/* Decorative: the visible page heading is the sr-only h1 in Header. */}
+          {/* Decorative: the site name is the navbar's home link, and each page's Title is its h1. */}
           <div className="header-logo">
             <span className="header-logo-sun">
               <span className="header-logo-first">Michelle</span>

@@ -51,7 +51,7 @@ export default function Navbar() {
   const linkClass = ({ isActive }) => `navbar-link${isActive ? ' active' : ''}`;
 
   return (
-    <nav ref={navRef} className={`navbar${scrolled ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
+    <nav ref={navRef} aria-label="Main" className={`navbar${scrolled ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
       <div className="navbar-left">
         <div className="navbar-logo">
           <Link to="/">

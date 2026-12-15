@@ -2,19 +2,20 @@ import PropTypes from 'prop-types';
 import './BigLink.scss';
 
 export default function BigLink({ icon, text, to, locked = false, onClick }) {
+  // Spans, not divs: a <button> may only hold phrasing content.
   const content = (
     <>
-      <div className="big-link-icon">
-        <i className={`fa ${icon}`} aria-hidden="true"></i>
-      </div>
-      <div className="big-link-text">
+      <span className="big-link-icon" aria-hidden="true">
+        <i className={`fa ${icon}`}></i>
+      </span>
+      <span className="big-link-text">
         {text}
         {!locked && to && <span className="sr-only"> (opens in a new tab)</span>}
-      </div>
+      </span>
       {!locked && (
-        <div className="big-link-arrow">
-          <i className="fa fa-chevron-right" aria-hidden="true"></i>
-        </div>
+        <span className="big-link-arrow" aria-hidden="true">
+          <i className="fa fa-chevron-right"></i>
+        </span>
       )}
     </>
   );
@@ -23,22 +24,12 @@ export default function BigLink({ icon, text, to, locked = false, onClick }) {
     return <div className="big-link locked">{content}</div>;
   }
   if (!to) {
-    // Action-only links (e.g. opening a popup window) still need to be keyboard accessible.
+    // An action, not a destination (e.g. opening a popup window): a real
+    // button, so Enter, Space and focus work without extra code.
     return (
-      <a
-        className="big-link unlocked"
-        role="button"
-        tabIndex={0}
-        onClick={onClick}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onClick?.(e);
-          }
-        }}
-      >
+      <button type="button" className="big-link unlocked" onClick={onClick}>
         {content}
-      </a>
+      </button>
     );
   }
   return (
