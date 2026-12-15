@@ -125,23 +125,26 @@ export default function CaseStudy({ caseStudy }) {
             </li>
           ))}
         </ul>
-        {sections.map(({ heading, intro, items }) => (
-          <section key={heading}>
-            <h2>{heading}</h2>
-            {intro && (
-              <p>
-                <RichText text={intro} />
-              </p>
-            )}
-            <ul>
-              {items.map((item) => (
-                <li key={item}>
-                  <RichText text={item} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        {sections.map(({ heading, intro, items, ordered = false }) => {
+          const List = ordered ? 'ol' : 'ul';
+          return (
+            <section key={heading}>
+              <h2>{heading}</h2>
+              {intro && (
+                <p>
+                  <RichText text={intro} />
+                </p>
+              )}
+              <List>
+                {items.map((item) => (
+                  <li key={item}>
+                    <RichText text={item} />
+                  </li>
+                ))}
+              </List>
+            </section>
+          );
+        })}
         <h2>Tools &amp; technologies</h2>
         <ul className="case-study-stack">
           {stack.map((item) => (
@@ -210,6 +213,8 @@ CaseStudy.propTypes = {
         heading: PropTypes.string.isRequired,
         intro: PropTypes.string,
         items: PropTypes.arrayOf(PropTypes.string).isRequired,
+        // Numbered list, for steps in order.
+        ordered: PropTypes.bool,
       })
     ),
     gallery: PropTypes.arrayOf(
