@@ -28,9 +28,35 @@ function renderAt(path) {
 describe('App', () => {
   it('renders every project card on the home page', () => {
     renderAt('/');
-    expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Projects', level: 1 })).toBeInTheDocument();
     for (const project of projects) {
-      expect(screen.getByRole('heading', { name: project.title, level: 3 })).toBeInTheDocument();
+      // External projects say so to screen readers.
+      const name = project.redirect
+        ? (text) => text.replace(/\s+/g, '') === `${project.title}(opens in a new tab)`.replace(/\s+/g, '')
+        : project.title;
+      expect(screen.getByRole('heading', { name, level: 2 })).toBeInTheDocument();
+    }
+  });
+
+  it('lists projects as articles in list items, linked by title only', () => {
+    renderAt('/');
+    const list = screen.getByRole('list', { name: 'Projects' });
+    const items = within(list).getAllByRole('listitem').filter((li) => li.parentElement === list);
+    expect(items).toHaveLength(projects.length);
+    for (const item of items) {
+      const article = within(item).getByRole('article');
+      const heading = within(article).getByRole('heading', { level: 2 });
+      // The link is named by the title alone, not the whole card.
+      expect(within(heading).getByRole('link').textContent).toMatch(heading.textContent);
+      expect(within(article).getByRole('list', { name: 'Project type' })).toBeInTheDocument();
+    }
+  });
+
+  it('gives every page exactly one h1, its title', () => {
+    for (const [path, name] of [['/', 'Projects'], ['/about', 'About'], ['/contact', 'Contact']]) {
+      const { unmount } = renderAt(path);
+      expect(screen.getAllByRole('heading', { level: 1 }).map((h) => h.textContent)).toEqual([name]);
+      unmount();
     }
   });
 
@@ -39,7 +65,7 @@ describe('App', () => {
     fireEvent.change(screen.getByLabelText('Search projects'), {
       target: { value: 'reactflow' },
     });
-    const cards = screen.getAllByRole('heading', { level: 3 });
+    const cards = screen.getAllByRole('heading', { level: 2 });
     expect(cards.map((c) => c.textContent)).toEqual(['Data Model Visualizer']);
   });
 
@@ -47,7 +73,7 @@ describe('App', () => {
     renderAt('/');
     fireEvent.click(screen.getByRole('button', { name: /filter by project type/i }));
     fireEvent.click(screen.getByRole('checkbox', { name: 'professional' }));
-    const titles = screen.getAllByRole('heading', { level: 3 }).map((c) => c.textContent);
+    const titles = screen.getAllByRole('heading', { level: 2 }).map((c) => c.textContent);
     const expected = projects.filter((p) => p.type.includes('professional')).map((p) => p.title);
     expect(titles).toEqual(expected);
     expect(screen.getByRole('status')).toHaveTextContent(
@@ -87,7 +113,18 @@ describe('App', () => {
     renderAt('/projects/design-system-migration');
     const meta = screen.getByText('Organization').closest('dl');
     expect(within(meta).getByText('HubSpot')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Highlights' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Highlights', level: 2 })).toBeInTheDocument();
+  });
+
+  it('embeds the Trellis deck on the Trellis Design System case study', () => {
+    renderAt('/projects/modernized-design-system');
+    const frame = screen.getByTitle('Trellis Design System Case Study');
+    expect(frame.tagName).toBe('IFRAME');
+    expect(frame).toHaveAttribute('src', '/decks/trellis-case-study.html');
+    expect(screen.getByRole('link', { name: /open the presentation full size/i })).toHaveAttribute(
+      'href',
+      '/decks/trellis-case-study.html'
+    );
   });
 
   it('renders the BookBub screenshot gallery and site link', () => {
@@ -118,7 +155,7 @@ describe('App', () => {
 
   it('links to the design system from the navbar, with tooltips on every icon', () => {
     renderAt('/design-system');
-    const nav = screen.getByRole('navigation', { name: '' });
+    const nav = screen.getByRole('navigation', { name: 'Main' });
     const link = within(nav).getByRole('link', { name: 'design system' });
     expect(link).toHaveAttribute('href', '/design-system');
     expect(link).toHaveClass('active');

@@ -49,7 +49,7 @@
   }
 
   .page-description {
-    h3 {
+    h2 {
       color: $color-accent;
       font-family: $display-font;
       letter-spacing: 0.02em;
@@ -95,6 +95,42 @@
       font-size: 13px;
       color: $color-text-muted;
       padding: 0 15px;
+    }
+  }
+
+  .case-study-deck {
+    max-width: 734px;
+    margin: 0 auto 25px;
+    .case-study-deck-frame {
+      position: relative;
+      // A 16:9 slide plus the 44px strip the deck keeps below it for its
+      // controls (see .embedded in public/decks). cqw is the frame's width.
+      container-type: inline-size;
+      border-radius: $radius-panel;
+      overflow: hidden;
+      box-shadow: $color-card-shadow;
+      margin-bottom: 8px;
+      iframe {
+        display: block;
+        width: 100%;
+        height: calc(100cqw * 9 / 16 + 44px);
+        border: 0;
+      }
+    }
+    figcaption {
+      @include body-text;
+      text-align: center;
+      font-size: 13px;
+      color: $color-text-muted;
+      padding: 0 15px;
+      a {
+        color: $color-accent;
+      }
+    }
+    @media screen and (max-width: $bp-full-bleed) {
+      .case-study-deck-frame {
+        border-radius: 0;
+      }
     }
   }
 

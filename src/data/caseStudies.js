@@ -19,7 +19,7 @@ import BookBubCoverImg from '../media/project-media/bookbub/cover.webp';
 // CaseStudy page, so adding one only requires data and a cover image.
 const caseStudies = [
   {
-    title: 'Modernized Design System',
+    title: 'Trellis Design System',
     url: 'modernized-design-system',
     year: 2026,
     type: ['professional', 'coding', 'design'],
@@ -28,6 +28,12 @@ const caseStudies = [
       "A new library of 90+ composable components, with HubSpot's legacy components themed to match it, so old and new look like one product.",
     tags: ['design system', 'component library', 'design tokens', 'theming', 'shadcn', 'base ui', 'stylex', 'claude skills', 'codemods', 'composition', 'accessibility', 'react', 'typescript', 'hubspot'],
     caseStudy: {
+      // Served from public/decks.
+      deck: {
+        src: 'decks/trellis-case-study.html',
+        title: 'Trellis Design System Case Study',
+        caption: 'The full process, as a presentation.',
+      },
       organization: 'HubSpot',
       role: 'Frontend Technical Lead II – Design System',
       timeline: '2026 – Present',
@@ -125,15 +131,15 @@ const caseStudies = [
     type: ['professional', 'coding', 'design'],
     image: DesignSystemImg,
     description:
-      "Led the migration of 200+ UI components to a token-based design system across roughly 2,000 frontend applications—the foundation for HubSpot's 2026 product redesign.",
+      "Led the migration of 200+ UI components to a token-based design system across roughly 2,000 frontend applications and libraries—the foundation for HubSpot's 2026 product redesign.",
     tags: ['design tokens', 'codemods', 'accessibility', 'react', 'typescript', 'hubspot', 'redesign', 'wcag'],
     caseStudy: {
       organization: 'HubSpot',
       role: 'Frontend Technical Lead II – Design System',
-      timeline: 'Oct 2025 – Present',
+      timeline: 'Jan 2025 – Present',
       summary: [
         "As a technical lead on HubSpot's Design System team, I help maintain the company's most widely adopted evergreen UI library: a mission-critical dependency that powers thousands of downstream applications and shared libraries.",
-        'I led and enabled a company-wide migration of 200+ UI components to a token-based design system, shaping component APIs so the migration could be automated with codemods across roughly 2,000 frontend applications.',
+        'I led and enabled a company-wide migration of 200+ UI components to a token-based design system, shaping component APIs so the migration could be automated with codemods across roughly 2,000 frontend applications and libraries.',
         "That migration is the foundation for HubSpot's new product design, which entered public beta on June 30, 2026 and reached every customer on August 31, 2026. The refresh updated colors, typography, border radii, icons, spacing, elevation, and motion across the CRM. It also retired orange primary buttons because orange on white doesn't meet WCAG 2.1 AA contrast.",
       ],
       quote: {
@@ -142,7 +148,7 @@ const caseStudies = [
         href: 'https://eye-able.com/blog/hubspot-drops-orange-how-accessibility-reshaped-the-crm-s-design',
       },
       highlights: [
-        "Drove the largest migration in HubSpot's history, spanning roughly 2,000 frontend applications.",
+        "Drove the largest migration in HubSpot's history, spanning roughly 2,000 frontend applications and libraries.",
         'Optimized component APIs for automated codemod compatibility.',
         'Kept a library with thousands of dependents reliable and backwards compatible throughout continuous delivery.',
         'Partnered with principal designers and cross-functional engineering teams to architect and roll out modernized, accessible component libraries.',
@@ -185,7 +191,7 @@ const caseStudies = [
     caseStudy: {
       organization: 'HubSpot',
       role: 'Frontend Technical Lead I – Data Model',
-      timeline: 'Nov 2022 – Oct 2025',
+      timeline: 'Nov 2022 – Jan 2025',
       summary: [
         "As frontend technical lead for HubSpot's Data Model team, I architected and launched interactive applications that let customers visualize, monitor, and configure their data models.",
         'Alongside the product work, I led department-wide migrations to TypeScript, GraphQL, and React Testing Library, and set engineering standards for the team.',

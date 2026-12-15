@@ -18,6 +18,26 @@ function RichText({ text }) {
   });
 }
 
+// A slide deck (a self-contained HTML page in public/) embedded in a 16:9
+// frame, with a link to open it full size: slides are hard to read on a phone.
+function Deck({ src, title, caption }) {
+  const url = `${import.meta.env.BASE_URL}${src}`;
+  return (
+    <figure className="case-study-deck">
+      <div className="case-study-deck-frame">
+        <iframe src={url} title={title} loading="lazy" allowFullScreen></iframe>
+      </div>
+      <figcaption>
+        {caption && <>{caption} </>}
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          Open the presentation full size
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function CaseStudy({ caseStudy }) {
   const {
     title,
@@ -34,6 +54,7 @@ export default function CaseStudy({ caseStudy }) {
     links = [],
     quote,
     sections = [],
+    deck,
     note = DEFAULT_NOTE,
   } = caseStudy;
 
@@ -41,6 +62,8 @@ export default function CaseStudy({ caseStudy }) {
     <div className="page case-study">
       <BackButton />
       <Title title={`${title} (${year})`} overrideTitle={title} />
+      {/* The deck tells the whole story, so it comes first. */}
+      {deck && <Deck {...deck} />}
       {hero ? (
         <figure className="case-study-hero-figure">
           <Lightbox
@@ -52,7 +75,7 @@ export default function CaseStudy({ caseStudy }) {
           {hero.caption && <figcaption>{hero.caption}</figcaption>}
         </figure>
       ) : (
-        <div className="page-image-wrapper no-zoom">
+        <div className="page-image-wrapper no-zoom" aria-hidden="true">
           <img src={image} alt="" />
         </div>
       )}
@@ -86,7 +109,7 @@ export default function CaseStudy({ caseStudy }) {
             </figcaption>
           </figure>
         )}
-        <h3>Highlights</h3>
+        <h2>Highlights</h2>
         <ul>
           {highlights.map((item) => (
             <li key={item}>
@@ -95,8 +118,8 @@ export default function CaseStudy({ caseStudy }) {
           ))}
         </ul>
         {sections.map(({ heading, intro, items }) => (
-          <section key={heading} aria-label={heading}>
-            <h3>{heading}</h3>
+          <section key={heading}>
+            <h2>{heading}</h2>
             {intro && (
               <p>
                 <RichText text={intro} />
@@ -111,7 +134,7 @@ export default function CaseStudy({ caseStudy }) {
             </ul>
           </section>
         ))}
-        <h3>Tools &amp; technologies</h3>
+        <h2>Tools &amp; technologies</h2>
         <ul className="case-study-stack">
           {stack.map((item) => (
             <li key={item}>{item}</li>
@@ -148,6 +171,12 @@ const DEFAULT_NOTE = {
   text: "This is proprietary work, so source code and internal screenshots aren't public. I'm happy to walk through it in more detail.",
 };
 
+Deck.propTypes = {
+  src: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  caption: PropTypes.string,
+};
+
 RichText.propTypes = {
   text: PropTypes.string.isRequired,
 };
@@ -182,6 +211,12 @@ CaseStudy.propTypes = {
         caption: PropTypes.string,
       })
     ),
+    // Path under public/, e.g. 'decks/foo.html'.
+    deck: PropTypes.shape({
+      src: PropTypes.string.isRequired,
+      title: PropTypes.string.isRequired,
+      caption: PropTypes.string,
+    }),
     quote: PropTypes.shape({
       text: PropTypes.string.isRequired,
       source: PropTypes.string.isRequired,

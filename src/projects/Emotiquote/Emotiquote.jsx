@@ -24,7 +24,7 @@ class Emotiquote extends React.Component {
       <div className="emotiquote-accomplishments-wrapper">
         <ul className="emotiquote-accomplishments">
           <li className="emotiquote-accomplishment accomplishment-title">
-              <h3>Created for HackBeanpot 2018!</h3>
+              <h2>Created for HackBeanpot 2018!</h2>
           </li>
           <li className="emotiquote-accomplishment">
             <i className="fa fa-trophy" aria-hidden="true"></i>&nbsp;

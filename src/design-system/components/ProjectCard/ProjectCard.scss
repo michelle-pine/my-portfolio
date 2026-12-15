@@ -48,8 +48,30 @@
       font-family: $display-font;
       font-weight: 600;
       letter-spacing: 0.02em;
-      margin-top: 30px;
+      // Fixed size, so the heading level can change without moving anything.
+      font-size: 1.17em;
+      margin: 30px 0 1em;
       color: $color-accent!important;
+    }
+    // Stretched over the whole card, so the card is clickable but the link's
+    // name is only the title.
+    .project-link {
+      color: inherit;
+      text-decoration: none;
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+      &:focus-visible {
+        outline: none;
+        &::after {
+          outline: 3px solid $color-accent;
+          outline-offset: 3px;
+          border-radius: $radius-panel;
+        }
+      }
     }
     .project-topbar {
       position: absolute;
@@ -58,7 +80,10 @@
       margin-top: 10px;
       margin-right: 10px;
       display: flex;
+      // Above the stretched link, so the type icons' hover titles still show.
+      z-index: 1;
       .project-year {
+        margin: 0;
         font-size: 10px;
         font-weight: 700;
         color: $color-accent;
@@ -69,6 +94,9 @@
       }
       .project-icons {
         display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
         .project-icon {
           font-size: 10px;
           height: 10px;
@@ -86,7 +114,7 @@
     }
   }
 
-  &:hover, &:focus {
+  &:hover, &:focus-within {
     .project-image {
       background-size: 110%;
       border-color: $color-hover-border;
@@ -134,7 +162,7 @@
         margin: 0;
       }
     }
-    &:hover, &:focus {
+    &:hover, &:focus-within {
       background: $color-card-hover;
       @include transition;
       .project-info {
@@ -149,7 +177,7 @@
       background-size: auto 100%;
     }
 
-    &:hover, &:focus {
+    &:hover, &:focus-within {
       .project-image {
         background-size: auto 110%!important;
       }
@@ -160,6 +188,6 @@
 // box the card gives them (square on desktop, circle on mobile).
 .project .project-image.project-image--fill,
 .project:hover .project-image.project-image--fill,
-.project:focus .project-image.project-image--fill {
+.project:focus-within .project-image.project-image--fill {
   background-size: cover !important;
 }

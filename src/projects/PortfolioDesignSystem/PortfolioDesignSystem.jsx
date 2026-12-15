@@ -28,7 +28,7 @@ export default function PortfolioDesignSystem() {
           component with the same code the pages use, along with its rules, props and the tokens
           behind it.
         </p>
-        <h3>What I did</h3>
+        <h2>What I did</h2>
         <ul>
           <li>
             Moved the reusable components out of the site into a library with its own public API,

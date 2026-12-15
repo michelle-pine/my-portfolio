@@ -36,14 +36,19 @@ export default function Projects() {
     <div className="projects-page page">
       <Title title="Projects" />
       <div className="info-section">
-        <div style={{ backgroundImage: `url("${michelle}")` }} className="info-photo" />
-        <div className="info-description">
+        {/* Decorative: the text beside it already introduces Michelle. */}
+        <div
+          style={{ backgroundImage: `url("${michelle}")` }}
+          className="info-photo"
+          aria-hidden="true"
+        />
+        <p className="info-description">
           Michelle Pine is a Frontend Technical Lead and designer specializing in
           design systems, accessible user interfaces, and scalable React and
           TypeScript applications.
-        </div>
+        </p>
       </div>
-      <div className="projects-filter">
+      <div className="projects-filter" role="group" aria-label="Filter projects">
         <div className="search-filter">
           <SearchInput label="Search projects" value={search} onChange={setSearch} />
         </div>
@@ -73,18 +78,20 @@ export default function Projects() {
           ? `Showing all ${projects.length} projects`
           : `Showing ${filteredProjects.length} of ${projects.length} projects`}
       </p>
-      <div className="projects-container">
-        {filteredProjects.map((project) => (
-          <ProjectCard
-            key={project.url}
-            project={project}
-            single={filteredProjects.length === 1}
-          />
-        ))}
-        {filteredProjects.length === 0 && (
-          <p className="projects-empty">No projects match those filters.</p>
-        )}
-      </div>
+      {filteredProjects.length > 0 ? (
+        <ul className="projects-container" aria-label="Projects">
+          {filteredProjects.map((project) => (
+            <li
+              key={project.url}
+              className={`projects-item${filteredProjects.length === 1 ? ' single' : ''}`}
+            >
+              <ProjectCard project={project} single={filteredProjects.length === 1} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="projects-empty">No projects match those filters.</p>
+      )}
     </div>
   );
 }
