@@ -76,7 +76,7 @@ const caseStudies = [
       stack: ['React', 'TypeScript', 'StyleX', 'shadcn/ui patterns', 'Base UI', 'Design Tokens', 'Codemods', 'Claude skills', 'Figma'],
       hero: {
         src: GlobalHomeImg,
-        alt: "HubSpot's new global home. A \"Here's where to start today\" greeting sits above cards for following up with six active contacts and reviewing four high-fit companies found by the Prospecting Agent, beside a sidebar of open pipeline, closed revenue, meetings, tasks and activities.",
+        alt: "HubSpot's new global home. A \"Good afternoon\" greeting and headline sit above cards for connecting a Google inbox and calendar, a LinkedIn Premium offer, and ten medium-priority tasks due today, with an \"Ask anything\" AI prompt at the bottom. A \"Your day at a glance\" sidebar counts 0 meetings, 6 tasks due today and 0 activities.",
         caption: 'Global home, a new app built on the component library.',
       },
       gallery: [
@@ -87,8 +87,8 @@ const caseStudies = [
         },
         {
           src: RecordAfterImg,
-          alt: 'The universal record page for a contact: a header with name, email, phone, and Call and Email buttons; activity tabs; an Overview with AI contact insights and recent interactions; and a right sidebar of key information and associated companies, deals, tickets and attachments.',
-          caption: 'After: the universal record page, built on the new library. Image: Garo Aroian on LinkedIn.',
+          alt: 'The universal record page for a test contact: a full-width header with the contact\'s name, title, email, and Email and Call buttons; Overview, Activities, Revenue and Intelligence tabs; an activity timeline of upcoming tasks and meetings with filters; and a right sidebar of key information and the associated company.',
+          caption: 'After: the universal record page, built on the new library. Screenshot from my own portal, with test data.',
         },
         {
           src: ReportBuilderImg,
