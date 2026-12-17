@@ -3,12 +3,20 @@ import { Link } from 'react-router-dom';
 import './CaseStudy.scss';
 import { Title, BigLink, BackButton, Lightbox } from '../../design-system';
 
-// Case study text can link with [text](https://…). Links open in a new tab and
-// say so to screen readers, as BigLink does.
+// Case study text can link with [text](https://…) or, to another page on this
+// site, [text](/projects/…). External links open in a new tab and say so to
+// screen readers, as BigLink does; site links stay in the tab.
 function RichText({ text }) {
   return text.split(/(\[[^\]]+\]\([^)\s]+\))/).map((part, i) => {
     const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
     if (!link) return part;
+    if (link[2].startsWith('/')) {
+      return (
+        <Link key={i} to={link[2]}>
+          {link[1]}
+        </Link>
+      );
+    }
     return (
       <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">
         {link[1]}
@@ -117,23 +125,26 @@ export default function CaseStudy({ caseStudy }) {
             </li>
           ))}
         </ul>
-        {sections.map(({ heading, intro, items }) => (
-          <section key={heading}>
-            <h2>{heading}</h2>
-            {intro && (
-              <p>
-                <RichText text={intro} />
-              </p>
-            )}
-            <ul>
-              {items.map((item) => (
-                <li key={item}>
-                  <RichText text={item} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        {sections.map(({ heading, intro, items, ordered = false }) => {
+          const List = ordered ? 'ol' : 'ul';
+          return (
+            <section key={heading}>
+              <h2>{heading}</h2>
+              {intro && (
+                <p>
+                  <RichText text={intro} />
+                </p>
+              )}
+              <List>
+                {items.map((item) => (
+                  <li key={item}>
+                    <RichText text={item} />
+                  </li>
+                ))}
+              </List>
+            </section>
+          );
+        })}
         <h2>Tools &amp; technologies</h2>
         <ul className="case-study-stack">
           {stack.map((item) => (
@@ -202,6 +213,8 @@ CaseStudy.propTypes = {
         heading: PropTypes.string.isRequired,
         intro: PropTypes.string,
         items: PropTypes.arrayOf(PropTypes.string).isRequired,
+        // Numbered list, for steps in order.
+        ordered: PropTypes.bool,
       })
     ),
     gallery: PropTypes.arrayOf(

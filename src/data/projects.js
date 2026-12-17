@@ -66,7 +66,7 @@ const projects = [
   ...caseStudies,
   {
     title: "PassWally",
-    description: "A password manager like 1Password, designed for seniors: a plain-language tutorial on why strong passwords matter, and logins you can type, speak, or scan from a handwritten note.",
+    description: "A password manager for seniors: a plain-language tutorial, and logins you can type, speak or scan from a note.",
     image: PassWallyImg,
     page: PassWally,
     url: "passwally",
@@ -76,7 +76,7 @@ const projects = [
   },
   {
     title: "BitSore",
-    description: "A symptom tracker that helps people remember ongoing health issues by their next checkup, with quick body-map logging, daily reminders, and history charts.",
+    description: "A symptom tracker for remembering health issues by your next checkup, with body-map logging and reminders.",
     image: BitSoreImg,
     page: BitSore,
     url: "bitsore",
@@ -149,7 +149,7 @@ const projects = [
   },
   {
     title: "Emotiquote",
-    description: "A ReactJS application for analyzing the emotions of famous (and not-so-famous) people, books, movies, and TV shows. A big winner at HackBeanpot 2018.",
+    description: "A React app that analyzes the emotions of people, books, movies and TV shows. A big winner at HackBeanpot 2018.",
     image: EmotiquoteImg,
     page: Emotiquote,
     url: "emotiquote",
@@ -194,7 +194,7 @@ const projects = [
   },
   {
     title: "Maze Game",
-    description: "A desktop Java game which uses Kruskal's Algorithm to create complex mazes, and also uses depth first and breadth first search to solve them.",
+    description: "A desktop Java game that builds mazes with Kruskal's algorithm and solves them with depth-first and breadth-first search.",
     url: "maze-game",
     image: MazeGameImg,
     page: MazeGame,

@@ -127,6 +127,26 @@ describe('App', () => {
     );
   });
 
+  it('links the token migration to the Trellis case study, in the same tab', () => {
+    renderAt('/projects/design-system-migration');
+    const link = screen.getByRole('link', { name: 'the Trellis Design System' });
+    expect(link).toHaveAttribute('href', '/projects/modernized-design-system');
+    expect(link).not.toHaveAttribute('target');
+  });
+
+  it('tells the Trellis rollout as numbered steps, with the redesign links', () => {
+    renderAt('/projects/modernized-design-system');
+    const steps = screen.getByRole('heading', { name: 'How it rolled out' }).closest('section');
+    expect(within(steps).getByRole('list').tagName).toBe('OL');
+    expect(within(steps).getAllByRole('listitem')).toHaveLength(5);
+    expect(screen.getByRole('link', { name: /redesign announcement/i })).toBeInTheDocument();
+  });
+
+  it('keeps the redesign links off the token migration case study', () => {
+    renderAt('/projects/design-system-migration');
+    expect(screen.queryByRole('link', { name: /redesign announcement/i })).not.toBeInTheDocument();
+  });
+
   it('renders the BookBub screenshot gallery and site link', () => {
     renderAt('/projects/bookbub-component-library');
     const gallery = screen.getByRole('region', { name: /screenshots/i });
