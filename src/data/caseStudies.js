@@ -50,12 +50,8 @@ const caseStudies = [
       ],
       highlights: [
         'Introduced 90+ new components, adopted across HubSpot, including the universal record, the unified report builder and global home.',
-        "Brought the new design to screens that haven't migrated yet: legacy components are themed to look like the new library, even though their APIs are entirely different.",
-        'Migrated product code to the new APIs with specialized Claude skills, refined against real product code until they worked in most cases.',
-        "Designed a composition-first primitive layer that follows shadcn's API and wraps headless Base UI components.",
-        'Built custom architecture for complex components such as chips, timelines, trees and custom inline dialogs.',
-        'Layered an opinionated, out-of-the-box API with minimal props over the primitives.',
-        'Moved styling from the deprecated styled-components library to StyleX.',
+        "Designed a two-layer API: composition-first primitives that follow shadcn's API and wrap headless Base UI, with an opinionated, minimal-props layer on top.",
+        'Built custom architecture for complex components such as chips, timelines, trees and inline dialogs, with keyboard and screen reader support.',
       ],
       sections: [
         {
@@ -155,7 +151,7 @@ const caseStudies = [
       ],
       note: {
         icon: 'fa-lock',
-        text: "The source code is proprietary; the screenshots are from HubSpot's public documentation and coverage. I'm happy to walk through the component architecture in more detail.",
+        text: "The source code is proprietary; the screenshots are from public coverage or my own portal with test data. I'm happy to walk through the component architecture in more detail.",
       },
     },
   },
