@@ -5,6 +5,7 @@ import GlobalHomeImg from '../media/project-media/modern-design-system/global-ho
 import RecordBeforeImg from '../media/project-media/modern-design-system/record-before.webp';
 import RecordAfterImg from '../media/project-media/modern-design-system/record-after.webp';
 import ReportBuilderImg from '../media/project-media/modern-design-system/report-builder.webp';
+import DashboardInlineDialogImg from '../media/project-media/modern-design-system/dashboard-inline-dialog.webp';
 import HubSpotBeforeAfterImg from '../media/project-media/hubspot/redesign-before-after.jpg';
 import ClassicContactRecordImg from '../media/project-media/hubspot/classic-contact-record.png';
 import RefreshSegmentsImg from '../media/project-media/hubspot/refresh-segments.png';
@@ -49,12 +50,8 @@ const caseStudies = [
       ],
       highlights: [
         'Introduced 90+ new components, adopted across HubSpot, including the universal record, the unified report builder and global home.',
-        "Brought the new design to screens that haven't migrated yet: legacy components are themed to look like the new library, even though their APIs are entirely different.",
-        'Migrated product code to the new APIs with specialized Claude skills, refined against real product code until they worked in most cases.',
-        "Designed a composition-first primitive layer that follows shadcn's API and wraps headless Base UI components.",
-        'Built custom architecture for complex components such as chips, timelines, trees and custom inline dialogs.',
-        'Layered an opinionated, out-of-the-box API with minimal props over the primitives.',
-        'Moved styling from the deprecated styled-components library to StyleX.',
+        "Designed a two-layer API: composition-first primitives that follow shadcn's API and wrap headless Base UI, with an opinionated, minimal-props layer on top.",
+        'Built custom architecture for complex components such as chips, timelines, trees and inline dialogs, with keyboard and screen reader support.',
       ],
       sections: [
         {
@@ -90,7 +87,7 @@ const caseStudies = [
       stack: ['React', 'TypeScript', 'StyleX', 'shadcn/ui patterns', 'Base UI', 'Design Tokens', 'Codemods', 'Claude skills', 'Figma'],
       hero: {
         src: GlobalHomeImg,
-        alt: "HubSpot's new global home. A \"Here's where to start today\" greeting sits above cards for following up with six active contacts and reviewing four high-fit companies found by the Prospecting Agent, beside a sidebar of open pipeline, closed revenue, meetings, tasks and activities.",
+        alt: "HubSpot's new global home. A \"Good afternoon\" greeting and headline sit above cards for connecting a Google inbox and calendar, a LinkedIn Premium offer, and ten medium-priority tasks due today, with an \"Ask anything\" AI prompt at the bottom. A \"Your day at a glance\" sidebar counts 0 meetings, 6 tasks due today and 0 activities.",
         caption: 'Global home, a new app built on the component library.',
       },
       gallery: [
@@ -101,13 +98,18 @@ const caseStudies = [
         },
         {
           src: RecordAfterImg,
-          alt: 'The universal record page for a contact: a header with name, email, phone, and Call and Email buttons; activity tabs; an Overview with AI contact insights and recent interactions; and a right sidebar of key information and associated companies, deals, tickets and attachments.',
-          caption: 'After: the universal record page, built on the new library. Image: Garo Aroian on LinkedIn.',
+          alt: 'The universal record page for a test contact: a full-width header with the contact\'s name, title, email, and Email and Call buttons; Overview, Activities, Revenue and Intelligence tabs; an activity timeline of upcoming tasks and meetings with filters; and a right sidebar of key information and the associated company.',
+          caption: 'After: the universal record page, built on the new library. Screenshot from my own portal, with test data.',
         },
         {
           src: ReportBuilderImg,
           alt: "HubSpot's unified report builder: a left panel for the data source, visualization and axes, an Add data fields search listing contact, company and deal properties, and a vertical bar chart of contacts by create date.",
           caption: 'The unified report builder. Cropped still from a public YouTube tutorial.',
+        },
+        {
+          src: DashboardInlineDialogImg,
+          alt: 'A HubSpot sales dashboard with the dashboard picker open: an inline dialog anchored under the "Sales Dashboard" title, with All, Favorites and My dashboards tabs, a search field, the dashboard list, a Manage dashboards link and a Close button. Behind it are an activity feed and a card of contact and deal totals.',
+          caption: 'A reporting dashboard, with the dashboard picker open. The picker is built on Inline Dialog, a component I built. Screenshot from my own portal, with test data.',
         },
         {
           src: HubSpotBeforeAfterImg,
@@ -149,7 +151,7 @@ const caseStudies = [
       ],
       note: {
         icon: 'fa-lock',
-        text: "The source code is proprietary; the screenshots are from HubSpot's public documentation and coverage. I'm happy to walk through the component architecture in more detail.",
+        text: "The source code is proprietary; the screenshots are from public coverage or my own portal with test data. I'm happy to walk through the component architecture in more detail.",
       },
     },
   },
