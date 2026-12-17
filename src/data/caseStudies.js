@@ -5,6 +5,7 @@ import GlobalHomeImg from '../media/project-media/modern-design-system/global-ho
 import RecordBeforeImg from '../media/project-media/modern-design-system/record-before.webp';
 import RecordAfterImg from '../media/project-media/modern-design-system/record-after.webp';
 import ReportBuilderImg from '../media/project-media/modern-design-system/report-builder.webp';
+import DashboardInlineDialogImg from '../media/project-media/modern-design-system/dashboard-inline-dialog.webp';
 import HubSpotBeforeAfterImg from '../media/project-media/hubspot/redesign-before-after.jpg';
 import DataModelCoverImg from '../media/project-media/data-model/cover.webp';
 import DataModelOverviewImg from '../media/project-media/data-model/overview.webp';
@@ -94,6 +95,11 @@ const caseStudies = [
           src: ReportBuilderImg,
           alt: "HubSpot's unified report builder: a left panel for the data source, visualization and axes, an Add data fields search listing contact, company and deal properties, and a vertical bar chart of contacts by create date.",
           caption: 'The unified report builder. Cropped still from a public YouTube tutorial.',
+        },
+        {
+          src: DashboardInlineDialogImg,
+          alt: 'A HubSpot sales dashboard with the dashboard picker open: an inline dialog anchored under the "Sales Dashboard" title, with All, Favorites and My dashboards tabs, a search field, the dashboard list, a Manage dashboards link and a Close button. Behind it are an activity feed and a card of contact and deal totals.',
+          caption: 'A reporting dashboard, with the dashboard picker open. The picker is built on Inline Dialog, a component I built. Screenshot from my own portal, with test data.',
         },
       ],
       links: [
