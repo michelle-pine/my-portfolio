@@ -151,7 +151,7 @@ const caseStudies = [
       ],
       note: {
         icon: 'fa-lock',
-        text: "The source code is proprietary; the screenshots are from public coverage or my own portal with test data. I'm happy to walk through the component architecture in more detail.",
+        text: "The source code is proprietary. Screenshots are from HubSpot's public documentation and coverage, or from my own test portal showing public beta features with test data. I'm happy to walk through the component architecture in more detail.",
       },
     },
   },
@@ -224,7 +224,7 @@ const caseStudies = [
       ],
       note: {
         icon: 'fa-lock',
-        text: "The source code is proprietary; the screenshots above are from HubSpot's public documentation and announcement of the refreshed theme. I'm happy to walk through the work in more detail.",
+        text: "The source code is proprietary. Screenshots are from HubSpot's public documentation and coverage, or from my own test portal showing public beta features with test data. I'm happy to walk through the component architecture in more detail.",
       },
     },
   },
