@@ -63,6 +63,9 @@
     }
 
     #deck-stage {
+      /* A flex item: without this it shrinks to the window, then gets scaled
+         again, and the right side of the slide is cut off. */
+      flex-shrink: 0;
       width: 1280px;
       height: 720px;
       position: relative;
@@ -395,7 +398,7 @@
           <span style="color: var(--accent-brand);">The Trellis Design System</span>
         </h1>
         <p class="subtitle" style="margin-top: 20px; font-size: 19px; max-width: 860px;">
-          How we migrated 2,000 frontend applications and libraries without breaking production, cut brand retheming from months to days, and engineered a 90+ component library built for accessibility, performance, and AI workflows.
+          Moving 2,000 apps and libraries onto tokens, then building a 90+ component library on top.
         </p>
       </div>
 
@@ -403,22 +406,22 @@
         <div class="stat-box">
           <div class="stat-num">2,000</div>
           <div class="stat-label">Apps &amp; Libraries Migrated</div>
-          <div class="stat-sub">Zero-downtime transition across an evergreen deployment fleet</div>
+          <div class="stat-sub">Migrated in 6 months</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">90+</div>
           <div class="stat-label">Modern Components</div>
-          <div class="stat-sub">Built on React 19, StyleX, and swappable Base UI primitives</div>
+          <div class="stat-sub">React 19, StyleX, Base UI</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">Months → Days</div>
           <div class="stat-label">Theme Turnaround</div>
-          <div class="stat-sub">Strict 2-tier design tokens replacing hardcoded runtime CSS</div>
+          <div class="stat-sub">Two-tier design tokens</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">WCAG AA</div>
           <div class="stat-label">Accessibility Standard</div>
-          <div class="stat-sub">Enforced via semantic HTML, ARIA contracts, and contrast tokens</div>
+          <div class="stat-sub">Verified with an accessibility specialist</div>
         </div>
       </div>
 
@@ -432,36 +435,35 @@
     <section class="slide">
       <div>
         <div class="eyebrow">01 · Context &amp; Legacy State</div>
-        <h2>Why "Canvas" Had Reached Its Breaking Point</h2>
-        <p class="subtitle">After 10+ years of organic growth, HubSpot's legacy design system created severe UX, accessibility, and engineering bottlenecks.</p>
+        <h2>After 10+ years, Canvas was blocking accessibility and change</h2>
       </div>
 
       <div class="grid-2" style="margin-top: 8px;">
         <div class="card">
-          <div class="card-title"><span class="badge badge-rose">Accessibility</span> Critical WCAG Compliance Gaps</div>
+          <div class="card-title"><span class="badge badge-rose">Accessibility</span> Missed AA by Default</div>
           <div class="card-body">
-            Many components didn't meet WCAG AA by default, including the signature orange primary buttons, which failed AA contrast. That was a blocker for healthcare and government customers.
+            Many components failed AA, and the orange buttons and text failed contrast entirely. A blocker for healthcare and government customers.
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="badge badge-amber">Sprawl</span> Redundant Components (200+)</div>
+          <div class="card-title"><span class="badge badge-amber">Sprawl</span> 200+ Components</div>
           <div class="card-body">
-            Over 200+ overlapping UI blocks with unclear purposes, bespoke custom renderers, and unrestricted <code>style</code> / <code>className</code> overrides that eroded visual consistency.
+            Overlapping components, with open <code>style</code> and <code>className</code> overrides.
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="badge badge-indigo">Architecture</span> Missing Patterns &amp; Untokenized CSS</div>
+          <div class="card-title"><span class="badge badge-indigo">Architecture</span> No Tokens</div>
           <div class="card-body">
-            No strong opinionation on how components should be composed or in what page context. Untokenized styles meant even a simple typography change required months of cross-org coordination.
+            A typography change took months of cross-org coordination.
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="badge badge-rose">Performance</span> Runtime CSS-in-JS Overhead</div>
+          <div class="card-title"><span class="badge badge-rose">Performance</span> Runtime CSS</div>
           <div class="card-body">
-            Built on <code>styled-components</code> (now in maintenance mode), injecting styles at runtime and degrading rendering performance across data-dense CRM screens.
+            <code>styled-components</code> injected styles at runtime on data-dense screens.
           </div>
         </div>
       </div>
@@ -476,8 +478,7 @@
     <section class="slide">
       <div>
         <div class="eyebrow">02 · The Architectural Constraint</div>
-        <h2>The "Evergreen" Deployment Dilemma</h2>
-        <p class="subtitle">HubSpot deploys continuously: updating a shared library pushes changes immediately to 2,000 frontend applications and libraries in production.</p>
+        <h2>Every release reached 2,000 apps at once</h2>
       </div>
 
       <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;">
@@ -525,18 +526,18 @@
         <!-- Tradeoffs Column -->
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div class="card" style="border-left: 4px solid var(--accent-rose);">
-            <div class="card-title">Why Not Ship a Big-Bang Redesign?</div>
-            <div class="card-body">Too risky—breaking API changes or layout shifts across 2,000 applications and libraries simultaneously would halt product teams and break customer workflows.</div>
+            <div class="card-title">Big-Bang Redesign?</div>
+            <div class="card-body">One breaking change hits every team.</div>
           </div>
 
           <div class="card" style="border-left: 4px solid var(--accent-amber);">
-            <div class="card-title">Why Not Restyle Piecemeal?</div>
-            <div class="card-body">Updating components one by one creates a jarring Frankenstein UI where legacy 2013 controls sit beside modern components on the same screen.</div>
+            <div class="card-title">Piecemeal Restyle?</div>
+            <div class="card-body">Old and new clash on one screen.</div>
           </div>
 
           <div class="card" style="border-left: 4px solid var(--accent-brand); background: var(--accent-brand-bg);">
-            <div class="card-title" style="color: var(--accent-brand);">Our Two-Phase Strategy</div>
-            <div class="card-body">Decouple <strong>infrastructure migration</strong> from <strong>visual redesign</strong> using 1:1 tokenized transitional wrappers first, followed by a clean 90+ component library.</div>
+            <div class="card-title" style="color: var(--accent-brand);">Our Plan</div>
+            <div class="card-body">Migrate to tokens first, <strong>redesign second</strong>.</div>
           </div>
         </div>
       </div>
@@ -551,16 +552,15 @@
     <section class="slide">
       <div>
         <div class="eyebrow">03 · Phase 1 Strategy (Jan – Jun 2025)</div>
-        <h2>Backwards-Compatible "Transitional" Wrappers</h2>
-        <p class="subtitle">We built a 1:1 API-compatible bridge library that locked down ad-hoc overrides and introduced design tokens under the hood—while initially preserving Canvas visuals.</p>
+        <h2>Phase 1: swap in tokenized components without changing the look</h2>
       </div>
 
       <div class="grid-3">
         <div class="card">
           <div class="badge badge-brand" style="width: fit-content;">1. Tokenized Foundation</div>
-          <div class="card-title" style="margin-top: 4px;">Functional Tokenized Wrappers</div>
+          <div class="card-title" style="margin-top: 4px;">Same APIs, Tokens Underneath</div>
           <div class="card-body">
-            Unlike their untokenized predecessors, every functional wrapper was wired to our new design token system—enabling instant global theme flips once migration finished.
+            Each wrapper matched its Canvas API, so a theme could change everywhere at once.
           </div>
         </div>
 
@@ -568,7 +568,7 @@
           <div class="badge badge-indigo" style="width: fit-content;">2. Guardrails &amp; Codemods</div>
           <div class="card-title" style="margin-top: 4px;">Limiting Arbitrary Overrides</div>
           <div class="card-body">
-            Replaced one-off <code>style</code> and <code>className</code> overrides with a small set of token-backed props, so styling stayed within approved values. Automated 90%+ of code changes via Recast codemods (pre-AI era).
+            Token-backed props replaced one-off overrides. Recast codemods automated 90%+ of changes.
           </div>
         </div>
 
@@ -576,15 +576,15 @@
           <div class="badge badge-emerald" style="width: fit-content;">3. Canary Theme Rollout</div>
           <div class="card-title" style="margin-top: 4px;">Safe Visual Cutover</div>
           <div class="card-body">
-            Validated theme updates in internal QA canary environments before flipping the global switch—turning a multi-month rebrand into a controlled, reversible deployment.
+            Theme changes were tested in internal canaries before the global switch, and could be reversed.
           </div>
         </div>
       </div>
 
       <div class="card-white" style="background: var(--bg-subtle); display: flex; justify-content: space-between; align-items: center; padding: 18px 28px;">
         <div>
-          <span style="font-weight: 700; font-size: 15px;">Modernized React Internals:</span>
-          <span style="font-size: 14.5px; color: var(--text-secondary); margin-left: 8px;">Migrated class components to strict TypeScript functional components with memoization and improved ARIA semantics.</span>
+          <span style="font-weight: 700; font-size: 15px;">Also:</span>
+          <span style="font-size: 14.5px; color: var(--text-secondary); margin-left: 8px;">Moved class components to typed functional components.</span>
         </div>
         <span class="badge badge-brand">Goal: Visual Parity with Canvas</span>
       </div>
@@ -599,18 +599,18 @@
     <section class="slide">
       <div>
         <div class="eyebrow">04 · The Visible Result</div>
-        <h2>Before and After: The Refreshed Theme</h2>
-        <p class="subtitle">Once every app used tokenized components, a new theme could ship on the existing components without changing their APIs. It was shown at INBOUND 2025, and customers could choose to switch.</p>
+        <h2>With tokens in place, a new theme shipped on the same components</h2>
+        <p class="subtitle">Shown at INBOUND 2025; customers could opt in.</p>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
         <figure class="shot">
           <img src="images/classic-contact-record.webp" alt="A contact record in HubSpot's classic theme: a dark slate top navigation bar, the contact's profile, action icons and properties on the left, an activity timeline of tickets, tasks and notes in the middle, and cards for the associated company, deals and tickets on the right." />
-          <figcaption><strong>Before:</strong> a contact record in the classic theme. Image: HubSpot Blog.</figcaption>
+          <figcaption><strong>Before:</strong> classic theme. Image: HubSpot Blog.</figcaption>
         </figure>
         <figure class="shot">
           <img src="images/refresh-company-record.webp" style="aspect-ratio: 1600 / 814; object-fit: cover; object-position: top left;" alt="A company record in the refreshed theme, with a dark magenta navigation bar and sidebar: a profile card with action buttons and a snapshot on the left, company details, a website visits chart and tag chips in the middle, and collapsible cards for contacts, deals, companies, tickets and attachments on the right." />
-          <figcaption><strong>After:</strong> a company record in the refreshed theme, on the same tokenized components. Image: HubSpot Product Blog.</figcaption>
+          <figcaption><strong>After:</strong> refreshed theme, same components. Image: HubSpot Product Blog.</figcaption>
         </figure>
       </div>
 
@@ -624,33 +624,24 @@
     <section class="slide">
       <div>
         <div class="eyebrow">05 · Phase 1 Execution &amp; Impact</div>
-        <h2>Delivered On Schedule in 6 Months Across 2,000 Apps &amp; Libraries</h2>
-        <p class="subtitle">As Technical Lead, I coordinated engineers, product teams, and design to finish the entire fleet migration on schedule by June 2025.</p>
+        <h2>The fleet migration finished on schedule in June 2025</h2>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">My Specific Technical Lead Contributions</div>
+          <div class="card-title">What I Did as Technical Lead</div>
           <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.48; margin-top: 4px;">
-            <li><strong>Codemod &amp; Triage Lead:</strong> Directed engineering triage in our support Slack channel, ensuring Recast codemod reliability and resolving edge-case overrides across 2,000 applications and libraries.</li>
-            <li><strong>Figma-to-Code Token Parity:</strong> Audited token adoption across all 200+ transitional components to guarantee 1:1 visual parity with Figma specs before theme cutover.</li>
-            <li><strong>Rapid V1 Retheme Overhaul:</strong> When our initial V1 theme received mixed user feedback, I led a multi-round retheme adjustment in days—tuning contrast and responsive type scales.</li>
-            <li><strong>Executive Recognition:</strong> Recognized by senior leadership, including a HubSpot VP, for keeping the migration on its 6-month schedule through hands-on coordination.</li>
+            <li>Led codemod triage in the support channel.</li>
+            <li>Audited token parity with Figma across 200+ components.</li>
+            <li>Led several rounds of retheme fixes within days after mixed V1 feedback.</li>
           </ul>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div class="stat-box" style="background: var(--accent-brand-bg); border-color: var(--accent-brand-border);">
             <div class="stat-num">6 Months</div>
-            <div class="stat-label">On-Schedule Fleet Completion (Jan – Jun 2025)</div>
-            <div class="stat-sub">All 2,000 frontend applications and libraries on tokenized components, ready for the theme switch.</div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">Accessibility-Driven Brand Evolution</div>
-            <div class="card-body">
-              Retiring legacy orange buttons for WCAG AA-compliant high-contrast tokens reduced visual clutter across dense CRM views and removed an accessibility blocker for public-sector and healthcare customers.
-            </div>
+            <div class="stat-label">Jan – Jun 2025</div>
+            <div class="stat-sub">2,000 apps and libraries on tokenized components.</div>
           </div>
         </div>
       </div>
@@ -665,40 +656,39 @@
     <section class="slide">
       <div>
         <div class="eyebrow">06 · Phase 2: True Modernization (2026)</div>
-        <h2>Building the 90+ Component Trellis Library</h2>
-        <p class="subtitle">With global theming solved, we shifted from backwards-compatibility to building a clean-slate, opinionated component library.</p>
+        <h2>Phase 2: a smaller library, accessible by default</h2>
       </div>
 
       <div class="grid-4">
         <div class="card">
           <div class="badge badge-brand" style="width: fit-content;">Consolidation</div>
           <div class="card-title">200+ → 90+</div>
-          <div class="card-body">Eliminated redundant abstractions and overlapping widgets—fewer primitives with clearer, predictable APIs.</div>
+          <div class="card-body">Fewer components, clearer APIs.</div>
         </div>
 
         <div class="card">
           <div class="badge badge-indigo" style="width: fit-content;">A11y by Default</div>
           <div class="card-title">Enforced Contracts</div>
-          <div class="card-body">Semantic HTML elements, keyboard navigation, and TypeScript-enforced ARIA props so misuse is caught at compile time.</div>
+          <div class="card-body">Semantic HTML, keyboard support, typed ARIA props.</div>
         </div>
 
         <div class="card">
           <div class="badge badge-emerald" style="width: fit-content;">Opinionated UX</div>
           <div class="card-title">Layout Patterns</div>
-          <div class="card-body">Introduced standardized page layouts, visual hierarchy, and generous spacing—capabilities completely absent in Canvas.</div>
+          <div class="card-body">Standard page layouts and spacing.</div>
         </div>
 
         <div class="card">
           <div class="badge badge-amber" style="width: fit-content;">Consumer DX</div>
           <div class="card-title">Custom Docs</div>
-          <div class="card-body">Built a docs site around what product engineers told us they needed: live patterns, dos and don'ts, and token guidance in one place.</div>
+          <div class="card-body">Built around engineers' feedback.</div>
         </div>
       </div>
 
       <div class="card-white" style="background: var(--bg-subtle); padding: 20px 26px;">
-        <div style="font-size: 15px; font-weight: 700; margin-bottom: 6px;">Governance: Custom Architecture Review (AR) Process</div>
+        <div style="font-size: 15px; font-weight: 700; margin-bottom: 6px;">Governance: Architecture Review</div>
         <div style="font-size: 14.5px; color: var(--text-secondary); line-height: 1.5;">
-          I authored a standardized AR template classifying every addition as a <strong>Primitive</strong>, <strong>Pattern</strong>, or <strong>Extension</strong>—requiring a Figma wireframe, code POC, TypeScript API contract, underlying HTML/ARIA spec, and joint UX + Engineering sign-off before merge.
+          I wrote the review template: each addition is a <strong>Primitive</strong>, <strong>Pattern</strong> or <strong>Extension</strong>, signed off by design and engineering.
         </div>
       </div>
 
@@ -712,50 +702,49 @@
     <section class="slide">
       <div>
         <div class="eyebrow">07 · Technical Architecture &amp; Stack</div>
-        <h2>Engineered for Speed, Portability &amp; Zero Runtime CSS</h2>
-        <p class="subtitle">Every architectural choice prioritized runtime performance on data-dense screens and long-term library independence.</p>
+        <h2>Built for speed on data-dense screens</h2>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <div class="card-title"><span class="badge badge-indigo">Primitives</span> Headless Base UI + Shadcn APIs</div>
+          <div class="card-title"><span class="badge badge-indigo">Primitives</span> Base UI + shadcn APIs</div>
           <div class="card-body">
-            <strong>Shadcn</strong> conventions drove our ergonomic props API design, while <strong>Base UI</strong> headless primitives were wrapped inside Trellis APIs—allowing the underlying engine to be swapped out at any time without breaking consumers.
+            Headless engine, swappable behind Trellis APIs.
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="badge badge-brand">Styling</span> StyleX Atomic CSS</div>
+          <div class="card-title"><span class="badge badge-brand">Styling</span> StyleX</div>
           <div class="card-body">
-            Replaced <code>styled-components</code> with <strong>StyleX</strong>, compiling deterministic atomic CSS at build time to eliminate style injection overhead and specificity wars.
+            Atomic CSS at build time.
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="badge badge-emerald">Runtime</span> React 19 + React Compiler</div>
+          <div class="card-title"><span class="badge badge-emerald">Runtime</span> React 19 + Compiler</div>
           <div class="card-body">
-            Leveraged <strong>React 19</strong> and the <strong>React Compiler</strong> for automatic memoization—preventing cascading re-renders across complex tables and CRM record pages.
+            Automatic memoization.
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="badge badge-amber">Tokens</span> 2-Tier Figma MCP Pipeline</div>
+          <div class="card-title"><span class="badge badge-amber">Tokens</span> Two Tiers</div>
           <div class="card-body">
-            Compiled tokens directly from Figma API &amp; <strong>Figma MCP</strong> using a strict 2-tier system with scoped access to protect theme stability.
+            Compiled from Figma.
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="badge badge-rose">Quality</span> RTL + Visual Regression</div>
+          <div class="card-title"><span class="badge badge-rose">Quality</span> Tests on Every PR</div>
           <div class="card-body">
-            Automated React Testing Library suites, render-count performance benchmarks, and visual regression snapshots on every pull request.
+            React Testing Library, render benchmarks, visual regression.
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="badge badge-indigo">Docs</span> Custom Documentation Site</div>
+          <div class="card-title"><span class="badge badge-indigo">Docs</span> Custom Site</div>
           <div class="card-body">
-            Custom documentation platform surfacing live interactive patterns, dos/don'ts, and token guidance tailored to product engineers and designers.
+            Patterns and token guidance for engineers and designers.
           </div>
         </div>
       </div>
@@ -770,8 +759,7 @@
     <section class="slide">
       <div>
         <div class="eyebrow">08 · Component API Design</div>
-        <h2>Two-Layer Architecture: Flexibility Without Fragility</h2>
-        <p class="subtitle">Nearly every Trellis component exposes two complementary abstraction layers to balance rapid adoption with compositional control.</p>
+        <h2>Two layers: compose when you need to, pre-built when you don't</h2>
       </div>
 
       <div class="grid-2" style="align-items: stretch;">
@@ -781,7 +769,7 @@
             <span class="badge badge-indigo">Subcomponents</span>
           </div>
           <div class="card-body" style="margin-top: 6px;">
-            Modeled after headless primitive patterns: parents compose explicit subcomponents (e.g., <code>Card.Header</code>, <code>Card.Body</code>, <code>Card.Footer</code>), each accepting scoped props and approved style tokens.
+            Subcomponents with scoped props and approved tokens.
           </div>
           <div style="background: #2a2725; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; font-family: 'Datatype', ui-monospace, monospace; font-size: 12.5px; line-height: 1.5; margin-top: auto;">
             &lt;Dialog.Root&gt;<br/>
@@ -798,7 +786,7 @@
             <span class="badge badge-brand">Opinionated API</span>
           </div>
           <div class="card-body" style="margin-top: 6px;">
-            Abstracts subcomponents behind a single top-level API with curated layout variants—<strong>enforcing spatial hierarchy and allowing global design updates without brittle consumer customizations</strong>.
+            One API with set variants, <strong>so design updates reach every use</strong>.
           </div>
           <div style="background: #2a2725; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; font-family: 'Datatype', ui-monospace, monospace; font-size: 12.5px; line-height: 1.5; margin-top: auto;">
             &lt;ConfirmDialog<br/>
@@ -820,26 +808,23 @@
     <section class="slide">
       <div>
         <div class="eyebrow">09 · Velocity &amp; Hands-On Engineering</div>
-        <h2>Building Component Structure Early with AI Workflows</h2>
-        <p class="subtitle">Leading a 5–6 engineer squad, I combined AI skills with hands-on systems engineering to ship 90+ components on an aggressive timeline.</p>
+        <h2>Strict specs let us build component structure early</h2>
+        <p class="subtitle">Squad of 5–6 engineers.</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <div class="card-title"><span class="badge badge-brand">AI Tooling</span> Team &amp; Company-Wide AI Skills</div>
-          <div class="card-body">
-            Because our stack had strict token names and Architecture Review specs, we could build component structure and behavior early, <strong>so designers had something concrete to shape in Figma</strong>.
-          </div>
+          <div class="card-title"><span class="badge badge-brand">AI Tooling</span> AI Skills</div>
           <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--text-secondary); margin-top: 6px;">
-            <li>Authored widely adopted team and company-wide AI skills for component scaffolding, token validation, and legacy migration.</li>
-            <li>Fed AR specs + Figma MCP into AI to generate initial POCs, then reviewed and refined the edge cases by hand.</li>
+            <li>I wrote skills for scaffolding, token checks and migration, used across the company.</li>
+            <li>Specs plus Figma MCP made first drafts; we reviewed edge cases by hand.</li>
           </ul>
         </div>
 
         <div class="card">
-          <div class="card-title"><span class="badge badge-indigo">Craft</span> Custom Components I Personally Engineered</div>
+          <div class="card-title"><span class="badge badge-indigo">Craft</span> Components I Built</div>
           <div class="card-body">
-            Alongside authoring 25% of our Base UI-wrapped primitives, I personally architected and built complex custom components from scratch:
+            25% of the wrapped primitives, and these from scratch:
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
             <span class="badge badge-brand">Tree (File &amp; Hierarchy)</span>
@@ -849,7 +834,7 @@
             <span class="badge badge-brand">Label Value Pairs</span>
           </div>
           <div class="card-body" style="margin-top: 8px;">
-            Each required custom keyboard navigation, screen-reader announcements, and RTL/i18n layout resilience.
+            Each with keyboard, screen reader and RTL support.
           </div>
         </div>
       </div>
@@ -864,35 +849,31 @@
     <section class="slide">
       <div>
         <div class="eyebrow">10 · Incremental Rollout Strategy</div>
-        <h2>Solving Coexistence with a Forward-Compatible Theme</h2>
-        <p class="subtitle">Modernized Trellis components had completely new APIs—so we needed a strategy for teams to adopt them incrementally page-by-page.</p>
+        <h2>Old and new components share a page without clashing</h2>
       </div>
 
       <div class="grid-2">
         <div class="card" style="border-left: 4px solid var(--accent-indigo);">
-          <div class="card-title">My Ideation &amp; Architectural Research</div>
-          <div class="card-body">
-            I was instrumental in shaping our coexistence strategy—authoring multiple research docs evaluating three paths for introducing the new library across microfrontends:
-          </div>
+          <div class="card-title">My Research: Three Options</div>
           <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--text-secondary); margin-top: 6px;">
-            <li><strong>Option A — Backwards-Compatible:</strong> Make new components mimic old Canvas styles (rejected; delayed visual modernization).</li>
-            <li><strong>Option B — Hybrid Dual-Theme:</strong> Maintain both visual modes simultaneously (rejected; high token &amp; QA overhead).</li>
-            <li><strong>Option C — Forward-Compatible Only (Chosen):</strong> Style transitional wrappers to visually harmonize with Trellis in the interest of speed.</li>
+            <li><strong>A:</strong> New components mimic Canvas. Rejected: delays the redesign.</li>
+            <li><strong>B:</strong> Support both themes. Rejected: more token and QA work.</li>
+            <li><strong>C (chosen):</strong> Theme old components to match Trellis.</li>
           </ul>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div class="card">
-            <div class="card-title">Mixed-Page Coexistence</div>
+            <div class="card-title">Page by Page</div>
             <div class="card-body">
-              Teams could ship modernized Trellis components alongside transitional wrappers on the same screen, one page at a time, without the page looking mismatched.
+              Teams adopt Trellis one page at a time.
             </div>
           </div>
 
           <div class="card" style="background: var(--accent-emerald-bg); border-color: #a7f3d0;">
-            <div class="card-title" style="color: var(--accent-emerald);">Flagship Proof: CRM Universal Record &amp; Reporting</div>
+            <div class="card-title" style="color: var(--accent-emerald);">Universal Record &amp; Reporting</div>
             <div class="card-body">
-              As DRI for Universal Record adoption and embedded with Reporting, I helped teams adopt modernized Trellis components—delivering <strong>significant customer-reported load-time improvements</strong> in redesigned apps.
+              I led universal record adoption and was embedded with Reporting. Customers reported faster load times.
             </div>
           </div>
         </div>
@@ -908,18 +889,17 @@
     <section class="slide">
       <div>
         <div class="eyebrow">11 · Flagship Adoption</div>
-        <h2>Before and After: The Universal Record</h2>
-        <p class="subtitle">I led the record page's adoption of Trellis. Many fields, related objects, and an expert who needs one answer quickly.</p>
+        <h2>I led the universal record's move to Trellis</h2>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
         <figure class="shot">
           <img src="images/record-before.webp" style="aspect-ratio: 2000 / 1013; object-fit: cover; object-position: top left;" alt="HubSpot's classic contact record in the classic theme: contact details and property cards on the left, an activity timeline in the middle, and cards for associated companies, deals and leads on the right." />
-          <figcaption><strong>Before:</strong> the classic record page, in the classic theme. Image: HubSpot Knowledge Base.</figcaption>
+          <figcaption><strong>Before:</strong> classic record. Image: HubSpot Knowledge Base.</figcaption>
         </figure>
         <figure class="shot">
           <img src="images/record-after.webp" alt="The universal record page for a test contact: a full-width header with the contact's name, title, email, and Email and Call buttons; Overview, Activities, Revenue and Intelligence tabs; an activity timeline with filters; and a right sidebar of key information and the associated company." />
-          <figcaption><strong>After:</strong> the universal record, built on Trellis. Screenshot from my own portal, test data.</figcaption>
+          <figcaption><strong>After:</strong> universal record, on Trellis. My own portal, test data.</figcaption>
         </figure>
       </div>
 
@@ -933,18 +913,18 @@
     <section class="slide">
       <div>
         <div class="eyebrow">12 · Beyond Migration</div>
-        <h2>New Apps Start on Trellis</h2>
-        <p class="subtitle">The library isn't only for updating existing pages. Net new apps, such as the new global home and the unified report builder, are built on it from the start, so they get hierarchy, spacing and accessible defaults from the system instead of inventing them.</p>
+        <h2>New apps start on Trellis</h2>
+        <p class="subtitle">Global home and the unified report builder were built on it from the start.</p>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
         <figure class="shot">
           <img src="images/global-home.webp" alt="HubSpot's new global home: a greeting and headline above cards for connecting an inbox and calendar, an offer, and ten tasks due today, with a 'Your day at a glance' sidebar counting meetings, tasks and activities." />
-          <figcaption><strong>Global home:</strong> a new app built on the library. Screenshot from my own portal, test data.</figcaption>
+          <figcaption><strong>Global home.</strong> My own portal, test data.</figcaption>
         </figure>
         <figure class="shot">
           <img src="images/report-builder.webp" alt="HubSpot's unified report builder: a left panel for the data source, visualization and axes, an Add data fields search listing contact, company and deal properties, and a vertical bar chart of contacts by create date." />
-          <figcaption><strong>Unified report builder:</strong> built on the library. Cropped still from a public YouTube tutorial.</figcaption>
+          <figcaption><strong>Unified report builder.</strong> Still from a public YouTube tutorial.</figcaption>
         </figure>
       </div>
 
@@ -958,35 +938,30 @@
     <section class="slide">
       <div>
         <div class="eyebrow">13 · Outcomes &amp; Validation</div>
-        <h2>Validated by Customers, Accessibility Audits &amp; Speed</h2>
-        <p class="subtitle">Trellis transformed both user perception and engineering velocity across HubSpot's core product suite.</p>
+        <h2>Results: AA verified, themes in days, faster pages</h2>
       </div>
 
-      <!-- User research: the finding only, no study data -->
-      <div class="card" style="border-left: 4px solid var(--accent-brand); background: var(--accent-brand-bg); padding: 24px 28px;">
-        <div class="card-title" style="color: var(--accent-brand);"><span class="badge badge-brand">User Research</span> Preferred by Users</div>
-        <div class="card-body" style="font-size: 17px;">
-          User data suggests the <strong>Trellis accessible theme</strong> is preferred over both the legacy Canvas design and the other directions we explored.
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-title">Faster App Load Times</div>
-          <div class="card-body">Customers reported noticeable loading speed gains in apps rebuilt with the modernized 90+ Trellis components (such as the Universal Record).</div>
-        </div>
+      <div class="grid-2">
         <div class="card">
           <div class="card-title">WCAG AA Verified</div>
-          <div class="card-body">Audited and verified AA compliant with HubSpot's accessibility specialist, removing a blocker for healthcare and government customers.</div>
+          <div class="card-body">Verified with HubSpot's accessibility specialist. Removed a blocker for healthcare and government customers.</div>
         </div>
         <div class="card">
-          <div class="card-title">Days vs. Months</div>
-          <div class="card-body">Global color and typography iterations went from multi-month migrations to rapid, canary-tested token deployments.</div>
+          <div class="card-title">An Accessible Orange</div>
+          <div class="card-body">The original orange failed AA and was retired in August 2026. We redid it darker to pass AA, and it returned in November by customer demand.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Days, Not Months</div>
+          <div class="card-body">Color and type changes ship as token updates.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Faster Load Times</div>
+          <div class="card-body">Customers reported faster load times, as on the universal record.</div>
         </div>
       </div>
 
       <div class="slide-footer">
-        <span>Impact Metrics · User Research, Performance &amp; Accessibility</span>
+        <span>Impact · Accessibility, Speed &amp; Performance</span>
         <span>14 / 15</span>
       </div>
     </section>
@@ -995,17 +970,16 @@
     <section class="slide">
       <div>
         <div class="eyebrow">14 · Takeaways</div>
-        <h2>Design Engineering Lessons</h2>
-        <p class="subtitle">What leading Trellis taught me about migrating and modernizing a design system at scale.</p>
+        <h2>What I'd take to the next system</h2>
       </div>
 
       <div>
         <div class="card" style="background: var(--bg-subtle);">
           <div class="card-title"><span class="badge badge-indigo">Reflections</span> Core Takeaways</div>
           <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 16px; font-size: 17px; color: var(--text-secondary); line-height: 1.5; margin-top: 8px;">
-            <li><strong>Constraints Unlock Velocity:</strong> Locking down arbitrary overrides and token tiers felt restrictive at first, but made global redesigns and AI code generation possible.</li>
-            <li><strong>Separate Migration from Redesign:</strong> At evergreen scale, solving API parity first makes visual evolution safe and reversible.</li>
-            <li><strong>Design Engineers Bridge the Gap:</strong> Building component structure early from token semantics gave designers something concrete to shape, and kept engineering unblocked while specs were still in progress.</li>
+            <li><strong>Constraints speed you up:</strong> locked overrides and token tiers made redesigns and AI code generation possible.</li>
+            <li><strong>Migrate before you redesign:</strong> API parity makes the visual change safe and reversible.</li>
+            <li><strong>Build structure early:</strong> designers get something concrete to shape.</li>
           </ul>
         </div>
       </div>
