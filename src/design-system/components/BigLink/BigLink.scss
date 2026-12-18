@@ -11,6 +11,8 @@
   min-height: 100px;
   border: $border-width solid $color-big-link-border;
   border-radius: $radius-panel;
+  // Clip children to the rounded corners, so the icon's fill needs no radius of its own.
+  overflow: hidden;
   margin: 0 auto;
   margin-bottom: 25px;
   position: relative;
@@ -28,8 +30,6 @@
     font-size: 50px;
     min-width: 25%;
     background: $color-big-link-icon;
-    // The link's rounded border doesn't clip its children, so round the fill too.
-    border-radius: $radius-panel-inner 0 0 $radius-panel-inner;
     border-right: $border-width solid $color-big-link-border;
     display: flex;
     align-items: center;
