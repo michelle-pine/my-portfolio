@@ -63,7 +63,7 @@ const caseStudies = [
             "Transitional migration: we tokenized the entirety of HubSpot's existing UI in a backwards-compatible way. Every legacy component got a tokenized replacement with an equivalent prop API, so codemods could swap it in 1:1 across roughly 2,000 frontend applications and libraries. See [the token migration](/projects/design-system-migration).",
             'Tentative "Trellis" retheme: with every component tokenized, a new theme could ship on the existing components. It was shown at INBOUND 2025, and customers could choose whether to switch to it.',
             'Refined "Slate" theme and modernized components: we refined that theme into the "Slate" theme and built the new library of 90+ components with it. The new components have completely different, non-backwards-compatible APIs.',
-            'Forward-compatible theme: we themed the transitional components to match Trellis, so customers see the new design everywhere, whether or not a screen has moved to the new library yet.',
+            'Forward-compatible theme: we themed the transitional components to match Slate, so customers see the new design everywhere, whether or not a screen has moved to the new library yet.',
             'Rollout of modernized components: because old and new already look alike, teams adopt the new library a page or a component at a time, without visual seams between them on the same screen.',
           ],
         },
