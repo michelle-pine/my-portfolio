@@ -46,7 +46,7 @@ const caseStudies = [
       summary: [
         "With HubSpot's existing UI fully tokenized, we had the opportunity to introduce a brand-new library of 90+ components. It's already being adopted across the company, notably on the universal record page, in the unified report builder and on the new global home.",
         "The library has two layers. The base is a flexible, composition-focused primitive layer. Its API follows [shadcn/ui](https://ui.shadcn.com)'s battle-tested patterns and wraps headless [Base UI](https://base-ui.com) components, with custom architecture for complex components such as chips, timelines, trees and custom inline dialogs. On top of it sits a more opinionated, out-of-the-box layer with minimal props and configuration.",
-        "The Trellis theme entered public beta on June 30, 2026 and reached every customer on August 31, 2026. It updated colors, typography, border radii, icons, spacing, elevation, and motion across the CRM, and retired orange primary buttons because orange on white doesn't meet WCAG 2.1 AA contrast.",
+        "The Trellis theme entered public beta on June 30, 2026 and reached every customer on August 31, 2026. It updated colors, typography, border radii, icons, spacing, elevation, and motion across the CRM, and retired orange primary buttons because orange on white doesn't meet WCAG 2.1 AA contrast. A darker orange that passes AA returned in November 2026 by customer demand.",
       ],
       highlights: [
         'Introduced 90+ new components, adopted across HubSpot, including the universal record, the unified report builder and global home.',
