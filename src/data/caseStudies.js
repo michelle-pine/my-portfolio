@@ -46,7 +46,7 @@ const caseStudies = [
       summary: [
         "With HubSpot's existing UI fully tokenized, we had the opportunity to introduce a brand-new library of 90+ components. It's already being adopted across the company, notably on the universal record page, in the unified report builder and on the new global home.",
         "The library has two layers. The base is a flexible, composition-focused primitive layer. Its API follows [shadcn/ui](https://ui.shadcn.com)'s battle-tested patterns and wraps headless [Base UI](https://base-ui.com) components, with custom architecture for complex components such as chips, timelines, trees and custom inline dialogs. On top of it sits a more opinionated, out-of-the-box layer with minimal props and configuration.",
-        "The Trellis theme entered public beta on June 30, 2026 and reached every customer on August 31, 2026. It updated colors, typography, border radii, icons, spacing, elevation, and motion across the CRM, and retired orange primary buttons because orange on white doesn't meet WCAG 2.1 AA contrast. A darker orange that passes AA returned in November 2026 by customer demand.",
+        "The Slate theme (the modernized theme) entered public beta on June 30, 2026 and reached every customer on August 31, 2026. It updated colors, typography, border radii, icons, spacing, elevation, and motion across the CRM, and retired orange primary buttons because orange on white doesn't meet WCAG 2.1 AA contrast. A darker orange that passes AA returned in November 2026 by customer demand.",
       ],
       highlights: [
         'Introduced 90+ new components, adopted across HubSpot, including the universal record, the unified report builder and global home.',
@@ -62,7 +62,7 @@ const caseStudies = [
           items: [
             "Transitional migration: we tokenized the entirety of HubSpot's existing UI in a backwards-compatible way. Every legacy component got a tokenized replacement with an equivalent prop API, so codemods could swap it in 1:1 across roughly 2,000 frontend applications and libraries. See [the token migration](/projects/design-system-migration).",
             'Tentative retheme: with every component tokenized, a new theme could ship on the existing components. It was shown at INBOUND 2025, and customers could choose whether to switch to it.',
-            'Refined Trellis theme and modernized components: we refined that theme into the Trellis theme and built the new library of 90+ components with it. The new components have completely different, non-backwards-compatible APIs.',
+            'Refined "Slate" theme and modernized components: we refined that theme into the "Slate" theme and built the new library of 90+ components with it. The new components have completely different, non-backwards-compatible APIs.',
             'Forward-compatible theme: we themed the transitional components to match Trellis, so customers see the new design everywhere, whether or not a screen has moved to the new library yet.',
             'Rollout of modernized components: because old and new already look alike, teams adopt the new library a page or a component at a time, without visual seams between them on the same screen.',
           ],
@@ -172,7 +172,7 @@ const caseStudies = [
         "As a technical lead on HubSpot's Design System team, I help maintain the company's most widely adopted evergreen UI library: a mission-critical dependency that powers thousands of downstream applications and shared libraries.",
         'I led and enabled a company-wide migration of 200+ UI components to a token-based design system, shaping component APIs so the migration could be automated with codemods across roughly 2,000 frontend applications and libraries.',
         "That migration made HubSpot's first visual refresh possible: a new theme on the existing components, shown at INBOUND 2025, that customers could choose to switch to. Because the components read their styles from tokens, the new look could ship across the product without changing their APIs.",
-        'The tokens also made the next step possible: [the Trellis Design System](/projects/modernized-design-system), a new library of 90+ components. Because every legacy component is tokenized, it can be themed to match Trellis, so teams adopt the new library a page at a time without visual seams.',
+        'The tokens also made the next step possible: [the Trellis Design System](/projects/modernized-design-system), a new library of 90+ components. Because every legacy component is tokenized, it can be themed to match any future theme, so teams adopt the new library a page at a time without visual seams.',
       ],
       quote: {
         text: 'When you have hundreds of components each behaving in its own way, there\'s no realistic path to making them accessible one by one.',
